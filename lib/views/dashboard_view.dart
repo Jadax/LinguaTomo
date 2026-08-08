@@ -16,6 +16,7 @@ import '../providers/festival_state.dart';
 import '../providers/review_state.dart';
 import '../providers/grammar_state.dart';
 import '../providers/word_progress_state.dart';
+import '../providers/word_review_state.dart';
 import '../providers/level_prefs_state.dart';
 import '../providers/leo_mood_state.dart';
 import '../providers/seasonal_state.dart';
@@ -130,6 +131,8 @@ class DashboardView extends ConsumerWidget {
           _LeoMoodGreeting(),
           const SizedBox(height: 10),
           _TrophyShelf(unlocked: unlockedTrophies, total: trophies.length),
+          const SizedBox(height: 10),
+          const _NextAchievementCard(),
           const SizedBox(height: 14),
           _ContinueLearningCard(wordProgress: wordProgress),
           const SizedBox(height: 12),
@@ -957,6 +960,67 @@ class _TrophyShelf extends StatelessWidget {
   );
 }
 
+/// The "almost there" progress teaser: surfaces the single closest
+/// not-yet-unlocked achievement so a near-term goal is always visible,
+/// rather than achievements only ever being discovered after the fact.
+class _NextAchievementCard extends ConsumerWidget {
+  const _NextAchievementCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final next = ref.watch(nextAchievementProvider);
+    if (next == null) return const SizedBox.shrink();
+    final snapshot = ref.watch(achievementSnapshotProvider);
+    final progress = next.progress(snapshot).clamp(0, next.target);
+    final ratio = next.target == 0 ? 1.0 : progress / next.target;
+    final remaining = next.target - progress;
+    return Card(
+      margin: EdgeInsets.zero,
+      color: const Color(0xFFEFF6EE),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        child: Row(
+          children: [
+            Text(next.emoji, style: const TextStyle(fontSize: 26)),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    remaining <= 1
+                        ? 'Almost there — ${next.title}!'
+                        : '$remaining to go — ${next.title}',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w900,
+                      fontSize: 13,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: LinearProgressIndicator(
+                      value: ratio.toDouble(),
+                      minHeight: 6,
+                      backgroundColor: AppColors.charcoal.withValues(
+                        alpha: .08,
+                      ),
+                      valueColor: const AlwaysStoppedAnimation(
+                        AppColors.matcha,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _WeeklyChallengeCard extends ConsumerWidget {
   const _WeeklyChallengeCard();
 
@@ -1632,12 +1696,12 @@ class _WordGardenSummary extends StatelessWidget {
   }
 }
 
-class _WordReviewSummary extends StatelessWidget {
+class _WordReviewSummary extends ConsumerWidget {
   const _WordReviewSummary({required this.wordProgress});
   final WordProgress wordProgress;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final stages = wordProgress.completedWords
         .map(wordProgress.growthStage)
         .toList(growable: false);
@@ -1655,18 +1719,18 @@ class _WordReviewSummary extends StatelessWidget {
         .length;
     final total = wordProgress.wordsLearned;
     if (total == 0) return const SizedBox.shrink();
-    final needsReview = seedCount + sproutCount + budCount;
-    final reviewWords =
-        wordProgress.completedWords
-            .map((id) => wordBankById[id])
-            .whereType<Word>()
-            .toList()
-          ..sort(
-            (a, b) => wordProgress
-                .growthStage(a.id)
-                .index
-                .compareTo(wordProgress.growthStage(b.id).index),
-          );
+    // "Needs review" now means genuinely due for spaced-repetition review —
+    // not just "hasn't hit the top growth stage yet", which used to make
+    // every non-mastered word nag for review regardless of when it was last
+    // seen. See WordReviewDeck.dueAmong.
+    final dueIds = ref
+        .watch(wordReviewProvider)
+        .dueAmong(wordProgress.completedWords);
+    final needsReview = dueIds.length;
+    final reviewWords = dueIds
+        .map((id) => wordBankById[id])
+        .whereType<Word>()
+        .toList();
     return Card(
       margin: EdgeInsets.zero,
       color: needsReview > 5
@@ -1740,7 +1804,7 @@ class _WordReviewSummary extends StatelessWidget {
                   ),
                   icon: const Icon(Icons.play_arrow_rounded, size: 20),
                   label: Text(
-                    'Practise $needsReview growing word${needsReview == 1 ? '' : 's'}',
+                    'Practise $needsReview word${needsReview == 1 ? '' : 's'} due for review',
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                   style: TextButton.styleFrom(

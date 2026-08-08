@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
+import '../data/achievement_data.dart';
+import '../services/haptics_service.dart';
 import '../services/sound_service.dart';
 import '../theme/app_theme.dart';
 
 class AchievementBanner {
-  static void show(BuildContext context, {
+  static void show(
+    BuildContext context, {
+    required String eyebrow,
     required String title,
     required String emoji,
     Duration duration = const Duration(seconds: 4),
   }) {
-    HapticFeedback.lightImpact();
-    SoundService().playAchievement();
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -24,9 +25,9 @@ class AchievementBanner {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text(
-                    'Achievement unlocked!',
-                    style: TextStyle(
+                  Text(
+                    eyebrow.toUpperCase(),
+                    style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w900,
                       color: AppColors.persimmon,
@@ -56,6 +57,37 @@ class AchievementBanner {
         closeIconColor: AppColors.muted,
         showCloseIcon: true,
       ),
+    );
+  }
+
+  /// The routine "you finished a lesson" notice. Deliberately lighter than
+  /// [showAchievementUnlocked] — this fires every single lesson, so it must
+  /// never claim to be the rarer, bigger moment.
+  static void showLessonComplete(
+    BuildContext context, {
+    required String title,
+    required String emoji,
+  }) {
+    HapticsService.selection();
+    show(context, eyebrow: 'Lesson complete', title: title, emoji: emoji);
+  }
+
+  /// A genuine achievement unlock. Every one of the app's 85 achievements
+  /// used to unlock in complete silence — no banner, no sound, nothing
+  /// distinguished it from routine progress — which throws away the exact
+  /// kind of surprise reward moment that makes a learner want to come back.
+  static void showAchievementUnlocked(
+    BuildContext context,
+    AchievementDefinition achievement,
+  ) {
+    HapticsService.celebrate();
+    SoundService().playAchievement();
+    show(
+      context,
+      eyebrow: 'Achievement unlocked!',
+      title: '${achievement.title} — ${achievement.reward}',
+      emoji: achievement.emoji,
+      duration: const Duration(seconds: 5),
     );
   }
 }

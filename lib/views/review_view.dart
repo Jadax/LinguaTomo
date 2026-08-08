@@ -7,6 +7,7 @@ import '../models/grammar_models.dart';
 import '../providers/grammar_state.dart';
 import '../providers/review_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/leo_sprite.dart';
 
 class ReviewView extends ConsumerStatefulWidget {
   const ReviewView({super.key});
@@ -17,6 +18,25 @@ class ReviewView extends ConsumerStatefulWidget {
 
 class _ReviewViewState extends ConsumerState<ReviewView> {
   bool _revealed = false;
+  bool _celebrating = false;
+
+  /// A brief high-five moment for a confident recall, before the next card
+  /// replaces this one — the one spot in the review loop where a rating is
+  /// unambiguously good news, unlike a lesson's running quiz where "good" is
+  /// just one of several in-progress answers.
+  Future<void> _rateWithCelebration(Rating rating, Future<void> Function() rate) async {
+    if (rating == Rating.good || rating == Rating.easy) {
+      setState(() => _celebrating = true);
+      await Future<void>.delayed(const Duration(milliseconds: 550));
+    }
+    await rate();
+    if (mounted) {
+      setState(() {
+        _revealed = false;
+        _celebrating = false;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,43 +50,65 @@ class _ReviewViewState extends ConsumerState<ReviewView> {
     return Scaffold(
       appBar: AppBar(title: const Text('Memory Garden')),
       body: ResponsiveContent(
-        child: due.isNotEmpty
-            ? _ReviewCard(
-                mission: due.first,
-                remaining: due.length + dueGrammarIds.length,
-                revealed: _revealed,
-                onReveal: () => setState(() => _revealed = true),
-                onRate: (rating) async {
-                  await ref
-                      .read(reviewDeckProvider.notifier)
-                      .rate(due.first.id, rating);
-                  if (mounted) setState(() => _revealed = false);
-                },
-              )
-            : grammar.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (_, _) => const _EmptyReview(),
-                data: (catalogue) {
-                  final duePoints = catalogue.points
-                      .where((point) => dueGrammarIds.contains(point.id))
-                      .toList(growable: false);
-                  if (duePoints.isEmpty) {
-                    return _EmptyReview(planted: grammarGarden.cards.length);
-                  }
-                  return _GrammarReviewCard(
-                    point: duePoints.first,
-                    remaining: duePoints.length,
-                    revealed: _revealed,
-                    onReveal: () => setState(() => _revealed = true),
-                    onRate: (rating) async {
-                      await ref
-                          .read(grammarGardenProvider.notifier)
-                          .rate(duePoints.first.id, rating);
-                      if (mounted) setState(() => _revealed = false);
-                    },
-                  );
-                },
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(
+              child: LeoSprite(
+                pose: _celebrating ? LeoPose.highFive : LeoPose.curious,
+                size: 76,
+                semanticLabel: _celebrating
+                    ? 'Leo gives you a high five'
+                    : 'Leo waits curiously while you recall',
               ),
+            ),
+            const SizedBox(height: 8),
+            Expanded(
+              child: due.isNotEmpty
+                  ? _ReviewCard(
+                      mission: due.first,
+                      remaining: due.length + dueGrammarIds.length,
+                      revealed: _revealed,
+                      onReveal: () => setState(() => _revealed = true),
+                      onRate: (rating) => _rateWithCelebration(
+                        rating,
+                        () => ref
+                            .read(reviewDeckProvider.notifier)
+                            .rate(due.first.id, rating),
+                      ),
+                    )
+                  : grammar.when(
+                      loading: () =>
+                          const Center(child: CircularProgressIndicator()),
+                      error: (_, _) => const _EmptyReview(),
+                      data: (catalogue) {
+                        final duePoints = catalogue.points
+                            .where(
+                              (point) => dueGrammarIds.contains(point.id),
+                            )
+                            .toList(growable: false);
+                        if (duePoints.isEmpty) {
+                          return _EmptyReview(
+                            planted: grammarGarden.cards.length,
+                          );
+                        }
+                        return _GrammarReviewCard(
+                          point: duePoints.first,
+                          remaining: duePoints.length,
+                          revealed: _revealed,
+                          onReveal: () => setState(() => _revealed = true),
+                          onRate: (rating) => _rateWithCelebration(
+                            rating,
+                            () => ref
+                                .read(grammarGardenProvider.notifier)
+                                .rate(duePoints.first.id, rating),
+                          ),
+                        );
+                      },
+                    ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -321,7 +363,12 @@ class _EmptyReview extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      const Text('🌱', style: TextStyle(fontSize: 68)),
+      const LeoSprite(
+        pose: LeoPose.wave,
+        size: 96,
+        semanticLabel: 'Leo waves — nothing is due right now',
+      ),
+      const SizedBox(height: 8),
       Text(
         'Your memory garden is tidy',
         style: Theme.of(context).textTheme.headlineSmall,

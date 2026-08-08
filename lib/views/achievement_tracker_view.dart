@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/achievement_data.dart';
 import '../providers/achievement_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/leo_sprite.dart';
 
 class AchievementTrackerView extends ConsumerWidget {
   const AchievementTrackerView({super.key});
@@ -19,6 +20,22 @@ class AchievementTrackerView extends ConsumerWidget {
       ),
       body: Column(
         children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            child: LeoSprite(
+              pose: unlocked == 0
+                  ? LeoPose.curious
+                  : unlocked == total
+                  ? LeoPose.celebrate
+                  : LeoPose.smile,
+              size: 72,
+              semanticLabel: unlocked == 0
+                  ? 'Leo is curious about your first achievement'
+                  : unlocked == total
+                  ? 'Leo celebrates every achievement unlocked'
+                  : 'Leo smiles at your achievement progress',
+            ),
+          ),
           LinearProgressIndicator(
             value: total > 0 ? unlocked / total : 0,
             minHeight: 8,

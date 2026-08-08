@@ -53,3 +53,24 @@ final unlockedAchievementsProvider = Provider<List<AchievementDefinition>>((
   final snapshot = ref.watch(achievementSnapshotProvider);
   return achievements.where((item) => item.unlocked(snapshot)).toList();
 });
+
+/// The single closest achievement a learner hasn't unlocked yet, by
+/// remaining distance to its target — the "almost there" progress teaser
+/// that makes a near-term goal visible, rather than achievements only ever
+/// being something to discover after the fact in a locked/unlocked grid.
+/// Secret achievements are excluded: revealing exactly how close someone is
+/// to a surprise defeats the surprise.
+final nextAchievementProvider = Provider<AchievementDefinition?>((ref) {
+  final snapshot = ref.watch(achievementSnapshotProvider);
+  AchievementDefinition? closest;
+  var closestRemaining = 1 << 30;
+  for (final item in achievements) {
+    if (item.secret || item.unlocked(snapshot)) continue;
+    final remaining = item.target - item.progress(snapshot);
+    if (remaining < closestRemaining) {
+      closestRemaining = remaining;
+      closest = item;
+    }
+  }
+  return closest;
+});

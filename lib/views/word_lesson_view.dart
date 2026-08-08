@@ -7,6 +7,8 @@ import '../data/word_bank.dart';
 import '../models/app_models.dart';
 import '../providers/app_state.dart';
 import '../providers/word_progress_state.dart';
+import '../providers/word_review_state.dart';
+import '../services/haptics_service.dart';
 import '../services/sound_service.dart';
 import '../services/speech_service.dart';
 import '../theme/app_theme.dart';
@@ -48,10 +50,34 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
   late final bool _isFirstLesson;
   late final bool _isReverseQuiz;
 
-  // Two steps per word: introduce + quiz. Total steps = words.length * 2.
-  int get _totalSteps => _words.length * 2;
-  int get _currentStep =>
-      _currentIndex * 2 + (_phase == _LessonPhase.quiz ? 1 : 0);
+  /// True for a word already learned that was mixed into this lesson purely
+  /// for spaced-repetition practice (see [_interleaveDueReviews]). A review
+  /// word skips the introduce phase entirely — the learner already met it —
+  /// and goes straight to a quiz rep, which is what interleaving new and
+  /// review material actually means rather than blocking them into separate
+  /// screens.
+  late List<bool> _isReviewWord;
+
+  // Review words contribute one step (quiz only); new words contribute two
+  // (introduce, then quiz).
+  int get _totalSteps => _isReviewWord.isEmpty
+      ? 0
+      : List.generate(
+          _words.length,
+          (i) => _isReviewWord[i] ? 1 : 2,
+        ).reduce((a, b) => a + b);
+  int get _currentStep {
+    var steps = 0;
+    for (var i = 0; i < _currentIndex && i < _isReviewWord.length; i++) {
+      steps += _isReviewWord[i] ? 1 : 2;
+    }
+    if (_phase == _LessonPhase.quiz &&
+        _currentIndex < _isReviewWord.length &&
+        !_isReviewWord[_currentIndex]) {
+      steps += 1;
+    }
+    return steps;
+  }
 
   @override
   void initState() {
@@ -71,6 +97,20 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
     }
     final wp = ref.read(wordProgressProvider);
     _isFirstLesson = wp.wordsLearned == 0;
+    // Interleaving new material with material that is actually due for
+    // review beats blocking them into separate sessions — but only for the
+    // app's own recommended lesson. A themed lesson stays exactly what was
+    // asked for, though it may already contain learned words as filler (see
+    // _generateFilteredLesson) once a category runs low on new ones.
+    if (_showIntro) {
+      _words = [..._words, ..._interleaveDueReviews(wp)];
+    }
+    // A word the learner has already completed skips straight to the quiz —
+    // there is nothing to re-teach, and testing recall is the point of a
+    // review rep. This applies uniformly, so the dashboard's dedicated
+    // "practise due words" button (which passes only already-learned words)
+    // also skips the redundant re-teach step, not just interleaved words.
+    _isReviewWord = _words.map((w) => wp.completedWords.contains(w.id)).toList();
     // Reverse quiz (English prompt → pick Japanese) for intermediate+ tiers.
     final highestTier = _words.isEmpty
         ? DifficultyTier.starter
@@ -81,7 +121,9 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
     if (_showIntro) {
       _phase = _LessonPhase.intro;
     } else {
-      _phase = _LessonPhase.introduce;
+      _phase = _isReviewWord.isNotEmpty && _isReviewWord[0]
+          ? _LessonPhase.quiz
+          : _LessonPhase.introduce;
     }
     _answerResults = List.filled(_words.length, false);
     _prepareQuiz();
@@ -89,6 +131,21 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
     if (!_showIntro && _words.isNotEmpty) {
       _autoPlay(_words[0].japanese);
     }
+  }
+
+  /// Up to two words that are already learned and genuinely due for review
+  /// (via [wordReviewProvider]'s FSRS schedule), chosen to mix into a new
+  /// lesson. Never pulls in a word already present in this lesson.
+  List<Word> _interleaveDueReviews(WordProgress wp) {
+    final dueIds = ref.read(wordReviewProvider).dueAmong(wp.completedWords);
+    final freshIds = _words.map((w) => w.id).toSet();
+    final candidates = dueIds.where((id) => !freshIds.contains(id)).toList()
+      ..shuffle(_rng);
+    return candidates
+        .take(2)
+        .map((id) => wordBankById[id])
+        .whereType<Word>()
+        .toList();
   }
 
   List<Word> _generateFilteredLesson({
@@ -194,17 +251,27 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
     if (isCorrect) {
       _correctCount++;
       SoundService().playCorrect();
+      HapticsService.correct();
     } else {
       SoundService().playWrong();
+      HapticsService.wrong();
     }
     _answerResults[_currentIndex] = isCorrect;
+    // Every answer is a genuine recall event, whether the word is brand new
+    // or interleaved in for review — this is what actually schedules the
+    // word's next appearance, not just the growth-stage counter.
+    ref
+        .read(wordReviewProvider.notifier)
+        .rate(current.id, correct: isCorrect);
   }
 
   void _nextWord() {
     setState(() {
       _currentIndex++;
-      _phase = _LessonPhase.introduce;
       if (_currentIndex < _words.length) {
+        _phase = _isReviewWord[_currentIndex]
+            ? _LessonPhase.quiz
+            : _LessonPhase.introduce;
         _prepareQuiz();
         _autoPlay(_words[_currentIndex].japanese);
       }
@@ -231,6 +298,10 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
       _answered = false;
       _selectedOption = -1;
       _answerResults = List.filled(retryWords.length, false);
+      // A missed word gets the full introduce step again regardless of
+      // whether it was new or an interleaved review — it clearly needs the
+      // reminder.
+      _isReviewWord = List.filled(retryWords.length, false);
       _isRetry = true;
       _phase = _LessonPhase.introduce;
       _prepareQuiz();
@@ -258,7 +329,7 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
     ref.read(progressProvider.notifier).addXp(xpEarned);
     if (_correctCount == _words.length) SoundService().playLessonComplete();
     if (mounted) {
-      AchievementBanner.show(
+      AchievementBanner.showLessonComplete(
         context,
         title: _correctCount == _words.length
             ? 'Perfect! +$xpEarned XP'
@@ -371,7 +442,9 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
                 padding: const EdgeInsets.only(bottom: 32),
                 child: FilledButton(
                   onPressed: () => setState(() {
-                    _phase = _LessonPhase.introduce;
+                    _phase = _isReviewWord.isNotEmpty && _isReviewWord[0]
+                        ? _LessonPhase.quiz
+                        : _LessonPhase.introduce;
                     if (_words.isNotEmpty) _autoPlay(_words[0].japanese);
                   }),
                   style: FilledButton.styleFrom(

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 import 'config/storage_keys.dart';
+import 'data/achievement_data.dart';
 import 'models/app_models.dart';
 import 'providers/achievement_state.dart';
 import 'providers/app_state.dart';
@@ -22,6 +23,7 @@ import 'views/snap_grade_view.dart';
 import 'views/writing_canvas_view.dart';
 import 'views/account_view.dart';
 import 'views/welcome_journey_view.dart';
+import 'widgets/achievement_banner.dart';
 import 'widgets/leo_sprite.dart';
 
 Future<void> main() async {
@@ -176,7 +178,30 @@ class _AppShellState extends ConsumerState<AppShell> {
     ref.listenManual(unlockedAchievementsProvider, (previous, next) {
       if (previous?.length == next.length) return;
       _scheduleBoardSync(next.length);
+      _celebrateNewUnlocks(previous ?? const [], next);
     });
+  }
+
+  /// Every one of the app's 85 achievements used to unlock in complete
+  /// silence. Newly unlocked achievements (there is almost always exactly
+  /// one, but a big XP jump could cross two thresholds at once) get a
+  /// celebration banner each, shown one after another rather than clobbering
+  /// each other in the same SnackBar slot.
+  void _celebrateNewUnlocks(
+    List<AchievementDefinition> previous,
+    List<AchievementDefinition> next,
+  ) {
+    final previousIds = previous.map((item) => item.id).toSet();
+    final newlyUnlocked = next
+        .where((item) => !previousIds.contains(item.id))
+        .toList();
+    if (newlyUnlocked.isEmpty) return;
+    for (var i = 0; i < newlyUnlocked.length; i++) {
+      Future.delayed(Duration(milliseconds: i * 5200), () {
+        if (!mounted) return;
+        AchievementBanner.showAchievementUnlocked(context, newlyUnlocked[i]);
+      });
+    }
   }
 
   @override
