@@ -13,6 +13,7 @@ import '../providers/sync_state.dart';
 import '../services/cloud_service.dart';
 import '../services/sound_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/leo_sprite.dart';
 
 class AccountView extends ConsumerStatefulWidget {
   const AccountView({super.key});
@@ -226,9 +227,16 @@ class _AccountViewState extends ConsumerState<AccountView> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              'Local first, cloud optional',
-              style: Theme.of(context).textTheme.headlineSmall,
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Local first, cloud optional',
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                ),
+                const LeoSprite(pose: LeoPose.sit, size: 40),
+              ],
             ),
             const SizedBox(height: 6),
             const Text(

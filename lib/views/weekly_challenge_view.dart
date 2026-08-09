@@ -10,6 +10,7 @@ import '../providers/app_state.dart';
 import '../providers/weekly_challenge_state.dart';
 import '../providers/word_progress_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/leo_sprite.dart';
 
 class WeeklyChallengeView extends ConsumerStatefulWidget {
   const WeeklyChallengeView({super.key});
@@ -128,7 +129,11 @@ class _WeeklyChallengeViewState extends ConsumerState<WeeklyChallengeView> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text('🏆', style: TextStyle(fontSize: 64)),
+                const LeoSprite(
+                  pose: LeoPose.celebrate,
+                  size: 120,
+                  semanticLabel: 'Leo celebrates your finished weekly challenge',
+                ),
                 const SizedBox(height: 12),
                 const Text(
                   'This week is complete!',
@@ -154,9 +159,25 @@ class _WeeklyChallengeViewState extends ConsumerState<WeeklyChallengeView> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                challenge.challengeType.label,
-                style: Theme.of(context).textTheme.headlineSmall,
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      challenge.challengeType.label,
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                  ),
+                  LeoSprite(
+                    pose: _answered
+                        ? (_selected != null &&
+                                  question.options[_selected!] ==
+                                      question.correct
+                              ? LeoPose.smile
+                              : LeoPose.meow)
+                        : LeoPose.curious,
+                    size: 48,
+                  ),
+                ],
               ),
               const SizedBox(height: 4),
               Text(

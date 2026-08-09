@@ -5,6 +5,7 @@ import '../data/grammar_repository.dart';
 import '../models/grammar_models.dart';
 import '../providers/grammar_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/leo_sprite.dart';
 import 'grammar_lesson_view.dart';
 
 class GrammarLibraryView extends ConsumerStatefulWidget {
@@ -88,6 +89,12 @@ class _GrammarLibraryViewState extends ConsumerState<GrammarLibraryView> {
                             ? Icons.bookmark_rounded
                             : Icons.bookmark_border_rounded,
                       ),
+                    ),
+                    const SizedBox(width: 8),
+                    const LeoSprite(
+                      pose: LeoPose.read,
+                      size: 44,
+                      semanticLabel: 'Leo studies the grammar atlas with you',
                     ),
                   ],
                 ),

@@ -5,6 +5,7 @@ import '../data/word_bank.dart';
 import '../models/app_models.dart';
 import '../providers/word_progress_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/leo_sprite.dart';
 import 'word_lesson_view.dart';
 
 class JourneyView extends ConsumerWidget {
@@ -29,9 +30,14 @@ class JourneyView extends ConsumerWidget {
                 children: [
                   Row(
                     children: [
-                      const Icon(Icons.trending_up_rounded,
-                          color: AppColors.persimmon),
-                      const SizedBox(width: 10),
+                      LeoSprite(
+                        pose: overallProgress >= 1
+                            ? LeoPose.celebrate
+                            : LeoPose.walkA,
+                        size: 40,
+                        semanticLabel: 'Leo walks the route beside you',
+                      ),
+                      const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           '${wordProgress.wordsLearned} of 500 words',

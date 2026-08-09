@@ -7,6 +7,7 @@ import '../providers/achievement_state.dart';
 import '../providers/app_state.dart';
 import '../providers/word_progress_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/leo_sprite.dart';
 
 class PostcardsView extends ConsumerWidget {
   const PostcardsView({super.key});
@@ -22,7 +23,11 @@ class PostcardsView extends ConsumerWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Text('📬', style: TextStyle(fontSize: 64)),
+              const LeoSprite(
+                pose: LeoPose.curious,
+                size: 110,
+                semanticLabel: 'Leo waits curiously for the postcards to unlock',
+              ),
               const SizedBox(height: 16),
               Text(
                 'Postcards are locked',

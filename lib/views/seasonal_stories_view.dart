@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/festival_calendar_data.dart';
 import '../providers/festival_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/leo_sprite.dart';
 
 typedef SeasonalFeature = ({String emoji, String title, String description});
 
@@ -225,9 +226,20 @@ class SeasonalStoriesView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              '24 stories through the year',
-              style: Theme.of(context).textTheme.headlineSmall,
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    '24 stories through the year',
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                ),
+                const LeoSprite(
+                  pose: LeoPose.love,
+                  size: 44,
+                  semanticLabel: 'Leo loves the seasonal stories',
+                ),
+              ],
             ),
             const SizedBox(height: 6),
             const Text(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/course_section.dart';
 import '../theme/app_theme.dart';
+import '../widgets/leo_sprite.dart';
 
 class CefrGuideView extends StatelessWidget {
   const CefrGuideView({super.key});
@@ -13,9 +14,20 @@ class CefrGuideView extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'What do the levels mean?',
-            style: Theme.of(context).textTheme.headlineSmall,
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'What do the levels mean?',
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
+              ),
+              const LeoSprite(
+                pose: LeoPose.read,
+                size: 48,
+                semanticLabel: 'Leo reads through the level guide with you',
+              ),
+            ],
           ),
           const SizedBox(height: 6),
           const Text(

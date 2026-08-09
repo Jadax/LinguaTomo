@@ -6,6 +6,7 @@ import '../models/character_entry.dart';
 import '../services/speech_service.dart';
 import '../theme/app_theme.dart';
 import '../views/writing_canvas_view.dart';
+import '../widgets/leo_sprite.dart';
 
 @immutable
 class GridFilterState {
@@ -364,7 +365,11 @@ class _EmptyResults extends StatelessWidget {
       padding: const EdgeInsets.all(28),
       child: Column(
         children: [
-          const Text('🐾', style: TextStyle(fontSize: 38)),
+          const LeoSprite(
+            pose: LeoPose.curious,
+            size: 72,
+            semanticLabel: 'Leo looks around, puzzled',
+          ),
           const SizedBox(height: 8),
           Text(
             'Leo could not find that one.',

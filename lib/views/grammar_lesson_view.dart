@@ -6,6 +6,7 @@ import '../models/grammar_models.dart';
 import '../providers/grammar_state.dart';
 import '../services/speech_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/leo_sprite.dart';
 
 class GrammarLessonView extends ConsumerStatefulWidget {
   const GrammarLessonView({required this.point, super.key});
@@ -232,9 +233,19 @@ class _RecallCheck extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            'A tiny recall check',
-            style: Theme.of(context).textTheme.titleMedium,
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'A tiny recall check',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+              LeoSprite(
+                pose: revealed ? LeoPose.smile : LeoPose.curious,
+                size: 40,
+              ),
+            ],
           ),
           const Text('Look away, recall the pattern, then answer honestly.'),
           const SizedBox(height: 10),

@@ -50,6 +50,14 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
   late final bool _isFirstLesson;
   late final bool _isReverseQuiz;
 
+  /// Advanced+ lessons ask the learner to type the romaji from memory rather
+  /// than recognise it among options — production recall is a meaningfully
+  /// harder and more useful test than multiple choice, and the app had no
+  /// quiz format anywhere that demanded it.
+  late final bool _isTypedQuiz;
+  final _typedController = TextEditingController();
+  var _typedWasCorrect = false;
+
   /// True for a word already learned that was mixed into this lesson purely
   /// for spaced-repetition practice (see [_interleaveDueReviews]). A review
   /// word skips the introduce phase entirely — the learner already met it —
@@ -118,6 +126,8 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
     _isReverseQuiz =
         highestTier.index >= DifficultyTier.intermediate.index &&
         !_isFirstLesson;
+    _isTypedQuiz =
+        highestTier.index >= DifficultyTier.advanced.index && !_isFirstLesson;
     if (_showIntro) {
       _phase = _LessonPhase.intro;
     } else {
@@ -172,6 +182,7 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
   @override
   void dispose() {
     _speech.dispose();
+    _typedController.dispose();
     super.dispose();
   }
 
@@ -189,6 +200,8 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
     final current = _words[_currentIndex];
     _answered = false;
     _selectedOption = -1;
+    _typedController.clear();
+    if (_isTypedQuiz) return;
     if (_isReverseQuiz) {
       // Reverse: show English, pick the correct Japanese.
       final correctAnswer = current.japanese;
@@ -263,6 +276,33 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
     ref
         .read(wordReviewProvider.notifier)
         .rate(current.id, correct: isCorrect);
+  }
+
+  /// Normalises romaji for comparison: case and stray whitespace should
+  /// never be the reason a correct answer is marked wrong.
+  String _normalizeRomaji(String input) =>
+      input.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
+
+  void _checkTypedAnswer() {
+    if (_answered) return;
+    final current = _words[_currentIndex];
+    final isCorrect =
+        _normalizeRomaji(_typedController.text) ==
+        _normalizeRomaji(current.romaji);
+    setState(() {
+      _answered = true;
+      _typedWasCorrect = isCorrect;
+    });
+    if (isCorrect) {
+      _correctCount++;
+      SoundService().playCorrect();
+      HapticsService.correct();
+    } else {
+      SoundService().playWrong();
+      HapticsService.wrong();
+    }
+    _answerResults[_currentIndex] = isCorrect;
+    ref.read(wordReviewProvider.notifier).rate(current.id, correct: isCorrect);
   }
 
   void _nextWord() {
@@ -574,6 +614,7 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
   // Reverse: show English meaning, pick the Japanese word.
   Widget _buildQuiz() {
     final word = _words[_currentIndex];
+    if (_isTypedQuiz) return _buildTypedQuiz(word);
     if (_isReverseQuiz) return _buildReverseQuiz(word);
     return ResponsiveContent(
       fillHeight: true,
@@ -809,6 +850,170 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
                       fontSize: 13,
                       fontWeight: FontWeight.w800,
                       color: _answerResults[_currentIndex]
+                          ? AppColors.matcha
+                          : AppColors.persimmon,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          if (_answered)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 24),
+              child: FilledButton(
+                onPressed: _nextWord,
+                child: Text(
+                  _currentIndex < _words.length - 1
+                      ? 'Next word'
+                      : 'See results',
+                  style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  // ── TYPED QUIZ PHASE ──────────────────────────────────────────────
+  // For advanced+: show English meaning, type the Japanese romaji from
+  // memory. Production recall, not recognition among options.
+  Widget _buildTypedQuiz(Word word) {
+    return ResponsiveContent(
+      fillHeight: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(height: 20),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+            decoration: BoxDecoration(
+              color: AppColors.matcha.withValues(alpha: .08),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Column(
+              children: [
+                Text(
+                  word.english,
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.matcha,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  word.category.label,
+                  style: const TextStyle(fontSize: 12, color: AppColors.muted),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'Type the romaji from memory',
+            style: Theme.of(context).textTheme.titleMedium,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 16),
+          TextField(
+            controller: _typedController,
+            enabled: !_answered,
+            autofocus: true,
+            textAlign: TextAlign.center,
+            textInputAction: TextInputAction.done,
+            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+            decoration: InputDecoration(
+              hintText: 'e.g. konnichiwa',
+              filled: true,
+              fillColor: _answered
+                  ? (_typedWasCorrect
+                        ? AppColors.matcha.withValues(alpha: .12)
+                        : AppColors.persimmon.withValues(alpha: .1))
+                  : null,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+            onSubmitted: (_) => _checkTypedAnswer(),
+          ),
+          if (!_answered) ...[
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: _checkTypedAnswer,
+              child: const Text(
+                'Check',
+                style: TextStyle(fontWeight: FontWeight.w800),
+              ),
+            ),
+          ],
+          if (_answered) ...[
+            const SizedBox(height: 16),
+            Text(
+              _typedWasCorrect ? 'Correct!' : 'The answer: ${word.romaji}',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w900,
+                color: _typedWasCorrect
+                    ? AppColors.matcha
+                    : AppColors.persimmon,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Center(
+              child: GestureDetector(
+                onTap: () => _speech.speakJapanese(word.japanese),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      word.japanese,
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(fontWeight: FontWeight.w900),
+                    ),
+                    const SizedBox(width: 6),
+                    const Icon(
+                      Icons.volume_up_rounded,
+                      color: AppColors.persimmon,
+                      size: 20,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+          const Spacer(),
+          if (_answered && word.hasExample) ...[
+            _ContextSentence(
+              sentence: word.exampleSentence!,
+              translation: word.exampleTranslation!,
+              onTap: () => _speech.speakJapanese(word.exampleSentence!),
+            ),
+            const SizedBox(height: 8),
+          ],
+          if (_answered)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  LeoSprite(
+                    pose: _typedWasCorrect ? LeoPose.smile : LeoPose.meow,
+                    size: 44,
+                    semanticLabel: _typedWasCorrect
+                        ? 'Leo is happy with your answer'
+                        : 'Leo encourages you to try again',
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    _typedWasCorrect ? 'Yes!' : 'Almost!',
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800,
+                      color: _typedWasCorrect
                           ? AppColors.matcha
                           : AppColors.persimmon,
                     ),

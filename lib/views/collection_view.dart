@@ -9,6 +9,7 @@ import '../models/app_models.dart';
 import '../providers/achievement_state.dart';
 import '../providers/app_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/leo_sprite.dart';
 
 class CollectionView extends ConsumerWidget {
   const CollectionView({super.key});
@@ -45,9 +46,20 @@ class CollectionView extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              'Your cosy world',
-              style: Theme.of(context).textTheme.headlineSmall,
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Your cosy world',
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                ),
+                const LeoSprite(
+                  pose: LeoPose.sit,
+                  size: 44,
+                  semanticLabel: 'Leo sits at home in your nest',
+                ),
+              ],
             ),
             const SizedBox(height: 4),
             Text(
