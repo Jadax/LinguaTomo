@@ -728,7 +728,26 @@ class _NestRoomState extends State<_NestRoom> {
   @override
   void initState() {
     super.initState();
-    // Leo shows little personality bursts every so often.
+    _startReactionsIfUnlocked();
+  }
+
+  @override
+  void didUpdateWidget(covariant _NestRoom oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // A "Leo reaction" achievement can unlock while this screen stays
+    // mounted; start the ambient reactions the moment that happens rather
+    // than requiring a navigation round-trip.
+    if (widget.reactionsUnlocked && !oldWidget.reactionsUnlocked) {
+      _startReactionsIfUnlocked();
+    }
+  }
+
+  /// Ambient personality bursts are the actual reward behind every
+  /// "Leo reaction" achievement — this used to run unconditionally
+  /// regardless of [widget.reactionsUnlocked], so every learner already saw
+  /// them for free and unlocking the achievement changed nothing.
+  void _startReactionsIfUnlocked() {
+    if (!widget.reactionsUnlocked || _reactionTimer != null) return;
     _reactionTimer = Timer.periodic(const Duration(seconds: 15), (_) {
       if (!mounted || widget.reduceMotion || _walking) return;
       setState(() {
