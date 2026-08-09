@@ -110,8 +110,10 @@ class _ReviewViewState extends ConsumerState<ReviewView> {
                         }
                         if (dueKanjiSymbols.isNotEmpty) {
                           final symbol = dueKanjiSymbols.first;
-                          final entry = characterLibrary[CharacterSet.kanjiN5]!
-                              .firstWhere((item) => item.symbol == symbol);
+                          final entry = [
+                            ...characterLibrary[CharacterSet.kanjiN5]!,
+                            ...characterLibrary[CharacterSet.kanjiN4]!,
+                          ].firstWhere((item) => item.symbol == symbol);
                           return _KanjiReviewCard(
                             entry: entry,
                             remaining: totalDue,

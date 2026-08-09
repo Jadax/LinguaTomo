@@ -135,6 +135,10 @@ class _KanaGridViewState extends ConsumerState<KanaGridView> {
                     value: CharacterSet.kanjiN5,
                     label: Text('N5 Kanji'),
                   ),
+                  ButtonSegment(
+                    value: CharacterSet.kanjiN4,
+                    label: Text('N4 Kanji'),
+                  ),
                 ],
                 selected: {filter.set},
                 showSelectedIcon: false,
@@ -142,7 +146,8 @@ class _KanaGridViewState extends ConsumerState<KanaGridView> {
                     .read(gridFilterProvider.notifier)
                     .selectSet(value.first),
               ),
-              if (filter.set != CharacterSet.kanjiN5) ...[
+              if (filter.set == CharacterSet.hiragana ||
+                  filter.set == CharacterSet.katakana) ...[
                 const SizedBox(height: 10),
                 OutlinedButton.icon(
                   onPressed: () => Navigator.of(context).push(
@@ -198,7 +203,9 @@ class _KanaGridViewState extends ConsumerState<KanaGridView> {
                           onAudio: () => _play(entry),
                           onOpen: () => _showDetails(
                             entry,
-                            isKanji: filter.set == CharacterSet.kanjiN5,
+                            isKanji:
+                                filter.set == CharacterSet.kanjiN5 ||
+                                filter.set == CharacterSet.kanjiN4,
                           ),
                         );
                       },

@@ -86,7 +86,7 @@ class _KanaQuizViewState extends State<KanaQuizView> {
   String get _setLabel => switch (widget.set) {
     CharacterSet.hiragana => 'Hiragana',
     CharacterSet.katakana => 'Katakana',
-    CharacterSet.kanjiN5 => 'Kanji',
+    CharacterSet.kanjiN5 || CharacterSet.kanjiN4 => 'Kanji',
   };
 
   @override

@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-enum CharacterSet { hiragana, katakana, kanjiN5 }
+enum CharacterSet { hiragana, katakana, kanjiN5, kanjiN4 }
 
 @immutable
 class CharacterEntry {

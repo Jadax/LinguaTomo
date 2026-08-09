@@ -33,4 +33,22 @@ void main() {
       expect(entry.examples, isNotEmpty);
     }
   });
+
+  test('N4 kanji set has unique symbols and complete fields', () {
+    final entries = characterLibrary[CharacterSet.kanjiN4]!;
+    expect(entries.length, greaterThanOrEqualTo(50));
+    expect(entries.map((e) => e.symbol).toSet(), hasLength(entries.length));
+    for (final entry in entries) {
+      expect(entry.symbol, isNotEmpty);
+      expect(entry.reading, isNotEmpty);
+      expect(entry.meaning, isNotEmpty);
+      expect(entry.examples, isNotEmpty);
+    }
+  });
+
+  test('no kanji symbol is taught at both N5 and N4', () {
+    final n5 = characterLibrary[CharacterSet.kanjiN5]!.map((e) => e.symbol);
+    final n4 = characterLibrary[CharacterSet.kanjiN4]!.map((e) => e.symbol);
+    expect(n5.toSet().intersection(n4.toSet()), isEmpty);
+  });
 }

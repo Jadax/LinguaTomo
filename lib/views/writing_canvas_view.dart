@@ -104,6 +104,7 @@ final _practiceCharacters = CharacterSet.values
                 CharacterSet.hiragana => 'hiragana',
                 CharacterSet.katakana => 'katakana',
                 CharacterSet.kanjiN5 => 'N5 kanji',
+                CharacterSet.kanjiN4 => 'N4 kanji',
               }}',
               const [],
             );
