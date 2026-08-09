@@ -109,6 +109,9 @@ class DashboardView extends ConsumerWidget {
                 icon: Icons.local_fire_department_rounded,
                 value: '${progress.streak}',
                 label: 'days',
+                tooltip: progress.streakFreezes == 0
+                    ? 'No streak freezes left'
+                    : '${progress.streakFreezes} streak freeze${progress.streakFreezes == 1 ? '' : 's'} saved for a missed day',
               ),
               const SizedBox(width: 8),
               _StatPill(
@@ -1546,28 +1549,33 @@ class _StatPill extends StatelessWidget {
     required this.icon,
     required this.value,
     required this.label,
+    this.tooltip,
   });
   final IconData icon;
   final String value;
   final String label;
+  final String? tooltip;
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-    decoration: BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(16),
-    ),
-    child: Row(
-      children: [
-        Icon(icon, size: 18, color: AppColors.persimmon),
-        const SizedBox(width: 4),
-        Text(
-          '$value $label',
-          style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12),
-        ),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final pill = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        children: [
+          Icon(icon, size: 18, color: AppColors.persimmon),
+          const SizedBox(width: 4),
+          Text(
+            '$value $label',
+            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12),
+          ),
+        ],
+      ),
+    );
+    return tooltip == null ? pill : Tooltip(message: tooltip!, child: pill);
+  }
 }
 
 class _Evidence extends StatelessWidget {

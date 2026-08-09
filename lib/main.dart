@@ -172,6 +172,7 @@ class _AppShellState extends ConsumerState<AppShell> {
   void initState() {
     super.initState();
     AppNavigation.goTo = _selectPage;
+    ref.read(progressProvider.notifier).reconcileStreak();
     ref.listenManual(progressProvider, (_, _) => _scheduleSync());
     ref.listenManual(handwritingHistoryProvider, (_, _) => _scheduleSync());
     ref.listenManual(wordProgressProvider, (_, _) => _scheduleSync());

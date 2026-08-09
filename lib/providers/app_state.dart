@@ -174,7 +174,57 @@ class ProgressNotifier extends Notifier<LearnerProgress> {
       activityDates: _stringSet(raw['activityDates']),
       xp: _storedInt(raw['xp'], 0),
       streakFreezes: _storedInt(raw['streakFreezes'], 2),
+      frozenDates: _stringSet(raw['frozenDates']),
+      streakFreezeWatermark: _storedInt(raw['streakFreezeWatermark'], 0),
     );
+  }
+
+  static const _maxStreakFreezes = 2;
+
+  /// Bridges yesterday with a streak freeze if it was missed but the day
+  /// before had real activity, and awards a fresh freeze every 7-day streak
+  /// milestone. `streakFreezes` used to exist only as inert state — tracked,
+  /// persisted, even cloud-synced — with nothing anywhere that ever spent or
+  /// replenished it, so a missed day always broke the streak regardless of
+  /// how many freezes a learner had. Call once per app session after
+  /// [progressProvider] has loaded; both effects are idempotent, so calling
+  /// it more than once in a day is harmless.
+  Future<void> reconcileStreak() async {
+    final now = DateTime.now();
+    final yesterday = dateKey(now.subtract(const Duration(days: 1)));
+    final dayBefore = dateKey(now.subtract(const Duration(days: 2)));
+    final effective = {...state.activityDates, ...state.frozenDates};
+
+    var frozenDates = state.frozenDates;
+    var streakFreezes = state.streakFreezes;
+    var changed = false;
+
+    if (!effective.contains(yesterday) &&
+        effective.contains(dayBefore) &&
+        streakFreezes > 0) {
+      frozenDates = {...frozenDates, yesterday};
+      streakFreezes -= 1;
+      changed = true;
+    }
+
+    final currentStreak = consecutiveDayStreak({
+      ...state.activityDates,
+      ...frozenDates,
+    });
+    var watermark = state.streakFreezeWatermark;
+    while (currentStreak >= watermark + 7) {
+      watermark += 7;
+      if (streakFreezes < _maxStreakFreezes) streakFreezes += 1;
+      changed = true;
+    }
+
+    if (!changed) return;
+    state = state.copyWith(
+      frozenDates: frozenDates,
+      streakFreezes: streakFreezes,
+      streakFreezeWatermark: watermark,
+    );
+    await _persist();
   }
 
   Future<void> completeMission(Mission mission) async {
@@ -225,6 +275,8 @@ class ProgressNotifier extends Notifier<LearnerProgress> {
       'activityDates': state.activityDates.toList(),
       'xp': state.xp,
       'streakFreezes': state.streakFreezes,
+      'frozenDates': state.frozenDates.toList(),
+      'streakFreezeWatermark': state.streakFreezeWatermark,
     });
   }
 
@@ -277,6 +329,14 @@ class ProgressNotifier extends Notifier<LearnerProgress> {
       },
       xp: _maxInt(state.xp, remote['xp']),
       streakFreezes: _maxInt(state.streakFreezes, remote['streak_freezes']),
+      frozenDates: {
+        ...state.frozenDates,
+        ..._stringSet(remote['frozen_dates']),
+      },
+      streakFreezeWatermark: _maxInt(
+        state.streakFreezeWatermark,
+        remote['streak_freeze_watermark'],
+      ),
     );
     if (merged == state) return false;
     state = merged;

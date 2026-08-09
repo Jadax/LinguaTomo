@@ -292,6 +292,8 @@ class LearnerProgress {
     this.activityDates = const {},
     this.xp = 0,
     this.streakFreezes = 2,
+    this.frozenDates = const {},
+    this.streakFreezeWatermark = 0,
   });
 
   final Set<String> completedMissions;
@@ -303,6 +305,17 @@ class LearnerProgress {
   final int xp;
   final int streakFreezes;
 
+  /// Calendar days a streak freeze bridged instead of real activity — see
+  /// [ProgressNotifier.reconcileStreak]. Kept separate from [activityDates]
+  /// so a frozen day is never mistaken for genuine practice in learning
+  /// stats, while still counting toward [streak] itself.
+  final Set<String> frozenDates;
+
+  /// The highest streak length (in whole weeks) a freeze has already been
+  /// awarded for, so the weekly bonus in [ProgressNotifier.reconcileStreak]
+  /// grants once per milestone rather than once per app launch.
+  final int streakFreezeWatermark;
+
   LearnerProgress copyWith({
     Set<String>? completedMissions,
     Set<String>? placedOutMissions,
@@ -312,6 +325,8 @@ class LearnerProgress {
     Set<String>? activityDates,
     int? xp,
     int? streakFreezes,
+    Set<String>? frozenDates,
+    int? streakFreezeWatermark,
   }) => LearnerProgress(
     completedMissions: completedMissions ?? this.completedMissions,
     placedOutMissions: placedOutMissions ?? this.placedOutMissions,
@@ -321,6 +336,8 @@ class LearnerProgress {
     activityDates: activityDates ?? this.activityDates,
     xp: xp ?? this.xp,
     streakFreezes: streakFreezes ?? this.streakFreezes,
+    frozenDates: frozenDates ?? this.frozenDates,
+    streakFreezeWatermark: streakFreezeWatermark ?? this.streakFreezeWatermark,
   );
 
   /// Value equality keeps Riverpod from rebuilding — and the cloud debounce
@@ -336,7 +353,9 @@ class LearnerProgress {
           mapEquals(skillEvidence, other.skillEvidence) &&
           setEquals(activityDates, other.activityDates) &&
           xp == other.xp &&
-          streakFreezes == other.streakFreezes;
+          streakFreezes == other.streakFreezes &&
+          setEquals(frozenDates, other.frozenDates) &&
+          streakFreezeWatermark == other.streakFreezeWatermark;
 
   @override
   int get hashCode => Object.hash(
@@ -348,11 +367,16 @@ class LearnerProgress {
     activityDates.length,
     xp,
     streakFreezes,
+    frozenDates.length,
+    streakFreezeWatermark,
   );
 
   int get verifiedCanDos => completedMissions.length;
 
-  int get streak => consecutiveDayStreak(activityDates);
+  /// A day a streak freeze bridged counts the same as a day of real
+  /// practice for the visible streak count — that is the entire point of
+  /// spending a freeze.
+  int get streak => consecutiveDayStreak({...activityDates, ...frozenDates});
 
   int get level => (xp / 100).floor();
 

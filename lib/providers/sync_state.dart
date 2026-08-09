@@ -123,6 +123,8 @@ class SyncNotifier extends Notifier<SyncState> {
       'activity_dates': progress.activityDates.toList(),
       'xp': progress.xp,
       'streak_freezes': progress.streakFreezes,
+      'frozen_dates': progress.frozenDates.toList(),
+      'streak_freeze_watermark': progress.streakFreezeWatermark,
       'handwriting': handwriting
           .map(
             (record) => {
