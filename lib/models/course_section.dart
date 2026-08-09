@@ -1,28 +1,3 @@
-import 'app_models.dart';
-
-/// A themed group of words, like a Duolingo unit or skill.
-class CourseSection {
-  const CourseSection({
-    required this.id,
-    required this.title,
-    required this.emoji,
-    required this.tier,
-    required this.cefr,
-    required this.jlpt,
-    required this.description,
-    required this.words,
-  });
-
-  final String id;
-  final String title;
-  final String emoji;
-  final DifficultyTier tier;
-  final String cefr;
-  final String jlpt;
-  final String description;
-  final List<Word> words;
-}
-
 /// CEFR level descriptors for the explanation view.
 const cefrDescriptions = <String, String>{
   'Pre-A1': 'Absolute beginner. Greetings, numbers, colours, basic phrases. You can say hello and introduce yourself.',
@@ -41,20 +16,3 @@ const jlptDescriptions = <String, String>{
   'N2': 'Pre-advanced Japanese. ~1000 kanji, ~6000 words. Understand complex topics and conversations.',
   'N1': 'Advanced Japanese. ~2000 kanji, ~10000 words. Understand nuanced arguments and abstract texts.',
 };
-
-/// A themed word section — the building block for browsing and lessons.
-class WordThemeSection {
-  const WordThemeSection({
-    required this.theme,
-    required this.emoji,
-    required this.tier,
-    required this.cefr,
-    required this.jlpt,
-    required this.desc,
-    required this.words,
-  });
-
-  final String theme, emoji, cefr, jlpt, desc;
-  final DifficultyTier tier;
-  final List<Word> words;
-}

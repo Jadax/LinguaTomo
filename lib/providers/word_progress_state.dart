@@ -366,8 +366,3 @@ final wordProgressProvider =
     NotifierProvider<WordProgressNotifier, WordProgress>(
       WordProgressNotifier.new,
     );
-
-final currentLessonProvider = Provider<List<Word>>((ref) {
-  final notifier = ref.read(wordProgressProvider.notifier);
-  return notifier.generateLesson();
-});

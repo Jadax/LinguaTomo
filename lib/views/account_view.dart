@@ -362,6 +362,26 @@ class _AccountViewState extends ConsumerState<AccountView> {
                       : 'Back up progress now',
                 ),
               ),
+              const SizedBox(height: 6),
+              Row(
+                children: [
+                  Icon(
+                    _syncStatusIcon(sync.status),
+                    size: 16,
+                    color: _syncStatusColor(sync.status),
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      _syncStatusLabel(sync),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: _syncStatusColor(sync.status),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
               TextButton(
                 onPressed: () async {
                   await ref.read(syncProvider.notifier).syncNow();
@@ -412,6 +432,47 @@ class _AccountViewState extends ConsumerState<AccountView> {
       ),
     );
   }
+}
+
+/// [SyncStatus] carried distinct copy for offline and error already, but the
+/// button and its surrounding text never actually changed appearance for
+/// them — an offline learner and one mid-sync error looked identical to a
+/// learner who had simply never touched the backup button.
+IconData _syncStatusIcon(SyncStatus status) => switch (status) {
+  SyncStatus.synced => Icons.cloud_done_rounded,
+  SyncStatus.syncing => Icons.cloud_sync_rounded,
+  SyncStatus.offline => Icons.cloud_off_rounded,
+  SyncStatus.error => Icons.error_outline_rounded,
+  SyncStatus.localOnly ||
+  SyncStatus.signedOut ||
+  SyncStatus.ready => Icons.cloud_outlined,
+};
+
+Color _syncStatusColor(SyncStatus status) => switch (status) {
+  SyncStatus.synced => AppColors.matcha,
+  SyncStatus.offline || SyncStatus.error => AppColors.persimmon,
+  SyncStatus.syncing ||
+  SyncStatus.localOnly ||
+  SyncStatus.signedOut ||
+  SyncStatus.ready => AppColors.muted,
+};
+
+String _syncStatusLabel(SyncState sync) {
+  if (sync.status == SyncStatus.offline) return 'Offline — will back up once reconnected.';
+  if (sync.status == SyncStatus.error) return 'Last backup attempt failed. Your local progress is safe.';
+  if (sync.status == SyncStatus.syncing) return 'Backing up now…';
+  final lastSync = sync.lastSync;
+  if (lastSync == null) return 'Not backed up yet.';
+  return 'Last backed up ${_relativeTime(lastSync)}.';
+}
+
+String _relativeTime(DateTime time) {
+  final diff = DateTime.now().difference(time);
+  if (diff.inMinutes < 1) return 'just now';
+  if (diff.inMinutes < 60) return '${diff.inMinutes}m ago';
+  if (diff.inHours < 24) return '${diff.inHours}h ago';
+  final days = diff.inDays;
+  return '$days day${days == 1 ? '' : 's'} ago';
 }
 
 class _SoundSettingsCard extends StatefulWidget {

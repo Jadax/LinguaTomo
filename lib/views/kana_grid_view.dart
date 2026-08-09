@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/character_data.dart';
 import '../models/character_entry.dart';
 import '../providers/kanji_garden_state.dart';
+import '../services/sound_service.dart';
 import '../services/speech_service.dart';
 import '../theme/app_theme.dart';
 import '../views/kana_quiz_view.dart';
@@ -212,6 +213,7 @@ class _KanaGridViewState extends ConsumerState<KanaGridView> {
   }
 
   void _showDetails(CharacterEntry entry, {required bool isKanji}) {
+    SoundService().playOpen();
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,

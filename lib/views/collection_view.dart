@@ -8,6 +8,7 @@ import '../data/curriculum_data.dart';
 import '../models/app_models.dart';
 import '../providers/achievement_state.dart';
 import '../providers/app_state.dart';
+import '../services/sound_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/leo_sprite.dart';
 
@@ -378,10 +379,7 @@ class _AchievementCard extends StatelessWidget {
                   ),
                 ),
                 const Spacer(),
-                LinearProgressIndicator(
-                  value: fraction,
-                  minHeight: 6,
-                ),
+                LinearProgressIndicator(value: fraction, minHeight: 6),
                 const SizedBox(height: 5),
                 Text(
                   unlocked
@@ -408,56 +406,61 @@ class _AchievementCard extends StatelessWidget {
     bool unlocked,
     bool hidden,
     double fraction,
-  ) => showModalBottomSheet<void>(
-    context: context,
-    showDragHandle: true,
-    builder: (context) => SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(24, 0, 24, 28),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              unlocked || (!hidden && fraction > 0)
-                  ? achievement.emoji
-                  : hidden
-                  ? '🌙'
-                  : '✨',
-              style: const TextStyle(fontSize: 52),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              hidden
-                  ? 'A secret memory'
-                  : !unlocked && fraction == 0
-                  ? 'A hidden memory'
-                  : achievement.title,
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              hidden
-                  ? 'Leo will reveal this when your learning path reaches the right moment.'
-                  : !unlocked && fraction == 0
-                  ? 'Something cosy is waiting here. Keep learning and it will slowly come into focus.'
-                  : achievement.requirement,
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 12),
-            Chip(
-              label: Text('${rewardTypeLabel(achievement.rewardType)} reward'),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              unlocked
-                  ? achievement.reward
-                  : 'The exact reward is revealed when unlocked.',
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontWeight: FontWeight.w800),
-            ),
-          ],
+  ) {
+    SoundService().playOpen();
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                unlocked || (!hidden && fraction > 0)
+                    ? achievement.emoji
+                    : hidden
+                    ? '🌙'
+                    : '✨',
+                style: const TextStyle(fontSize: 52),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                hidden
+                    ? 'A secret memory'
+                    : !unlocked && fraction == 0
+                    ? 'A hidden memory'
+                    : achievement.title,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                hidden
+                    ? 'Leo will reveal this when your learning path reaches the right moment.'
+                    : !unlocked && fraction == 0
+                    ? 'Something cosy is waiting here. Keep learning and it will slowly come into focus.'
+                    : achievement.requirement,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 12),
+              Chip(
+                label: Text(
+                  '${rewardTypeLabel(achievement.rewardType)} reward',
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                unlocked
+                    ? achievement.reward
+                    : 'The exact reward is revealed when unlocked.',
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontWeight: FontWeight.w800),
+              ),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
