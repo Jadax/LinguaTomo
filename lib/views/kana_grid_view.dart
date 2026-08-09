@@ -6,6 +6,7 @@ import '../models/character_entry.dart';
 import '../providers/kanji_garden_state.dart';
 import '../services/speech_service.dart';
 import '../theme/app_theme.dart';
+import '../views/kana_quiz_view.dart';
 import '../views/writing_canvas_view.dart';
 import '../widgets/leo_sprite.dart';
 
@@ -140,6 +141,20 @@ class _KanaGridViewState extends ConsumerState<KanaGridView> {
                     .read(gridFilterProvider.notifier)
                     .selectSet(value.first),
               ),
+              if (filter.set != CharacterSet.kanjiN5) ...[
+                const SizedBox(height: 10),
+                OutlinedButton.icon(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => KanaQuizView(set: filter.set),
+                    ),
+                  ),
+                  icon: const Icon(Icons.quiz_rounded),
+                  label: Text(
+                    'Quiz me on ${filter.set == CharacterSet.hiragana ? 'Hiragana' : 'Katakana'}',
+                  ),
+                ),
+              ],
               const SizedBox(height: 12),
               TextField(
                 onChanged: ref.read(gridFilterProvider.notifier).search,
