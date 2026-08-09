@@ -11,6 +11,11 @@ import '../views/kana_quiz_view.dart';
 import '../views/writing_canvas_view.dart';
 import '../widgets/leo_sprite.dart';
 
+bool _isKanjiSet(CharacterSet set) => switch (set) {
+  CharacterSet.kanjiN5 || CharacterSet.kanjiN4 || CharacterSet.kanjiN3 => true,
+  CharacterSet.hiragana || CharacterSet.katakana => false,
+};
+
 @immutable
 class GridFilterState {
   const GridFilterState({this.set = CharacterSet.hiragana, this.query = ''});
@@ -137,7 +142,11 @@ class _KanaGridViewState extends ConsumerState<KanaGridView> {
                   ),
                   ButtonSegment(
                     value: CharacterSet.kanjiN4,
-                    label: Text('N4 Kanji'),
+                    label: Text('N4 Core'),
+                  ),
+                  ButtonSegment(
+                    value: CharacterSet.kanjiN3,
+                    label: Text('N3 Core'),
                   ),
                 ],
                 selected: {filter.set},
@@ -146,6 +155,14 @@ class _KanaGridViewState extends ConsumerState<KanaGridView> {
                     .read(gridFilterProvider.notifier)
                     .selectSet(value.first),
               ),
+              if (filter.set == CharacterSet.kanjiN4 ||
+                  filter.set == CharacterSet.kanjiN3) ...[
+                const SizedBox(height: 6),
+                Text(
+                  'A curated set of the most useful ${filter.set == CharacterSet.kanjiN4 ? 'N4' : 'N3'} kanji, not the complete official list.',
+                  style: const TextStyle(fontSize: 11, color: AppColors.muted),
+                ),
+              ],
               if (filter.set == CharacterSet.hiragana ||
                   filter.set == CharacterSet.katakana) ...[
                 const SizedBox(height: 10),
@@ -203,9 +220,7 @@ class _KanaGridViewState extends ConsumerState<KanaGridView> {
                           onAudio: () => _play(entry),
                           onOpen: () => _showDetails(
                             entry,
-                            isKanji:
-                                filter.set == CharacterSet.kanjiN5 ||
-                                filter.set == CharacterSet.kanjiN4,
+                            isKanji: _isKanjiSet(filter.set),
                           ),
                         );
                       },

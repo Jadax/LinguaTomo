@@ -46,9 +46,28 @@ void main() {
     }
   });
 
-  test('no kanji symbol is taught at both N5 and N4', () {
-    final n5 = characterLibrary[CharacterSet.kanjiN5]!.map((e) => e.symbol);
-    final n4 = characterLibrary[CharacterSet.kanjiN4]!.map((e) => e.symbol);
-    expect(n5.toSet().intersection(n4.toSet()), isEmpty);
+  test('N3 kanji set has unique symbols and complete fields', () {
+    final entries = characterLibrary[CharacterSet.kanjiN3]!;
+    expect(entries.length, greaterThanOrEqualTo(50));
+    expect(entries.map((e) => e.symbol).toSet(), hasLength(entries.length));
+    for (final entry in entries) {
+      expect(entry.symbol, isNotEmpty);
+      expect(entry.reading, isNotEmpty);
+      expect(entry.meaning, isNotEmpty);
+      expect(entry.examples, isNotEmpty);
+    }
+  });
+
+  test('no kanji symbol is taught at more than one tier', () {
+    final tiers = [
+      CharacterSet.kanjiN5,
+      CharacterSet.kanjiN4,
+      CharacterSet.kanjiN3,
+    ].map((set) => characterLibrary[set]!.map((e) => e.symbol).toSet()).toList();
+    for (var i = 0; i < tiers.length; i++) {
+      for (var j = i + 1; j < tiers.length; j++) {
+        expect(tiers[i].intersection(tiers[j]), isEmpty);
+      }
+    }
   });
 }

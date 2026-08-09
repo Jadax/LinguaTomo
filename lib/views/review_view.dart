@@ -113,6 +113,7 @@ class _ReviewViewState extends ConsumerState<ReviewView> {
                           final entry = [
                             ...characterLibrary[CharacterSet.kanjiN5]!,
                             ...characterLibrary[CharacterSet.kanjiN4]!,
+                            ...characterLibrary[CharacterSet.kanjiN3]!,
                           ].firstWhere((item) => item.symbol == symbol);
                           return _KanjiReviewCard(
                             entry: entry,
