@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -28,6 +29,9 @@ class _WeeklyChallengeViewState extends ConsumerState<WeeklyChallengeView> {
   int? _selected;
   bool _answered = false;
   bool _finished = false;
+  Timer? _speedTimer;
+  int _secondsLeft = 60;
+  bool _timedOut = false;
 
   @override
   void initState() {
@@ -35,6 +39,27 @@ class _WeeklyChallengeViewState extends ConsumerState<WeeklyChallengeView> {
     final challenge = ref.read(weeklyChallengeProvider);
     final progress = ref.read(wordProgressProvider);
     _questions = _buildQuestions(challenge.challengeType, progress);
+    if (challenge.challengeType == ChallengeType.speed) {
+      _speedTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (!mounted) return;
+        if (_secondsLeft <= 1) {
+          _speedTimer?.cancel();
+          setState(() {
+            _secondsLeft = 0;
+            _timedOut = true;
+          });
+          _finishChallenge();
+          return;
+        }
+        setState(() => _secondsLeft--);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _speedTimer?.cancel();
+    super.dispose();
   }
 
   List<_ChallengeQuestion> _buildQuestions(
@@ -58,10 +83,19 @@ class _WeeklyChallengeViewState extends ConsumerState<WeeklyChallengeView> {
         );
       }).toList();
     }
+    // Speed answers more words against a countdown; Memory tests genuine
+    // recall with the emoji/category hint removed, matching what the two
+    // challenge descriptions actually promise rather than reusing the plain
+    // Vocabulary Sprint format under a different name.
+    final wordCount = switch (type) {
+      ChallengeType.speed => 15,
+      ChallengeType.memory => 8,
+      _ => 10,
+    };
     final words =
         ref
             .read(weeklyChallengeProvider.notifier)
-            .generateChallengeWords(progress)
+            .generateChallengeWords(progress, count: wordCount)
           ..shuffle(_rng);
     final reverse = type == ChallengeType.speed;
     return words.map((word) {
@@ -91,7 +125,9 @@ class _WeeklyChallengeViewState extends ConsumerState<WeeklyChallengeView> {
       }
       return _ChallengeQuestion(
         prompt: reverse ? word.english : word.japanese,
-        hint: '${word.emoji} ${word.category.label}',
+        hint: type == ChallengeType.memory
+            ? 'Recall from memory — no hints'
+            : '${word.emoji} ${word.category.label}',
         correct: answer,
         options: [answer, ...distractors]..shuffle(_rng),
       );
@@ -108,6 +144,14 @@ class _WeeklyChallengeViewState extends ConsumerState<WeeklyChallengeView> {
       });
       return;
     }
+    await _finishChallenge();
+  }
+
+  /// Shared by the normal "last question answered" path and the Speed
+  /// Round's countdown running out — either way, whatever was answered
+  /// counts and anything left unanswered scores as wrong.
+  Future<void> _finishChallenge() async {
+    _speedTimer?.cancel();
     final score = ((_correct / _questions.length) * 100).round();
     final challenge = ref.read(weeklyChallengeProvider);
     if (!challenge.completed) {
@@ -135,9 +179,12 @@ class _WeeklyChallengeViewState extends ConsumerState<WeeklyChallengeView> {
                   semanticLabel: 'Leo celebrates your finished weekly challenge',
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'This week is complete!',
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
+                Text(
+                  _timedOut ? "Time's up!" : 'This week is complete!',
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w900,
+                  ),
                 ),
                 Text(
                   'Best score: ${challenge.bestScore}% · Come back next week for a new challenge.',
@@ -181,8 +228,30 @@ class _WeeklyChallengeViewState extends ConsumerState<WeeklyChallengeView> {
               ),
               const SizedBox(height: 4),
               Text(
-                'A gentle weekly check-in using what you have been learning.',
+                challenge.challengeType == ChallengeType.speed
+                    ? 'Quick thinking wins — answer as many as you can.'
+                    : 'A gentle weekly check-in using what you have been learning.',
               ),
+              if (challenge.challengeType == ChallengeType.speed) ...[
+                const SizedBox(height: 10),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Chip(
+                    avatar: const Icon(
+                      Icons.timer_rounded,
+                      size: 18,
+                      color: AppColors.persimmon,
+                    ),
+                    label: Text(
+                      '$_secondsLeft s left',
+                      style: const TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                    backgroundColor: _secondsLeft <= 10
+                        ? AppColors.persimmon.withValues(alpha: .15)
+                        : null,
+                  ),
+                ),
+              ],
               const SizedBox(height: 22),
               Card(
                 color: AppColors.sakura.withValues(alpha: .4),

@@ -127,20 +127,20 @@ class WeeklyChallengeNotifier extends Notifier<WeeklyChallenge> {
 
   int _storedInt(dynamic value) => value is num ? value.toInt() : 0;
 
-  List<Word> generateChallengeWords(WordProgress wordProgress) {
+  List<Word> generateChallengeWords(WordProgress wordProgress, {int count = 10}) {
     final rng = math.Random();
     final available = wordBank
         .where((w) => wordProgress.completedWords.contains(w.id))
         .toList();
-    if (available.length >= 10) {
+    if (available.length >= count) {
       available.shuffle(rng);
-      return available.take(10).toList();
+      return available.take(count).toList();
     }
     final pool = wordBank
         .where((w) => w.tier.index <= wordProgress.currentTier.index)
         .toList();
     pool.shuffle(rng);
-    return pool.take(10).toList();
+    return pool.take(count).toList();
   }
 
   Future<void> completeChallenge(int score) async {
