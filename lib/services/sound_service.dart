@@ -16,7 +16,22 @@ class SoundService {
 
   static const _soundMutedKey = 'sound_muted';
 
-  final AudioPlayer _player = AudioPlayer();
+  /// Lazily created on first real playback rather than as a field
+  /// initializer. `SoundService()` is constructed eagerly in `initState`
+  /// during app boot; a synchronous failure inside `AudioPlayer()` itself
+  /// (platform channel registration hiccups have been observed on web) must
+  /// never be able to take the whole app down with it before a single frame
+  /// has rendered.
+  AudioPlayer? _player;
+
+  AudioPlayer? _ensurePlayer() {
+    if (_player != null) return _player;
+    try {
+      return _player = AudioPlayer();
+    } catch (_) {
+      return null;
+    }
+  }
 
   bool _muted = false;
 
@@ -46,9 +61,11 @@ class SoundService {
 
   Future<void> _play(String filename, {double volume = 0.7}) async {
     if (_muted) return;
+    final player = _ensurePlayer();
+    if (player == null) return;
     try {
-      _player.setVolume(volume);
-      await _player.play(AssetSource('sounds/$filename.wav'));
+      player.setVolume(volume);
+      await player.play(AssetSource('sounds/$filename.wav'));
     } catch (_) {
       // Ignore missing/unsupported audio; learning proceeds silently.
     }
@@ -61,7 +78,19 @@ class SoundService {
   Future<void> playAchievement() => _play('achievement_chime', volume: 0.8);
   Future<void> playLessonComplete() => _play('lesson_complete', volume: 0.8);
 
-  Future<void> stop() => _player.stop();
+  Future<void> stop() async {
+    try {
+      await _player?.stop();
+    } catch (_) {
+      // Best-effort only.
+    }
+  }
 
-  void dispose() => _player.dispose();
+  void dispose() {
+    try {
+      _player?.dispose();
+    } catch (_) {
+      // Best-effort only.
+    }
+  }
 }
