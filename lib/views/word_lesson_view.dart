@@ -58,6 +58,13 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
   final _typedController = TextEditingController();
   var _typedWasCorrect = false;
 
+  /// Elementary-tier forward quizzes hide the meaning emoji, leaving only
+  /// the auto-played audio to identify the word by. Without this the emoji
+  /// gives the meaning away visually before the learner ever needs to
+  /// listen, so a "recognition" quiz that always shows the answer's own
+  /// picture was never actually testing listening comprehension.
+  late final bool _isListeningQuiz;
+
   /// True for a word already learned that was mixed into this lesson purely
   /// for spaced-repetition practice (see [_interleaveDueReviews]). A review
   /// word skips the introduce phase entirely — the learner already met it —
@@ -128,6 +135,8 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
         !_isFirstLesson;
     _isTypedQuiz =
         highestTier.index >= DifficultyTier.advanced.index && !_isFirstLesson;
+    _isListeningQuiz =
+        highestTier == DifficultyTier.elementary && !_isFirstLesson;
     if (_showIntro) {
       _phase = _LessonPhase.intro;
     } else {
@@ -632,18 +641,29 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
                   color: AppColors.sakura.withValues(alpha: .25),
                   shape: BoxShape.circle,
                 ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(word.emoji, style: const TextStyle(fontSize: 44)),
-                    const SizedBox(height: 2),
-                    const Icon(
-                      Icons.volume_up_rounded,
-                      color: AppColors.persimmon,
-                      size: 20,
-                    ),
-                  ],
-                ),
+                child: _isListeningQuiz && !_answered
+                    ? const Center(
+                        child: Icon(
+                          Icons.headphones_rounded,
+                          color: AppColors.persimmon,
+                          size: 48,
+                        ),
+                      )
+                    : Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            word.emoji,
+                            style: const TextStyle(fontSize: 44),
+                          ),
+                          const SizedBox(height: 2),
+                          const Icon(
+                            Icons.volume_up_rounded,
+                            color: AppColors.persimmon,
+                            size: 20,
+                          ),
+                        ],
+                      ),
               ),
             ),
           ),
@@ -674,7 +694,9 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
           const SizedBox(height: 28),
           if (!_answered)
             Text(
-              'Tap the speaker to listen!',
+              _isListeningQuiz
+                  ? 'Listen carefully, then choose the meaning!'
+                  : 'Tap the speaker to listen!',
               style: Theme.of(
                 context,
               ).textTheme.titleSmall?.copyWith(color: AppColors.persimmon),
