@@ -51,15 +51,8 @@ class WeeklyChallenge {
   final int streakWeeks;
   final int bestScore;
 
-  bool get isAvailable {
-    final now = DateTime.now();
-    return !completed && now.difference(weekStart).inDays < 7;
-  }
-
   int get daysRemaining =>
       (7 - DateTime.now().difference(weekStart).inDays).clamp(0, 7);
-
-  String get xpReward => completed ? '150 XP' : '150 XP';
 }
 
 class WeeklyChallengeNotifier extends Notifier<WeeklyChallenge> {

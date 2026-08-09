@@ -138,18 +138,6 @@ class WordProgress {
     return DifficultyTier.starter;
   }
 
-  List<Word> get currentTierWords => wordsForTier(currentTier);
-
-  List<Word> get availableWords {
-    final available = <Word>[];
-    for (final tier in DifficultyTier.values) {
-      if (tier.index <= currentTier.index) {
-        available.addAll(wordsForTier(tier));
-      }
-    }
-    return available;
-  }
-
   int tierProgress(DifficultyTier tier) {
     final tierWords = wordsForTier(tier);
     return tierWords.where((w) => completedWords.contains(w.id)).length;
@@ -273,24 +261,6 @@ class WordProgressNotifier extends Notifier<WordProgress> {
     }
     // All words in current tier done — review from path order.
     return ordered.take(wordCount).toList();
-  }
-
-  List<Word> generateThemedLesson(List<String> wordIds, {int wordCount = 5}) {
-    final themedWords = wordIds
-        .map((id) => wordBankById[id])
-        .whereType<Word>()
-        .toList();
-    final uncompleted = themedWords
-        .where((w) => !state.completedWords.contains(w.id))
-        .toList();
-    if (uncompleted.length >= wordCount) {
-      return uncompleted.take(wordCount).toList();
-    }
-    final completed = themedWords
-        .where((w) => state.completedWords.contains(w.id))
-        .toList();
-    final pool = [...uncompleted, ...completed];
-    return pool.take(wordCount).toList();
   }
 
   /// Folds a downloaded snapshot into local word progress, keeping the union

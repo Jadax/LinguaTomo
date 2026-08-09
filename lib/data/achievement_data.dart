@@ -26,9 +26,8 @@ class AchievementSnapshot {
     this.wordsLearned = 0,
     this.wordLessonsCompleted = 0,
     this.perfectLessons = 0,
-    this.wordStreak = 0,
     this.categoriesCompleted = 0,
-    this.tiersUnlocked = 1,
+    this.starterWordsCompleted = 0,
     this.postcardsUnlocked = false,
   });
 
@@ -67,14 +66,15 @@ class AchievementSnapshot {
   /// Lessons completed with 100% score.
   final int perfectLessons;
 
-  /// Current word-learning streak in days.
-  final int wordStreak;
-
   /// Number of word categories fully completed.
   final int categoriesCompleted;
 
-  /// Number of difficulty tiers unlocked (1-5).
-  final int tiersUnlocked;
+  /// Completed words within the Starter tier specifically — used by
+  /// `starter_complete`, which must measure real completion of that one
+  /// tier rather than the freely user-chosen `currentTier` pointer (picking
+  /// a higher study tier in onboarding or the level picker used to unlock
+  /// this achievement for free).
+  final int starterWordsCompleted;
 
   /// Whether postcards are unlocked (10+ words learned).
   final bool postcardsUnlocked;
@@ -756,10 +756,10 @@ final achievements = <AchievementDefinition>[
     target: 100,
   ),
   AchievementDefinition(
-    id: 'two_hundred_words',
+    id: 'five_hundred_words',
     title: 'Word Master',
     emoji: '🏆',
-    requirement: 'Learn all 400 Japanese words.',
+    requirement: 'Learn 500 Japanese words.',
     rewardType: AchievementRewardType.trophy,
     reward: 'Dictionary trophy',
     progress: (s) => s.wordsLearned,
@@ -769,11 +769,11 @@ final achievements = <AchievementDefinition>[
     id: 'starter_complete',
     title: 'Starter Set',
     emoji: '🟢',
-    requirement: 'Complete all 40 Starter words.',
+    requirement: 'Complete all 110 Starter words.',
     rewardType: AchievementRewardType.nestItem,
     reward: 'Starter badge',
-    progress: (s) => s.tiersUnlocked >= 2 ? 1 : 0,
-    target: 1,
+    progress: (s) => s.starterWordsCompleted,
+    target: 110,
   ),
   AchievementDefinition(
     id: 'word_lesson_10',

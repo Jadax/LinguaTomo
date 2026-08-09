@@ -39,9 +39,8 @@ final achievementSnapshotProvider = Provider<AchievementSnapshot>((ref) {
     wordsLearned: wordProgress.wordsLearned,
     wordLessonsCompleted: wordProgress.wordLessonHistory.length,
     perfectLessons: wordProgress.perfectLessonCount,
-    wordStreak: wordProgress.wordStreak,
     categoriesCompleted: wordProgress.categoriesCompleted,
-    tiersUnlocked: DifficultyTier.values.indexOf(wordProgress.currentTier) + 1,
+    starterWordsCompleted: wordProgress.tierProgress(DifficultyTier.starter),
     postcardsUnlocked: wordProgress.postcardsUnlocked,
   );
 });

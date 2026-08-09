@@ -36,7 +36,7 @@ void main() {
       isTrue,
     );
     expect(
-      achievements.any((item) => item.id == 'two_hundred_words'),
+      achievements.any((item) => item.id == 'five_hundred_words'),
       isTrue,
     );
   });
