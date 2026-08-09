@@ -19,4 +19,18 @@ void main() {
       }
     }
   });
+
+  test('N5 kanji set has unique symbols and complete fields', () {
+    final entries = characterLibrary[CharacterSet.kanjiN5]!;
+    // The set only had 12 kanji, a small fraction of the standard N5 list;
+    // this pins the expanded content so it can never silently regress.
+    expect(entries.length, greaterThanOrEqualTo(100));
+    expect(entries.map((e) => e.symbol).toSet(), hasLength(entries.length));
+    for (final entry in entries) {
+      expect(entry.symbol, isNotEmpty);
+      expect(entry.reading, isNotEmpty);
+      expect(entry.meaning, isNotEmpty);
+      expect(entry.examples, isNotEmpty);
+    }
+  });
 }

@@ -15,6 +15,7 @@ import '../providers/app_state.dart';
 import '../providers/festival_state.dart';
 import '../providers/review_state.dart';
 import '../providers/grammar_state.dart';
+import '../providers/kanji_garden_state.dart';
 import '../providers/word_progress_state.dart';
 import '../providers/word_review_state.dart';
 import '../providers/level_prefs_state.dart';
@@ -42,8 +43,11 @@ class DashboardView extends ConsumerWidget {
     final environment = ref.watch(nestEnvironmentProvider);
     final mode = ref.watch(experienceProvider);
     final grammar = ref.watch(grammarGardenProvider);
+    final kanjiGarden = ref.watch(kanjiGardenProvider);
     final dueReviews =
-        ref.watch(reviewDeckProvider).dueMissions.length + grammar.dueCount;
+        ref.watch(reviewDeckProvider).dueMissions.length +
+        grammar.dueCount +
+        kanjiGarden.dueCount;
     final achievementSnapshot = ref.watch(achievementSnapshotProvider);
     final unlockedNestAchievementIds = achievements
         .where(
@@ -1211,9 +1215,10 @@ class _ContinueLearningCard extends ConsumerWidget {
     final ratio = tierTotal > 0 ? tierProgress / tierTotal : 0.0;
     final dueReviews =
         ref.watch(reviewDeckProvider).dueMissions.length +
-        ref.watch(grammarGardenProvider).dueCount;
-    final hasNewWords = wordProgress.tierProgress(wordProgress.currentTier) <
-        tierTotal;
+        ref.watch(grammarGardenProvider).dueCount +
+        ref.watch(kanjiGardenProvider).dueCount;
+    final hasNewWords =
+        wordProgress.tierProgress(wordProgress.currentTier) < tierTotal;
     final hasDue = dueReviews > 0;
 
     // Duolingo-style Continue: one obvious next action. Reviews (SRS) come
@@ -1276,7 +1281,9 @@ class _ContinueLearningCard extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        hasDue ? 'MEMORY GARDEN' : wordProgress.currentTier.label.toUpperCase(),
+                        hasDue
+                            ? 'MEMORY GARDEN'
+                            : wordProgress.currentTier.label.toUpperCase(),
                         style: const TextStyle(
                           color: AppColors.persimmon,
                           fontSize: 11,
@@ -1336,17 +1343,18 @@ class _ContinueLearningCard extends ConsumerWidget {
   }
 
   void _continue(BuildContext context, WidgetRef ref) {
-    final due = ref.read(reviewDeckProvider).dueMissions.length +
+    final due =
+        ref.read(reviewDeckProvider).dueMissions.length +
         ref.read(grammarGardenProvider).dueCount;
     if (due > 0) {
-      Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => const ReviewView()),
-      );
+      Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => const ReviewView()));
       return;
     }
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const WordLessonView()),
-    );
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => const WordLessonView()));
   }
 
   void _showThemePicker(BuildContext context, WordProgress wp) {

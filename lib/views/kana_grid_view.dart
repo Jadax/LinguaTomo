@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/character_data.dart';
 import '../models/character_entry.dart';
+import '../providers/kanji_garden_state.dart';
 import '../services/speech_service.dart';
 import '../theme/app_theme.dart';
 import '../views/writing_canvas_view.dart';
@@ -75,6 +76,7 @@ class _KanaGridViewState extends ConsumerState<KanaGridView> {
           .toLowerCase()
           .contains(filter.query);
     }).toList();
+    final kanjiDue = ref.watch(kanjiGardenProvider).dueCount;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Kana and kanji studio')),
@@ -87,92 +89,124 @@ class _KanaGridViewState extends ConsumerState<KanaGridView> {
                 'Meet the characters',
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
-          const SizedBox(height: 4),
-          const Text(
-            'Learn the basic syllabaries, then connect kanji to useful words.',
-          ),
-          const SizedBox(height: 16),
-          SegmentedButton<CharacterSet>(
-            segments: const [
-              ButtonSegment(
-                value: CharacterSet.hiragana,
-                label: Text('Hiragana'),
+              const SizedBox(height: 4),
+              const Text(
+                'Learn the basic syllabaries, then connect kanji to useful words.',
               ),
-              ButtonSegment(
-                value: CharacterSet.katakana,
-                label: Text('Katakana'),
-              ),
-              ButtonSegment(
-                value: CharacterSet.kanjiN5,
-                label: Text('N5 Kanji'),
-              ),
-            ],
-            selected: {filter.set},
-            showSelectedIcon: false,
-            onSelectionChanged: (value) =>
-                ref.read(gridFilterProvider.notifier).selectSet(value.first),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            onChanged: ref.read(gridFilterProvider.notifier).search,
-            decoration: const InputDecoration(
-              prefixIcon: Icon(Icons.search_rounded),
-              hintText: 'Search a character, reading or meaning',
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            '${entries.length} characters',
-            style: Theme.of(context).textTheme.labelLarge,
-          ),
-          const SizedBox(height: 8),
-          if (entries.isEmpty)
-            const _EmptyResults()
-          else
-            LayoutBuilder(
-              builder: (context, constraints) {
-                final columns = constraints.maxWidth >= 520
-                    ? 5
-                    : constraints.maxWidth >= 380
-                    ? 4
-                    : 3;
-                return GridView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: entries.length,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: columns,
-                    crossAxisSpacing: 10,
-                    mainAxisSpacing: 10,
-                    childAspectRatio: .86,
+              if (kanjiDue > 0) ...[
+                const SizedBox(height: 8),
+                Card(
+                  margin: EdgeInsets.zero,
+                  color: AppColors.bambooMist,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 10,
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.eco_rounded, color: AppColors.matcha),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            '$kanjiDue kanji ready in the Memory Garden',
+                            style: const TextStyle(fontWeight: FontWeight.w800),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                  itemBuilder: (context, index) {
-                    final entry = entries[index];
-                    return _CharacterCard(
-                      entry: entry,
-                      playing: _playing == entry.symbol,
-                      onAudio: () => _play(entry),
-                      onOpen: () => _showDetails(entry),
+                ),
+              ],
+              const SizedBox(height: 16),
+              SegmentedButton<CharacterSet>(
+                segments: const [
+                  ButtonSegment(
+                    value: CharacterSet.hiragana,
+                    label: Text('Hiragana'),
+                  ),
+                  ButtonSegment(
+                    value: CharacterSet.katakana,
+                    label: Text('Katakana'),
+                  ),
+                  ButtonSegment(
+                    value: CharacterSet.kanjiN5,
+                    label: Text('N5 Kanji'),
+                  ),
+                ],
+                selected: {filter.set},
+                showSelectedIcon: false,
+                onSelectionChanged: (value) => ref
+                    .read(gridFilterProvider.notifier)
+                    .selectSet(value.first),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                onChanged: ref.read(gridFilterProvider.notifier).search,
+                decoration: const InputDecoration(
+                  prefixIcon: Icon(Icons.search_rounded),
+                  hintText: 'Search a character, reading or meaning',
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                '${entries.length} characters',
+                style: Theme.of(context).textTheme.labelLarge,
+              ),
+              const SizedBox(height: 8),
+              if (entries.isEmpty)
+                const _EmptyResults()
+              else
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final columns = constraints.maxWidth >= 520
+                        ? 5
+                        : constraints.maxWidth >= 380
+                        ? 4
+                        : 3;
+                    return GridView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: entries.length,
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: columns,
+                        crossAxisSpacing: 10,
+                        mainAxisSpacing: 10,
+                        childAspectRatio: .86,
+                      ),
+                      itemBuilder: (context, index) {
+                        final entry = entries[index];
+                        return _CharacterCard(
+                          entry: entry,
+                          playing: _playing == entry.symbol,
+                          onAudio: () => _play(entry),
+                          onOpen: () => _showDetails(
+                            entry,
+                            isKanji: filter.set == CharacterSet.kanjiN5,
+                          ),
+                        );
+                      },
                     );
                   },
-                );
-              },
-            ),
-        ],
+                ),
+            ],
           ),
         ),
       ),
     );
   }
 
-  void _showDetails(CharacterEntry entry) {
+  void _showDetails(CharacterEntry entry, {required bool isKanji}) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
       constraints: const BoxConstraints(maxWidth: 600),
-      builder: (_) =>
-          _CharacterDetails(entry: entry, onAudio: () => _play(entry)),
+      builder: (_) => _CharacterDetails(
+        entry: entry,
+        isKanji: isKanji,
+        onAudio: () => _play(entry),
+      ),
     );
   }
 }
@@ -246,115 +280,150 @@ class _CharacterCard extends StatelessWidget {
   );
 }
 
-class _CharacterDetails extends StatelessWidget {
-  const _CharacterDetails({required this.entry, required this.onAudio});
+class _CharacterDetails extends ConsumerWidget {
+  const _CharacterDetails({
+    required this.entry,
+    required this.isKanji,
+    required this.onAudio,
+  });
   final CharacterEntry entry;
+  final bool isKanji;
   final VoidCallback onAudio;
 
   @override
-  Widget build(BuildContext context) => SafeArea(
-    child: SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Text(
-                entry.symbol,
-                style: const TextStyle(
-                  fontSize: 64,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      entry.reading,
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                    Text(
-                      entry.meaning,
-                      style: const TextStyle(color: AppColors.muted),
-                    ),
-                  ],
-                ),
-              ),
-              IconButton.filled(
-                onPressed: onAudio,
-                icon: const Icon(Icons.volume_up_rounded),
-                tooltip: 'Play pronunciation',
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Text('Writing practice', style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 8),
-          Card(
-            child: SizedBox(
-              height: 210,
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: _StrokeOrderGuide(symbol: entry.symbol),
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Card(
-            color: AppColors.teal.withValues(alpha: .08),
-            child: const Padding(
-              padding: EdgeInsets.all(14),
-              child: Text(
-                'Pitch accent belongs to whole words and can vary by word and region. LinguaTomo teaches it with verified word audio, never as an invented property of an isolated character.',
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          FilledButton.icon(
-            onPressed: () {
-              Navigator.pop(context);
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => WritingCanvasView(
-                    initialCharacter: entry.symbol,
+  Widget build(BuildContext context, WidgetRef ref) {
+    final garden = isKanji ? ref.watch(kanjiGardenProvider) : null;
+    final planted = garden?.isPlanted(entry.symbol) ?? false;
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Text(
+                  entry.symbol,
+                  style: const TextStyle(
+                    fontSize: 64,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-              );
-            },
-            icon: const Icon(Icons.draw_rounded),
-            label: const Text('Practise writing'),
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(48),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        entry.reading,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      Text(
+                        entry.meaning,
+                        style: const TextStyle(color: AppColors.muted),
+                      ),
+                    ],
+                  ),
+                ),
+                IconButton.filled(
+                  onPressed: onAudio,
+                  icon: const Icon(Icons.volume_up_rounded),
+                  tooltip: 'Play pronunciation',
+                ),
+              ],
             ),
-          ),
-          if (entry.examples.isNotEmpty) ...[
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
             Text(
-              'Example words',
+              'Writing practice',
               style: Theme.of(context).textTheme.titleMedium,
             ),
-            const SizedBox(height: 6),
-            for (final example in entry.examples)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const CircleAvatar(
-                  backgroundColor: AppColors.peach,
-                  child: Icon(
-                    Icons.chat_bubble_outline_rounded,
-                    color: AppColors.coral,
-                    size: 19,
-                  ),
+            const SizedBox(height: 8),
+            Card(
+              child: SizedBox(
+                height: 210,
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: _StrokeOrderGuide(symbol: entry.symbol),
                 ),
-                title: Text(example),
               ),
+            ),
+            const SizedBox(height: 12),
+            Card(
+              color: AppColors.teal.withValues(alpha: .08),
+              child: const Padding(
+                padding: EdgeInsets.all(14),
+                child: Text(
+                  'Pitch accent belongs to whole words and can vary by word and region. LinguaTomo teaches it with verified word audio, never as an invented property of an isolated character.',
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            FilledButton.icon(
+              onPressed: () {
+                Navigator.pop(context);
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        WritingCanvasView(initialCharacter: entry.symbol),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.draw_rounded),
+              label: const Text('Practise writing'),
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(48),
+              ),
+            ),
+            if (isKanji) ...[
+              const SizedBox(height: 12),
+              if (planted)
+                const Chip(avatar: Text('🌱'), label: Text('In Memory Garden'))
+              else
+                FilledButton.icon(
+                  onPressed: () async {
+                    await ref
+                        .read(kanjiGardenProvider.notifier)
+                        .plant(entry.symbol);
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            'Planted. Leo will bring this kanji back before it fades.',
+                          ),
+                        ),
+                      );
+                    }
+                  },
+                  icon: const Text('🌱'),
+                  label: const Text('Plant in Memory Garden'),
+                ),
+            ],
+            if (entry.examples.isNotEmpty) ...[
+              const SizedBox(height: 16),
+              Text(
+                'Example words',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: 6),
+              for (final example in entry.examples)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const CircleAvatar(
+                    backgroundColor: AppColors.peach,
+                    child: Icon(
+                      Icons.chat_bubble_outline_rounded,
+                      color: AppColors.coral,
+                      size: 19,
+                    ),
+                  ),
+                  title: Text(example),
+                ),
+            ],
           ],
-        ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _EmptyResults extends StatelessWidget {
@@ -392,7 +461,10 @@ class _StrokeOrderGuide extends StatelessWidget {
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text(symbol, style: const TextStyle(fontSize: 82, fontWeight: FontWeight.w500)),
+        Text(
+          symbol,
+          style: const TextStyle(fontSize: 82, fontWeight: FontWeight.w500),
+        ),
         const SizedBox(height: 8),
         const Text(
           'Trace this shape in the writing studio. Leo will keep your practice calm and focused.',

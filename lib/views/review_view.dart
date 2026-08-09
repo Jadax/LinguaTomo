@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fsrs/fsrs.dart' show Rating;
 
+import '../data/character_data.dart';
 import '../models/app_models.dart';
+import '../models/character_entry.dart';
 import '../models/grammar_models.dart';
 import '../providers/grammar_state.dart';
+import '../providers/kanji_garden_state.dart';
 import '../providers/review_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/leo_sprite.dart';
@@ -24,7 +27,10 @@ class _ReviewViewState extends ConsumerState<ReviewView> {
   /// replaces this one — the one spot in the review loop where a rating is
   /// unambiguously good news, unlike a lesson's running quiz where "good" is
   /// just one of several in-progress answers.
-  Future<void> _rateWithCelebration(Rating rating, Future<void> Function() rate) async {
+  Future<void> _rateWithCelebration(
+    Rating rating,
+    Future<void> Function() rate,
+  ) async {
     if (rating == Rating.good || rating == Rating.easy) {
       setState(() => _celebrating = true);
       await Future<void>.delayed(const Duration(milliseconds: 550));
@@ -47,6 +53,9 @@ class _ReviewViewState extends ConsumerState<ReviewView> {
         .where((entry) => !entry.value.due.isAfter(DateTime.now().toUtc()))
         .map((entry) => entry.key)
         .toSet();
+    final kanjiGarden = ref.watch(kanjiGardenProvider);
+    final dueKanjiSymbols = kanjiGarden.dueSymbols;
+    final totalDue = due.length + dueGrammarIds.length + dueKanjiSymbols.length;
     return Scaffold(
       appBar: AppBar(title: const Text('Memory Garden')),
       body: ResponsiveContent(
@@ -67,7 +76,7 @@ class _ReviewViewState extends ConsumerState<ReviewView> {
               child: due.isNotEmpty
                   ? _ReviewCard(
                       mission: due.first,
-                      remaining: due.length + dueGrammarIds.length,
+                      remaining: totalDue,
                       revealed: _revealed,
                       onReveal: () => setState(() => _revealed = true),
                       onRate: (rating) => _rateWithCelebration(
@@ -83,26 +92,43 @@ class _ReviewViewState extends ConsumerState<ReviewView> {
                       error: (_, _) => const _EmptyReview(),
                       data: (catalogue) {
                         final duePoints = catalogue.points
-                            .where(
-                              (point) => dueGrammarIds.contains(point.id),
-                            )
+                            .where((point) => dueGrammarIds.contains(point.id))
                             .toList(growable: false);
-                        if (duePoints.isEmpty) {
-                          return _EmptyReview(
-                            planted: grammarGarden.cards.length,
+                        if (duePoints.isNotEmpty) {
+                          return _GrammarReviewCard(
+                            point: duePoints.first,
+                            remaining: totalDue,
+                            revealed: _revealed,
+                            onReveal: () => setState(() => _revealed = true),
+                            onRate: (rating) => _rateWithCelebration(
+                              rating,
+                              () => ref
+                                  .read(grammarGardenProvider.notifier)
+                                  .rate(duePoints.first.id, rating),
+                            ),
                           );
                         }
-                        return _GrammarReviewCard(
-                          point: duePoints.first,
-                          remaining: duePoints.length,
-                          revealed: _revealed,
-                          onReveal: () => setState(() => _revealed = true),
-                          onRate: (rating) => _rateWithCelebration(
-                            rating,
-                            () => ref
-                                .read(grammarGardenProvider.notifier)
-                                .rate(duePoints.first.id, rating),
-                          ),
+                        if (dueKanjiSymbols.isNotEmpty) {
+                          final symbol = dueKanjiSymbols.first;
+                          final entry = characterLibrary[CharacterSet.kanjiN5]!
+                              .firstWhere((item) => item.symbol == symbol);
+                          return _KanjiReviewCard(
+                            entry: entry,
+                            remaining: totalDue,
+                            revealed: _revealed,
+                            onReveal: () => setState(() => _revealed = true),
+                            onRate: (rating) => _rateWithCelebration(
+                              rating,
+                              () => ref
+                                  .read(kanjiGardenProvider.notifier)
+                                  .rate(symbol, rating),
+                            ),
+                          );
+                        }
+                        return _EmptyReview(
+                          planted:
+                              grammarGarden.cards.length +
+                              kanjiGarden.cards.length,
                         );
                       },
                     ),
@@ -112,6 +138,112 @@ class _ReviewViewState extends ConsumerState<ReviewView> {
       ),
     );
   }
+}
+
+class _KanjiReviewCard extends StatelessWidget {
+  const _KanjiReviewCard({
+    required this.entry,
+    required this.remaining,
+    required this.revealed,
+    required this.onReveal,
+    required this.onRate,
+  });
+
+  final CharacterEntry entry;
+  final int remaining;
+  final bool revealed;
+  final VoidCallback onReveal;
+  final ValueChanged<Rating> onRate;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Row(
+        children: [
+          Expanded(
+            child: Text(
+              'A kanji is ready',
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+          ),
+          Text('$remaining due'),
+        ],
+      ),
+      const SizedBox(height: 7),
+      const Text('Recall the reading and meaning before revealing them.'),
+      const SizedBox(height: 16),
+      Card(
+        child: Padding(
+          padding: const EdgeInsets.all(22),
+          child: Column(
+            children: [
+              Text(
+                entry.symbol,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 56,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              if (!revealed) ...[
+                const SizedBox(height: 16),
+                FilledButton.tonal(
+                  onPressed: onReveal,
+                  child: const Text('Show reading and meaning'),
+                ),
+              ] else ...[
+                const SizedBox(height: 14),
+                Text(entry.reading, textAlign: TextAlign.center),
+                const SizedBox(height: 8),
+                Text(
+                  entry.meaning,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+      if (revealed) ...[
+        const SizedBox(height: 12),
+        const Text(
+          'How well did you remember?',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontWeight: FontWeight.w800),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            _RateButton(
+              label: 'Again',
+              color: AppColors.persimmon,
+              onTap: () => onRate(Rating.again),
+            ),
+            _RateButton(
+              label: 'Hard',
+              color: const Color(0xFFB5792F),
+              onTap: () => onRate(Rating.hard),
+            ),
+            _RateButton(
+              label: 'Good',
+              color: AppColors.matcha,
+              onTap: () => onRate(Rating.good),
+            ),
+            _RateButton(
+              label: 'Easy',
+              color: AppColors.teal,
+              onTap: () => onRate(Rating.easy),
+            ),
+          ],
+        ),
+      ],
+    ],
+  );
 }
 
 class _GrammarReviewCard extends StatelessWidget {
