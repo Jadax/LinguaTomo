@@ -60,7 +60,10 @@ class _WelcomeJourneyViewState extends ConsumerState<WelcomeJourneyView> {
                 ],
               ),
               const SizedBox(height: 18),
-              LeoCompanion(reduceMotion: reduceMotion),
+              LeoCompanion(
+                reduceMotion: reduceMotion,
+                mood: _saving ? LeoMood.thinking : LeoMood.welcome,
+              ),
               const SizedBox(height: 22),
               Text(
                 'Choose your level',
