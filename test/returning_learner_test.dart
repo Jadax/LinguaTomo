@@ -12,6 +12,7 @@ void main() {
     (tester) async {
       var finished = false;
       var ready = false;
+      var showLoading = true;
       late StateSetter setReady;
 
       await tester.pumpWidget(
@@ -19,11 +20,18 @@ void main() {
           home: StatefulBuilder(
             builder: (context, setState) {
               setReady = setState;
+              if (!showLoading) return const SizedBox.shrink();
               return LeoLoadingScreen(
                 reduceMotion: true,
                 ready: ready,
                 needsLevelChoice: false,
-                onFinished: () => finished = true,
+                // Mirrors the real app: the parent calls setState to leave the
+                // loading screen. Doing that synchronously during build (as
+                // didUpdateWidget used to) throws and strands the splash.
+                onFinished: () => setState(() {
+                  finished = true;
+                  showLoading = false;
+                }),
               );
             },
           ),
@@ -39,9 +47,11 @@ void main() {
 
       // Preparation finishes; the screen must dismiss itself without any tap.
       setReady(() => ready = true);
-      await tester.pump();
+      await tester.pumpAndSettle();
 
+      expect(tester.takeException(), isNull);
       expect(find.text('Choose your level'), findsNothing);
+      expect(find.textContaining('Welcome back'), findsNothing);
       expect(finished, isTrue);
     },
   );

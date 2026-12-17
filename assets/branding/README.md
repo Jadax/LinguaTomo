@@ -4,8 +4,12 @@
 artwork created for LinguaTomo. Leo is represented as an illustrated Norwegian
 Forest Cat, not as a user avatar.
 
-`leo-face-icon.png` is the close-cropped Leo identity used for the favicon,
-passport and install icons. `nest-spring-pixel.png` and
+`leo-face-icon-512.png` is the full-bleed 512 px master of the close-cropped
+Leo identity used for the favicon, passport, launcher and store icons.
+`tool/generate_icons.py` regenerates every Android mipmap (including the
+adaptive icon foreground), iOS AppIcon set and web/PWA icon from that one
+master, so the installed launcher icon always matches the Play Store listing.
+Never replace the launcher icon with the default Flutter template artwork. `nest-spring-pixel.png` and
 `nest-winter-pixel.png` extend the same restrained, cosy pixel-art environment
 system. They were generated specifically for LinguaTomo with OpenAI's built-in
 image generation tool on 22 July 2026, then reviewed and resized locally. The

@@ -35,7 +35,7 @@ services. Optional cloud state must not block local application startup.
 
 | File | Purpose |
 |------|---------|
-| `data/word_bank.dart` | Main word list (~1,780 words) via spread merges from 10+ files; includes `_exampleSentences` map (160 context sentences for starter/elementary) |
+| `data/word_bank.dart` | Main word list (1,575 words after de-duplication) via spread merges from 10+ files; includes `_exampleSentences` map (160 context sentences for starter/elementary) |
 | `data/word_bank_extras.dart` | 100 additional starter-tier words |
 | `data/words_a1.dart` – `words_n1.dart` | CEFR and JLPT-aligned vocabulary expansions |
 | `data/words_themes_extra.dart` | Extra themed vocabulary |

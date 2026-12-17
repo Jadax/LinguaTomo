@@ -42,29 +42,35 @@ abstract final class AppTheme {
           : VisualDensity.standard,
     );
 
-    return base.copyWith(
-      textTheme: base.textTheme
-          .apply(
-            bodyColor: AppColors.charcoal,
-            displayColor: AppColors.charcoal,
-          )
-          .copyWith(
-            displaySmall: const TextStyle(
-              fontFamily: 'Quicksand',
-              fontWeight: FontWeight.w800,
-            ),
-            headlineSmall: const TextStyle(
-              fontFamily: 'Quicksand',
-              fontWeight: FontWeight.w800,
-            ),
-            titleLarge: const TextStyle(
-              fontFamily: 'Quicksand',
-              fontWeight: FontWeight.w800,
-            ),
-            titleMedium: const TextStyle(fontWeight: FontWeight.w700),
-            bodyLarge: const TextStyle(height: 1.45),
-            bodyMedium: const TextStyle(height: 1.4),
+    // Apply the colour AFTER overriding the slots above: `TextTheme.copyWith`
+    // replaces the whole TextStyle, and a colour-less TextStyle falls back to
+    // the engine's default (white) on Android/Skia, making text invisible on
+    // the cream background. Web's CanvasKit happens to fall back to black.
+    final textTheme = base.textTheme
+        .copyWith(
+          displaySmall: const TextStyle(
+            fontFamily: 'Quicksand',
+            fontWeight: FontWeight.w800,
           ),
+          headlineSmall: const TextStyle(
+            fontFamily: 'Quicksand',
+            fontWeight: FontWeight.w800,
+          ),
+          titleLarge: const TextStyle(
+            fontFamily: 'Quicksand',
+            fontWeight: FontWeight.w800,
+          ),
+          titleMedium: const TextStyle(fontWeight: FontWeight.w700),
+          bodyLarge: const TextStyle(height: 1.45),
+          bodyMedium: const TextStyle(height: 1.4),
+        )
+        .apply(
+          bodyColor: AppColors.charcoal,
+          displayColor: AppColors.charcoal,
+        );
+
+    return base.copyWith(
+      textTheme: textTheme,
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.cream,
         foregroundColor: AppColors.charcoal,

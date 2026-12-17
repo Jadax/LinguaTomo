@@ -42,6 +42,51 @@ parity even though Apple signing and device distribution require Xcode on macOS.
 
 ## Release verification
 
+Version 1.19.2, build 45 passed local analysis, all 67 automated tests, a Web
+release build, an Android APK release build and an Android App Bundle release
+build. It fixes the Play Store rejection of 21 August 2026 ("Misleading Claims
+policy: app store listing mismatch"):
+
+- **The Android launcher icon was still Flutter's default blue logo**, while
+  the Play Store listing, web manifest and in-app branding all show Leo. The
+  rejection cited the app icon and launcher icon specifically. All Android
+  mipmap densities plus an adaptive-icon foreground, every iOS AppIcon size
+  and the web/PWA icons are now generated from the single Leo master
+  `assets/branding/leo-face-icon-512.png` via `tool/generate_icons.py`, so the
+  installed launcher icon matches the store listing. The store listing text
+  was also tightened to match the app exactly: vocabulary count (1,575 words,
+  not "1,800+"), device Japanese text-to-speech rather than "native audio
+  playback", and photo grading qualified as Android/iOS OCR.
+- **Returning learners were stranded on the loading splash.** When the splash
+  finished, `LeoLoadingScreen.didUpdateWidget` called `onFinished` synchronously
+  during the build phase; the parent's `setState` to leave the splash threw
+  "setState() or markNeedsBuild() called during build" and the app stayed on
+  "Welcome back! Leo is fetching your lessons…" forever. The transition now
+  runs in a post-frame callback and `test/returning_learner_test.dart`
+  reproduces the parent `setState` so a regression fails immediately.
+- **Release-build OCR was silently broken by R8.** Firebase's bundled consumer
+  rule keeps ML Kit `ComponentRegistrar` classes but not their no-arg
+  constructors, which R8 full mode stripped (`NoSuchMethodException:
+  TextRegistrar.<init>` in logcat), leaving TextRecognition uninitialised in
+  release builds while debug worked. `proguard-rules.pro` now keeps those
+  constructors (`-keep class * implements
+  com.google.firebase.components.ComponentRegistrar { <init>(); }`).
+- **Invisible text on Android.** `AppTheme.lightFor` overrode six text-theme
+  slots with colour-less `TextStyle`s *after* calling `.apply(bodyColor: ...)`,
+  so on Android/Skia those styles fell back to the engine's white default and
+  vanished on the cream background (Web's CanvasKit happened to fall back to
+  black, hiding the bug there). The overrides now happen before the colour is
+  applied and `test/theme_test.dart` asserts every slot resolves to charcoal.
+- **Stale word totals in the learning hub and journey view.** Both screens
+  still divided progress by hardcoded 400/500 totals from an older word bank;
+  they now derive the denominator from `wordBank.length` and clamp the
+  progress bar. The README/architecture vocabulary figure was corrected from
+  "~1,780" to the actual 1,575.
+- **Android release builds on cross-drive Windows setups.** Kotlin's
+  relocatable incremental cache fails when the pub cache (C:) and project (D:)
+  are on different drives. `android/gradle.properties` now sets
+  `kotlin.incremental=false` so release APK/AAB builds succeed reliably there.
+
 Version 1.19.1, build 44 passed local analysis, all 33 automated tests, a Web
 release build, an Android APK release build and an Android App Bundle release
 build (the format Play actually requires — see [Deployment](docs/DEPLOYMENT.md)

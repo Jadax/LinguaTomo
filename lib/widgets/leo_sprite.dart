@@ -279,15 +279,27 @@ class _LeoLoadingScreenState extends State<LeoLoadingScreen>
         if (mounted) setState(() => _walkFrame = !_walkFrame);
       });
     }
-    if (widget.ready) _playFinale();
+    if (widget.ready) {
+      _stepTimer?.cancel();
+      _controller.stop();
+      _caught = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _finishIfReady();
+      });
+    }
   }
 
   @override
   void didUpdateWidget(covariant LeoLoadingScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.ready && !oldWidget.ready) {
-      _playFinale();
-      _finishIfReady();
+      // Never call onFinished synchronously here: the parent typically calls
+      // setState to leave the loading screen, which throws "setState() or
+      // markNeedsBuild() called during build" and strands returning learners
+      // on the splash forever. Defer past the build phase instead.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _playFinale();
+      });
     }
   }
 

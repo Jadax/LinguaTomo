@@ -4840,7 +4840,7 @@ final wordBankById = {for (final w in wordBank) w.id: w};
 
 /// Pre-bucketed views of the bank. These are read inside `build` methods and
 /// achievement evaluation, so they are computed once at load rather than
-/// rescanning ~1,800 words on every rebuild.
+/// rescanning 1,575 words on every rebuild.
 final _wordsByTier = <DifficultyTier, List<Word>>{
   for (final tier in DifficultyTier.values)
     tier: List.unmodifiable(wordBank.where((w) => w.tier == tier)),

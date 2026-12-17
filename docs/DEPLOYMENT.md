@@ -60,6 +60,9 @@ the configured SMTP provider and should be monitored in its dashboard.
 ## Release checks
 
 - verify the GitHub Pages deployment is green;
+- confirm the installed launcher icon matches the store listing by running
+  `python tool/generate_icons.py` after any change to
+  `assets/branding/leo-face-icon-512.png`;
 - verify installability as a progressive Web app;
 - test phone, tablet and desktop widths;
 - test first load and repeat load on a slow connection;

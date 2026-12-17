@@ -37,7 +37,7 @@ class LearningHubView extends ConsumerWidget {
           ),
           const SizedBox(height: 5),
           Text(
-            '${wordProgress.wordsLearned}/500 words · ${wordProgress.currentTier.label} tier',
+            '${wordProgress.wordsLearned}/${wordBank.length} words · ${wordProgress.currentTier.label} tier',
             style: const TextStyle(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 14),
@@ -61,12 +61,12 @@ class LearningHubView extends ConsumerWidget {
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                       ),
-                      Text('${wordProgress.wordsLearned}/400'),
+                      Text('${wordProgress.wordsLearned}/${wordBank.length}'),
                     ],
                   ),
                   const SizedBox(height: 9),
                   LinearProgressIndicator(
-                    value: wordProgress.wordsLearned / 400,
+                    value: (wordProgress.wordsLearned / wordBank.length).clamp(0.0, 1.0),
                     minHeight: 10,
                   ),
                   const SizedBox(height: 9),

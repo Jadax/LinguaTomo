@@ -4,7 +4,7 @@ Stability and pedagogical correctness outrank feature count. A feature is not
 complete until its content rights, accessibility, persistence and tests are
 defined.
 
-## Current version: 1.19.0 (build 43)
+## Current version: 1.19.2 (build 45)
 
 ## 1.19: delight and guided onboarding
 
