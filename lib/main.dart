@@ -10,6 +10,7 @@ import 'models/app_models.dart';
 import 'providers/achievement_state.dart';
 import 'providers/app_state.dart';
 import 'providers/level_prefs_state.dart';
+import 'providers/membership_state.dart';
 import 'providers/sync_state.dart';
 import 'providers/word_progress_state.dart';
 import 'services/cloud_service.dart';
@@ -68,6 +69,8 @@ class _LinguaTomoAppState extends ConsumerState<LinguaTomoApp> {
     // Warm browser/device text-to-speech before the learner taps a speaker.
     unawaited(SpeechService().warmUp());
     unawaited(SoundService().init());
+    // Reconcile the cached Plus entitlement with the store in the background.
+    ref.read(membershipProvider);
   }
 
   @override

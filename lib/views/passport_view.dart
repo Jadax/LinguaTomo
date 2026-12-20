@@ -6,6 +6,7 @@ import '../data/achievement_data.dart';
 import '../models/app_models.dart';
 import '../providers/achievement_state.dart';
 import '../providers/app_state.dart';
+import '../providers/membership_state.dart';
 import '../theme/app_theme.dart';
 import 'leaderboard_view.dart';
 
@@ -27,6 +28,7 @@ class PassportView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(progressProvider);
     final stage = progress.stage;
+    final isPlus = ref.watch(membershipProvider).isPlus;
     final unlocked = ref.watch(unlockedAchievementsProvider);
     final styles = unlocked
         .where((item) => item.rewardType == AchievementRewardType.profileStyle)
@@ -112,6 +114,38 @@ class PassportView extends ConsumerWidget {
                             fontStyle: FontStyle.italic,
                           ),
                         ),
+                      if (isPlus) ...[
+                        const SizedBox(height: 6),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: .22),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: const Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.auto_awesome_rounded,
+                                color: Colors.white,
+                                size: 12,
+                              ),
+                              SizedBox(width: 4),
+                              Text(
+                                'Plus supporter',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                 ),

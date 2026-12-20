@@ -24,6 +24,15 @@ flutter build apk --release
 Windows users can run `tool/verify.ps1`. Pass `-SkipAndroid` only when the
 Android toolchain is genuinely unavailable.
 
+## Billing configuration
+
+Plus product IDs and the free daily photo-check limit live in
+`lib/config/monetization_config.dart`; they must match the products in Google
+Play Console. Billing uses the official `in_app_purchase` plugin and Play
+Billing Library 9. Never add ads, analytics/tracking SDKs or dark patterns —
+see [Monetisation](MONETIZATION.md). Without Play Store products configured,
+the paywall shows a calm "unavailable" state and all free learning still works.
+
 ## Public configuration
 
 Use Dart defines for public Supabase client values:

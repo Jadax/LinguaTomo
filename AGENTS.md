@@ -13,6 +13,7 @@ project document or content asset by default.
    - builds, signing or releases: `docs/DEVELOPMENT.md`
    - failures or warnings: `docs/QUALITY.md`
    - prioritisation: `docs/ROADMAP.md`
+   - monetisation, pricing or Plus features: `docs/MONETIZATION.md`
 3. Use `rg` to locate symbols before opening whole Dart files.
 4. Never print or load full grammar JSON files. Inspect one record or use tests.
 
@@ -30,6 +31,13 @@ project document or content asset by default.
 - Supabase SQL: `supabase/linguatomo.sql` is the only SQL file.
 - Never commit a service-role key, keystore, password or private environment file.
 - JLPT, CEFR and ILR labels are references, not certificates or exact conversions.
+- Monetisation guardrails: no ads, no tracking SDKs, no data selling, no dark
+  patterns, no artificial countdowns. Core learning stays free forever; Plus
+  is optional and additive. Prices/trials must come from the store, never
+  hardcoded fake numbers. Keep product IDs in
+  `lib/config/monetization_config.dart` in sync with Play Console. Store
+  listing claims must match reality (do not claim "no paywalls" or "entirely
+  free" while Plus exists).
 
 ## Change boundaries
 

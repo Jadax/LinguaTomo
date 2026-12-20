@@ -6,13 +6,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../config/monetization_config.dart';
 import '../data/character_data.dart';
 import '../models/character_entry.dart';
 import '../models/app_models.dart';
 import '../providers/app_state.dart';
+import '../providers/membership_state.dart';
+import '../providers/photo_quota_state.dart';
 import '../services/ocr_result.dart';
 import '../services/ocr_service.dart';
 import '../theme/app_theme.dart';
+import '../views/plus_view.dart';
 import '../views/writing_canvas_view.dart';
 import '../widgets/leo_sprite.dart';
 
@@ -46,6 +50,11 @@ class _SnapGradeViewState extends ConsumerState<SnapGradeView> {
   }
 
   Future<void> _capture(ImageSource source) async {
+    final isPlus = ref.read(membershipProvider).isPlus;
+    if (!isPlus && ref.read(photoQuotaProvider.notifier).remaining() <= 0) {
+      await openPlus(context);
+      return;
+    }
     final photo = await _picker.pickImage(
       source: source,
       imageQuality: 90,
@@ -88,6 +97,9 @@ class _SnapGradeViewState extends ConsumerState<SnapGradeView> {
               evidenceMode: 'photo',
             ),
           );
+      if (!ref.read(membershipProvider).isPlus) {
+        await ref.read(photoQuotaProvider.notifier).consume();
+      }
     } catch (_) {
       if (mounted) {
         setState(() {
@@ -108,6 +120,9 @@ class _SnapGradeViewState extends ConsumerState<SnapGradeView> {
     }
     final grade = _analysis == null ? null : _grade(_analysis!, _target);
     final history = ref.watch(handwritingHistoryProvider);
+    final membership = ref.watch(membershipProvider);
+    final quota = ref.watch(photoQuotaProvider);
+    final remaining = quota.remainingFor(DateTime.now());
     return ResponsiveContent(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -223,6 +238,33 @@ class _SnapGradeViewState extends ConsumerState<SnapGradeView> {
                   icon: const Icon(Icons.photo_library_outlined),
                   label: const Text('Choose photo'),
                 ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Icon(
+                membership.isPlus
+                    ? Icons.auto_awesome_rounded
+                    : Icons.camera_alt_outlined,
+                size: 18,
+                color: AppColors.matcha,
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  membership.isPlus
+                      ? 'Plus: unlimited photo checks'
+                      : remaining > 0
+                      ? '$remaining of ${MonetizationConfig.freePhotoChecksPerDay} free photo checks left today'
+                      : 'Free photo checks used for today — resets tomorrow',
+                  style: const TextStyle(fontSize: 12.5),
+                ),
+              ),
+              TextButton(
+                onPressed: () => openPlus(context),
+                child: Text(membership.isPlus ? 'Manage' : 'Go unlimited'),
               ),
             ],
           ),

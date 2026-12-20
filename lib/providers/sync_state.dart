@@ -5,9 +5,19 @@ import '../config/cloud_config.dart';
 import '../config/local_store.dart';
 import '../services/cloud_service.dart';
 import 'app_state.dart';
+import 'membership_state.dart';
 import 'word_progress_state.dart';
 
-enum SyncStatus { localOnly, signedOut, ready, syncing, synced, offline, error }
+enum SyncStatus {
+  localOnly,
+  signedOut,
+  plusRequired,
+  ready,
+  syncing,
+  synced,
+  offline,
+  error,
+}
 
 class SyncState {
   const SyncState({required this.status, this.lastSync, this.message});
@@ -26,27 +36,30 @@ class SyncNotifier extends Notifier<SyncState> {
     if (!CloudConfig.isConfigured) {
       return const SyncState(status: SyncStatus.localOnly);
     }
+    final isPlus = ref.watch(membershipProvider).isPlus;
     final lastSync = DateTime.tryParse('${localStore?.get(_lastSyncKey) ?? ''}');
     return SyncState(
       status: _cloud.currentUser == null
           ? SyncStatus.signedOut
-          : SyncStatus.ready,
+          : (isPlus ? SyncStatus.ready : SyncStatus.plusRequired),
       lastSync: lastSync,
     );
   }
 
   void refreshAuth() {
     if (!CloudConfig.isConfigured) return;
+    final isPlus = ref.read(membershipProvider).isPlus;
     state = SyncState(
       status: _cloud.currentUser == null
           ? SyncStatus.signedOut
-          : SyncStatus.ready,
+          : (isPlus ? SyncStatus.ready : SyncStatus.plusRequired),
       lastSync: state.lastSync,
     );
   }
 
   Future<void> syncNow() async {
     if (!CloudConfig.isConfigured || _cloud.currentUser == null) return;
+    if (!ref.read(membershipProvider).isPlus) return;
     if (state.status == SyncStatus.syncing) return;
     var snapshot = _buildSnapshot();
     final connectivity = await Connectivity().checkConnectivity();

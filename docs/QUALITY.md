@@ -39,8 +39,34 @@ parity even though Apple signing and device distribution require Xcode on macOS.
 - Failing a lesson below the pass gate retries without crashing (see below).
 - Deleting cloud data before sign-in fails safely rather than crashing.
 - Every postcard-unlock threshold stays within the actual postcard bank size.
+- Plus membership purchase grants access, persists across restarts, upgrades to
+  lifetime and revokes when the store reports no active ownership.
+- Free photo-check quota allows 3 checks per day, caps after exhaustion and
+  resets at the next local day.
+- Plus paywall renders store prices/trial copy and switches to member state
+  after purchase; unsupported desktop/web shows a clear billing notice.
 
 ## Release verification
+
+Version 1.20.0, build 46 passed local analysis, all 73 automated tests, a Web
+release build, an Android APK release build and an Android App Bundle release
+build. It introduces optional **LinguaTomo Plus** monetisation using Google
+Play Billing Library 9 (`in_app_purchase` 3.3.2 /
+`in_app_purchase_android` 0.5.5, satisfying the August 2026 Billing Library 8+
+requirement):
+
+- **No selling out**: no ads, no analytics/tracking SDKs, no data selling, no
+  dark patterns. The full core course stays free; Plus adds unlimited Snap &
+  Grade photo checks (free: 3/day), cloud backup & sync, and a Passport
+  supporter badge. See [Monetisation](docs/MONETIZATION.md).
+- Products declared in `lib/config/monetization_config.dart`:
+  subscription `linguatomo_plus` (base plans `monthly`, `yearly`, yearly offer
+  `free-trial`) and one-time `linguatomo_plus_lifetime`.
+- Entitlement is cached in Hive for offline use and reconciled against
+  `queryPastPurchases` on launch; store prices, local currency and trial
+  wording come from Google Play, never hardcoded UI prices.
+- Web/desktop keeps all learning free and shows a clear note that billing is
+  handled in the Android/iOS apps.
 
 Version 1.19.2, build 45 passed local analysis, all 67 automated tests, a Web
 release build, an Android APK release build and an Android App Bundle release

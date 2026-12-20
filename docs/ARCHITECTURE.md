@@ -23,7 +23,7 @@ Hive repositories and FSRS cards
 - `lib/models`: immutable domain objects and enums
 - `lib/data`: bundled curriculum, word banks and parsing repositories
 - `lib/providers`: state transitions, FSRS scheduling and Hive persistence
-- `lib/services`: platform or network adapters (TTS, cloud, sound)
+- `lib/services`: platform or network adapters (TTS, cloud, sound, billing)
 - `lib/views`: feature screens and navigation destinations
 - `lib/widgets`: reusable UI without feature persistence (Leo sprite, banners)
 - `lib/theme`: colours, typography, accessibility and responsive constraints

@@ -9,10 +9,12 @@ import '../config/cloud_config.dart';
 import '../data/achievement_data.dart';
 import '../providers/achievement_state.dart';
 import '../providers/app_state.dart';
+import '../providers/membership_state.dart';
 import '../providers/sync_state.dart';
 import '../services/cloud_service.dart';
 import '../services/sound_service.dart';
 import '../theme/app_theme.dart';
+import '../views/plus_view.dart';
 import '../widgets/leo_sprite.dart';
 
 class AccountView extends ConsumerStatefulWidget {
@@ -220,7 +222,9 @@ class _AccountViewState extends ConsumerState<AccountView> {
   @override
   Widget build(BuildContext context) {
     final sync = ref.watch(syncProvider);
+    final membership = ref.watch(membershipProvider);
     final user = _cloud.currentUser;
+    final isPlus = membership.isPlus;
     return Scaffold(
       appBar: AppBar(title: const Text('Account & Sync')),
       body: ResponsiveContent(
@@ -242,10 +246,46 @@ class _AccountViewState extends ConsumerState<AccountView> {
             const Text(
               'LinguaTomo works fully without an account. Signing in only adds backup and cross-device continuity.',
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 14),
+            _PlusCard(membership: membership),
+            const SizedBox(height: 12),
             if (!CloudConfig.isConfigured)
               const _CloudSetupCard()
-            else if (user == null) ...[
+            else if (user == null && !isPlus) ...[
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const Row(
+                        children: [
+                          Icon(Icons.cloud_sync_rounded,
+                              color: AppColors.persimmon),
+                          SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              'Cloud backup & sync',
+                              style: TextStyle(fontWeight: FontWeight.w900),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      const Text(
+                        'Back up your progress and pick it up on another device with LinguaTomo Plus. Your local learning stays free and private either way.',
+                      ),
+                      const SizedBox(height: 10),
+                      FilledButton.icon(
+                        onPressed: () => openPlus(context),
+                        icon: const Icon(Icons.auto_awesome_rounded),
+                        label: const Text('Explore LinguaTomo Plus'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ] else if (user == null) ...[
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
@@ -351,17 +391,24 @@ class _AccountViewState extends ConsumerState<AccountView> {
                 ),
               ),
               const SizedBox(height: 10),
-              FilledButton.icon(
-                onPressed: sync.status == SyncStatus.syncing
-                    ? null
-                    : ref.read(syncProvider.notifier).syncNow,
-                icon: const Icon(Icons.cloud_sync_rounded),
-                label: Text(
-                  sync.status == SyncStatus.syncing
-                      ? 'Syncing…'
-                      : 'Back up progress now',
+              if (isPlus)
+                FilledButton.icon(
+                  onPressed: sync.status == SyncStatus.syncing
+                      ? null
+                      : ref.read(syncProvider.notifier).syncNow,
+                  icon: const Icon(Icons.cloud_sync_rounded),
+                  label: Text(
+                    sync.status == SyncStatus.syncing
+                        ? 'Syncing…'
+                        : 'Back up progress now',
+                  ),
+                )
+              else
+                FilledButton.icon(
+                  onPressed: () => openPlus(context),
+                  icon: const Icon(Icons.auto_awesome_rounded),
+                  label: const Text('Back up with LinguaTomo Plus'),
                 ),
-              ),
               const SizedBox(height: 6),
               Row(
                 children: [
@@ -443,6 +490,7 @@ IconData _syncStatusIcon(SyncStatus status) => switch (status) {
   SyncStatus.syncing => Icons.cloud_sync_rounded,
   SyncStatus.offline => Icons.cloud_off_rounded,
   SyncStatus.error => Icons.error_outline_rounded,
+  SyncStatus.plusRequired => Icons.lock_outline_rounded,
   SyncStatus.localOnly ||
   SyncStatus.signedOut ||
   SyncStatus.ready => Icons.cloud_outlined,
@@ -452,12 +500,16 @@ Color _syncStatusColor(SyncStatus status) => switch (status) {
   SyncStatus.synced => AppColors.matcha,
   SyncStatus.offline || SyncStatus.error => AppColors.persimmon,
   SyncStatus.syncing ||
+  SyncStatus.plusRequired ||
   SyncStatus.localOnly ||
   SyncStatus.signedOut ||
   SyncStatus.ready => AppColors.muted,
 };
 
 String _syncStatusLabel(SyncState sync) {
+  if (sync.status == SyncStatus.plusRequired) {
+    return 'Cloud backup & sync is paused until LinguaTomo Plus is active.';
+  }
   if (sync.status == SyncStatus.offline) return 'Offline — will back up once reconnected.';
   if (sync.status == SyncStatus.error) return 'Last backup attempt failed. Your local progress is safe.';
   if (sync.status == SyncStatus.syncing) return 'Backing up now…';
@@ -473,6 +525,59 @@ String _relativeTime(DateTime time) {
   if (diff.inHours < 24) return '${diff.inHours}h ago';
   final days = diff.inDays;
   return '$days day${days == 1 ? '' : 's'} ago';
+}
+
+class _PlusCard extends StatelessWidget {
+  const _PlusCard({required this.membership});
+
+  final MembershipState membership;
+
+  @override
+  Widget build(BuildContext context) {
+    final isPlus = membership.isPlus;
+    return Card(
+      color: isPlus ? AppColors.bambooMist : const Color(0xFFFFEEE5),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.auto_awesome_rounded,
+                  color: isPlus ? AppColors.matcha : AppColors.persimmon,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    isPlus
+                        ? membership.lifetime
+                            ? 'LinguaTomo Plus — lifetime member'
+                            : 'LinguaTomo Plus — active member'
+                        : 'LinguaTomo Plus',
+                    style: const TextStyle(fontWeight: FontWeight.w900),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              isPlus
+                  ? 'Unlimited photo checks, cloud backup and a supporter badge are active. Thank you for keeping LinguaTomo independent.'
+                  : 'The core course is free forever. Plus is optional: unlimited photo checks, cloud backup & sync, and a supporter badge on your Passport. No ads, no tracking.',
+            ),
+            const SizedBox(height: 10),
+            OutlinedButton.icon(
+              onPressed: () => openPlus(context),
+              icon: const Icon(Icons.auto_awesome_rounded, size: 18),
+              label: Text(isPlus ? 'Manage membership' : 'Explore Plus'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _SoundSettingsCard extends StatefulWidget {

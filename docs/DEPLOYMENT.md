@@ -70,6 +70,26 @@ the configured SMTP provider and should be monitored in its dashboard.
 - confirm account sync fails safely when Supabase is unavailable;
 - test reduced motion, keyboard navigation and screen-reader labels.
 
+## Plus products in Play Console
+
+LinguaTomo Plus needs an uploaded app bundle carrying the
+`com.android.vending.BILLING` permission before Play lets you create products.
+After uploading a build:
+
+1. **Monetise with Play → Products → Subscriptions**: create `linguatomo_plus`
+   with base plans `yearly` (€24.99, 7-day `free-trial` offer) and `monthly`
+   (€3.99).
+2. **Products → One-time products**: create `linguatomo_plus_lifetime`
+   (€49.99, non-consumable).
+3. Complete the Payments profile / merchant account prompt if shown. Paid
+   products stay in draft/unavailable until that is finished.
+4. Add License testers and exercise every plan with test cards; verify
+   purchase, acknowledgement, restore, cancellation and lifetime upgrade.
+
+Full rationale and guardrails live in [Monetisation](docs/MONETIZATION.md).
+Store listing copy must say the core course is free with an optional Plus
+membership — never "no paywalls" or "entirely free".
+
 ## Google Play submission
 
 LinguaTomo's own footprint is deliberately small for review purposes: no ads,

@@ -4,7 +4,20 @@ Stability and pedagogical correctness outrank feature count. A feature is not
 complete until its content rights, accessibility, persistence and tests are
 defined.
 
-## Current version: 1.19.2 (build 45)
+## Current version: 1.20.0 (build 46)
+
+## 1.20: sustainable income without selling out (completed)
+
+- **LinguaTomo Plus membership** via Google Play Billing 9
+  (`in_app_purchase`): yearly with 7-day free trial, monthly, and one-time
+  lifetime unlock. See [MONETIZATION.md](MONETIZATION.md).
+- **Free plan**: 3 Snap & Grade photo checks per day; all core learning
+  unlimited and free; cloud backup/sync included with Plus.
+- **Guardrails**: no ads, no analytics/tracking SDKs, no data selling, no dark
+  patterns, no locked core lessons, honest store listing wording.
+- **Ethics + ROI**: soft freemium matches education benchmarks (trials raise
+  education LTV ~50%; annual is the primary revenue driver; lifetime captures
+  subscription-averse learners).
 
 ## 1.19: delight and guided onboarding
 

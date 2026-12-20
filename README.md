@@ -1,6 +1,6 @@
 # LinguaTomo
 
-> Learn Japanese with Leo. Warm, free, and built to work.
+> Learn Japanese with Leo. Warm, free at heart, and built to work.
 
 LinguaTomo is a local-first Japanese learning application for Web, Android and
 iOS. It combines structured Can-Do progression, grammar explanations,
@@ -11,7 +11,8 @@ Created by **Tushant Sharma**. An **Astraiva** product.
 
 ## Product principles
 
-- Free and without advertising
+- Core learning free forever, without advertising or tracking
+- Optional LinguaTomo Plus membership for thoughtful extras (never blocks the course)
 - Useful Japanese before novelty sentences
 - Clear explanations before assessment
 - Encouragement without punishment or expiring progress
@@ -24,7 +25,7 @@ Leo, a Norwegian Forest Cat, is the companion throughout the experience.
 
 ## Current release
 
-**Version 1.19.2, build 45**
+**Version 1.20.0, build 46**
 
 | Area | Available now |
 |---|---|
@@ -43,12 +44,22 @@ Leo, a Norwegian Forest Cat, is the companion throughout the experience.
 | Nest | CustomPainter scene with Leo, trophy shelf, nest item placement |
 | Motivation | Achievement banner, streaks, postcard collection |
 | Accessibility | Visual Explorer, Standard and Comfort experiences |
-| Cloud | Optional Supabase PKCE account and progress synchronisation |
+| Cloud | Optional Supabase PKCE account and progress synchronisation (included with Plus) |
+| Plus | Optional Google Play membership: yearly (7-day free trial) / monthly / lifetime — unlimited Snap & Grade photo checks (free: 3/day), cloud backup & sync, Passport supporter badge |
 
 The application does not yet contain native-speaker recordings, complete
 systematic kanji coverage, graded readers, speech recognition or full mock
 examinations. Achievement sound effects need `.mp3` assets. These are tracked
 in [the roadmap](docs/ROADMAP.md).
+
+## Monetisation and sustainability
+
+LinguaTomo earns income without selling out: **no ads, no tracking SDKs, no
+data selling, no locked core lessons**. The optional **LinguaTomo Plus**
+membership (Google Play Billing 9 via `in_app_purchase`) funds development
+through yearly/monthly subscriptions and a one-time lifetime purchase. See
+[Monetisation](docs/MONETIZATION.md) for the research, guardrails, product IDs
+and Play Console setup.
 
 ## Learning model
 
@@ -78,6 +89,7 @@ quality gates.
 | OCR | Google ML Kit Japanese text recognition on Android and iOS |
 | Speech | Device Japanese text-to-speech, with a warm voice preference |
 | Optional backend | Supabase Auth, PostgreSQL, Storage and Realtime |
+| Billing | Google Play Billing Library 9 via `in_app_purchase` (no ads/tracking SDKs) |
 
 Direct production dependencies are audited during every release. Patch updates
 are applied after analysis, tests and target builds confirm compatibility.
@@ -200,6 +212,7 @@ Read only the document needed for the task:
 | Host the website and connect a domain | [Deployment](docs/DEPLOYMENT.md) |
 | Diagnose failures and warnings | [Quality](docs/QUALITY.md) |
 | Select the next feature | [Roadmap](docs/ROADMAP.md) |
+| Monetisation, pricing and Plus | [Monetisation](docs/MONETIZATION.md) |
 | Work with an LLM agent | [AGENTS.md](AGENTS.md) |
 
 This segmentation is intentional. Large content JSON files should not be loaded
