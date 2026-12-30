@@ -1365,9 +1365,13 @@ class _ContinueLearningCard extends ConsumerWidget {
   }
 
   void _continue(BuildContext context, WidgetRef ref) {
+    // Must match the same three sources the card counts above — omitting the
+    // kanji garden sent a learner whose only due reviews were kanji into a
+    // new word lesson instead of the Memory Garden that actually holds them.
     final due =
         ref.read(reviewDeckProvider).dueMissions.length +
-        ref.read(grammarGardenProvider).dueCount;
+        ref.read(grammarGardenProvider).dueCount +
+        ref.read(kanjiGardenProvider).dueCount;
     if (due > 0) {
       Navigator.of(
         context,

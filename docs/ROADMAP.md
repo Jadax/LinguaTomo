@@ -4,7 +4,28 @@ Stability and pedagogical correctness outrank feature count. A feature is not
 complete until its content rights, accessibility, persistence and tests are
 defined.
 
-## Current version: 1.20.0 (build 46)
+## Current version: 1.20.1 (build 47)
+
+## 1.20.1: hardening and Memory Garden fix (completed)
+
+- **Memory Garden opened to a layout error.** `ReviewView` used `Expanded`
+  inside `ResponsiveContent` without `fillHeight: true`, throwing
+  "RenderFlex children have non-zero flex but incoming height constraints are
+  unbounded" for every learner who opened the Memory Garden. Fixed and pinned
+  by `test/hardening_test.dart`.
+- **Lesson retries dropped first-pass progress.** Passing a retry replaced the
+  lesson word list with the missed subset, so words answered correctly before
+  the retry were never marked learned, counted in the score or credited for
+  XP. Totals now cover the whole lesson across attempts.
+- **Dashboard Continue ignored kanji reviews.** The card counted due kanji
+  reviews but the button checked only words and grammar, sending a
+  kanji-only review day to a new word lesson instead of the Memory Garden.
+- **ReviewView kanji lookup hardened** against a stored symbol missing from
+  the bundled library.
+- **Sign-out / delete cloud data** now clears the queued snapshot and last-sync
+  timestamp so a later account cannot inherit or upload it.
+- **Plus paywall** links Privacy Policy and Terms of Use and spells out the
+  free-course promise alongside renewal terms.
 
 ## 1.20: sustainable income without selling out (completed)
 

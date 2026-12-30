@@ -48,6 +48,34 @@ parity even though Apple signing and device distribution require Xcode on macOS.
 
 ## Release verification
 
+Version 1.20.1, build 47 passed local analysis, all 77 automated tests, a Web
+release build, an Android APK release build and an Android App Bundle release
+build. Hardening fixes (see `test/hardening_test.dart`):
+
+- **Memory Garden layout crash** — `ReviewView` used `Expanded` inside
+  `ResponsiveContent` without `fillHeight: true`, so opening the Memory Garden
+  threw `RenderFlex children have non-zero flex but incoming height
+  constraints are unbounded`. Fixed; `hardening_test.dart` opens the Memory
+  Garden from the dashboard and asserts the kanji review card renders.
+- **Retry dropped first-pass words** — passing a retry after failing below the
+  pass gate replaced the lesson's word list with the missed subset; words
+  answered correctly before the retry were not marked learned, not counted in
+  the score, and earned no XP. The lesson now remembers every original word
+  and the words mastered in earlier attempts, shows whole-lesson totals on
+  the results screen, and credits all of them in `completeLesson`.
+- **Continue button skipped kanji reviews** — the dashboard card counted
+  `kanjiGardenProvider.dueCount` but `_continue` checked only words and
+  grammar, so a kanji-only review day opened a new word lesson instead of the
+  Memory Garden. Now uses the same three sources.
+- **Stale kanji symbol resilience** — `ReviewView` ignores stored kanji
+  symbols that are no longer in the bundled library instead of throwing from
+  `firstWhere`.
+- **Cloud state cleanup** — `SyncNotifier.forgetCloudState()` clears the
+  queued snapshot and last-sync timestamp on sign-out and after deleting cloud
+  data, so a later account on the device cannot inherit or upload it.
+- **Plus paywall disclosure** — Privacy Policy and Terms of Use links added to
+  the paywall alongside the renewal/trial/lifetime fine print.
+
 Version 1.20.0, build 46 passed local analysis, all 73 automated tests, a Web
 release build, an Android APK release build and an Android App Bundle release
 build. It introduces optional **LinguaTomo Plus** monetisation using Google

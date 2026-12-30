@@ -188,7 +188,7 @@ class _AccountViewState extends ConsumerState<AccountView> {
     setState(() => _message = 'Deleting your cloud data…');
     try {
       await _cloud.deleteCloudData();
-      ref.read(syncProvider.notifier).refreshAuth();
+      await ref.read(syncProvider.notifier).forgetCloudState();
       if (mounted) {
         setState(
           () => _message =
@@ -433,7 +433,7 @@ class _AccountViewState extends ConsumerState<AccountView> {
                 onPressed: () async {
                   await ref.read(syncProvider.notifier).syncNow();
                   await _cloud.signOut();
-                  ref.read(syncProvider.notifier).refreshAuth();
+                  await ref.read(syncProvider.notifier).forgetCloudState();
                 },
                 child: const Text('Sign out'),
               ),

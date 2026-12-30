@@ -43,6 +43,15 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
   var _selectedOption = -1;
   late List<String> _options;
   late List<bool> _answerResults;
+
+  /// Every word in this lesson as first presented. `_words` is replaced by the
+  /// missed subset during a retry, but words the learner already answered
+  /// correctly in the first pass still belong to the lesson: they must be
+  /// credited as learned and counted in the final score/XP when it finishes.
+  late List<Word> _lessonWords;
+
+  /// Word IDs answered correctly in an earlier attempt of this same lesson.
+  final Set<String> _masteredEarlier = {};
   var _isRetry = false;
   final _speech = SpeechService();
   final _rng = math.Random();
@@ -126,6 +135,7 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
     // "practise due words" button (which passes only already-learned words)
     // also skips the redundant re-teach step, not just interleaved words.
     _isReviewWord = _words.map((w) => wp.completedWords.contains(w.id)).toList();
+    _lessonWords = List<Word>.unmodifiable(_words);
     // Reverse quiz (English prompt → pick Japanese) for intermediate+ tiers.
     final highestTier = _words.isEmpty
         ? DifficultyTier.starter
@@ -330,7 +340,14 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
   void _retryFailed() {
     final retryWords = <Word>[];
     for (var i = 0; i < _words.length; i++) {
-      if (!_answerResults[i]) retryWords.add(_words[i]);
+      if (_answerResults[i]) {
+        // Remember the words already mastered in this attempt; a retry only
+        // replaces `_words` with the missed ones, so without this the
+        // learner's earlier correct answers were never marked as learned.
+        _masteredEarlier.add(_words[i].id);
+      } else {
+        retryWords.add(_words[i]);
+      }
     }
     // Every wrong word is already known, so there is nothing left to retry.
     // This only happens on a short lesson (see `_passThreshold`) that the
@@ -358,37 +375,44 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
   }
 
   void _finish() {
-    final wordIds = _words.map((w) => w.id).toList();
-    final correctIds = <String>[];
+    // Across a retry the lesson's words are the original list, not just the
+    // retried subset; correctness is everything mastered earlier plus what
+    // was answered correctly in the current attempt.
+    final wordIds = <String>{
+      for (final word in _lessonWords) word.id,
+      for (final word in _words) word.id,
+    }.toList();
+    final correctIds = <String>{..._masteredEarlier};
     for (var i = 0; i < _words.length; i++) {
       if (_answerResults[i]) correctIds.add(_words[i].id);
     }
+    final totalWords = wordIds.length;
+    final totalCorrect = correctIds.length;
     ref
         .read(wordProgressProvider.notifier)
         .completeLesson(
           wordIds: wordIds,
-          correctCount: _correctCount,
-          correctWordIds: correctIds,
+          correctCount: totalCorrect,
+          correctWordIds: correctIds.toList(),
         );
     // XP: 10 per correct + 15 bonus for perfect + streak bonus.
-    var xpEarned = _correctCount * 10;
-    if (_correctCount == _words.length) xpEarned += 15;
+    var xpEarned = totalCorrect * 10;
+    final perfect = totalWords > 0 && totalCorrect == totalWords;
+    if (perfect) xpEarned += 15;
     final streak = ref.read(wordProgressProvider).wordStreak;
     if (streak >= 3) xpEarned += streak * 2;
     ref.read(progressProvider.notifier).addXp(xpEarned);
-    if (_correctCount == _words.length) SoundService().playLessonComplete();
+    if (perfect) SoundService().playLessonComplete();
     if (mounted) {
       AchievementBanner.showLessonComplete(
         context,
-        title: _correctCount == _words.length
-            ? 'Perfect! +$xpEarned XP'
-            : 'Well done! +$xpEarned XP',
-        emoji: _correctCount == _words.length ? '\u{1F4AF}' : '\u{2B50}',
+        title: perfect ? 'Perfect! +$xpEarned XP' : 'Well done! +$xpEarned XP',
+        emoji: perfect ? '\u{1F4AF}' : '\u{2B50}',
       );
       Navigator.of(context).pop(
         LessonResult(
-          totalWords: _words.length,
-          correctCount: _correctCount,
+          totalWords: totalWords,
+          correctCount: totalCorrect,
           xpEarned: xpEarned,
         ),
       );
@@ -1063,9 +1087,15 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
 
   // ── RESULTS ────────────────────────────────────────────────────────
   Widget _buildResults() {
-    final percentage = _words.isEmpty
+    // After a retry `_words` only holds the retried subset; show the whole
+    // lesson's totals so the result line and XP match what `_finish` awards.
+    final displayTotal = _isRetry ? _lessonWords.length : _words.length;
+    final displayCorrect = _isRetry
+        ? _masteredEarlier.length + _correctCount
+        : _correctCount;
+    final percentage = displayTotal == 0
         ? 0
-        : ((_correctCount / _words.length) * 100).round();
+        : ((displayCorrect / displayTotal) * 100).round();
     // Standard lessons need 3 of 5. A shorter lesson — the review deck can
     // hand this view as few as one due word — must still be passable on a
     // perfect score rather than requiring more correct answers than exist.
@@ -1113,22 +1143,22 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '$_correctCount of ${_words.length} correct',
+                  '$displayCorrect of $displayTotal correct',
                   style: const TextStyle(fontSize: 15, color: AppColors.muted),
                   textAlign: TextAlign.center,
                 ),
               ] else ...[
                 const SizedBox(height: 8),
                 Text(
-                  '$_correctCount of ${_words.length} correct',
+                  '$displayCorrect of $displayTotal correct',
                   style: Theme.of(context).textTheme.titleMedium,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  _correctCount == _words.length
-                      ? '$_correctCount × 10 XP + 15 perfect = ${_correctCount * 10 + 15} XP'
-                      : '$_correctCount × 10 XP = ${_correctCount * 10} XP',
+                  displayCorrect == displayTotal && displayTotal > 0
+                      ? '$displayCorrect × 10 XP + 15 perfect = ${displayCorrect * 10 + 15} XP'
+                      : '$displayCorrect × 10 XP = ${displayCorrect * 10} XP',
                   style: const TextStyle(
                     fontWeight: FontWeight.w800,
                     color: AppColors.persimmon,

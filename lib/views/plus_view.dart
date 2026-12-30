@@ -598,13 +598,64 @@ class _StoreUnsupportedCard extends StatelessWidget {
 class _FinePrint extends StatelessWidget {
   const _FinePrint();
 
+  Future<void> _open(BuildContext context, String url) async {
+    try {
+      final opened = await launchUrl(
+        Uri.parse(url),
+        mode: LaunchMode.externalApplication,
+      );
+      if (!opened && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Could not open the link right now.')),
+        );
+      }
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Could not open the link right now.')),
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.symmetric(horizontal: 4),
-      child: Text(
-        'Prices are shown by Google Play in your local currency and may change with taxes. Subscriptions renew automatically unless cancelled at least 24 hours before the period ends — manage or cancel anytime in Google Play. Any free trial length and eligibility are shown by Google Play before you confirm. Lifetime is a one-time purchase.',
-        style: TextStyle(fontSize: 12, color: AppColors.muted),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Prices are shown by Google Play in your local currency and may change with taxes. Subscriptions renew automatically unless cancelled at least 24 hours before the period ends — manage or cancel anytime in Google Play. Any free trial length and eligibility are shown by Google Play before you confirm. Lifetime is a one-time purchase. The free course stays free.',
+            style: TextStyle(fontSize: 12, color: AppColors.muted),
+          ),
+          const SizedBox(height: 4),
+          Wrap(
+            spacing: 4,
+            children: [
+              TextButton(
+                style: TextButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                ),
+                onPressed: () => _open(
+                  context,
+                  'https://astraiva.app/privacy/linguatomo.html',
+                ),
+                child: const Text('Privacy Policy'),
+              ),
+              TextButton(
+                style: TextButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                ),
+                onPressed: () =>
+                    _open(context, 'https://astraiva.app/terms.html'),
+                child: const Text('Terms of Use'),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

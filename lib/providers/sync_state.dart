@@ -57,6 +57,23 @@ class SyncNotifier extends Notifier<SyncState> {
     );
   }
 
+  /// Drops the last-sync timestamp and any queued snapshot. Call after
+  /// deleting cloud data or signing out so a later account on this device
+  /// can never upload the previous learner's queued progress or inherit
+  /// their "last backed up" time.
+  Future<void> forgetCloudState() async {
+    if (!CloudConfig.isConfigured) return;
+    await localStore?.delete(_outboxKey);
+    await localStore?.delete(_lastSyncKey);
+    final isPlus = ref.read(membershipProvider).isPlus;
+    state = SyncState(
+      status: _cloud.currentUser == null
+          ? SyncStatus.signedOut
+          : (isPlus ? SyncStatus.ready : SyncStatus.plusRequired),
+      lastSync: null,
+    );
+  }
+
   Future<void> syncNow() async {
     if (!CloudConfig.isConfigured || _cloud.currentUser == null) return;
     if (!ref.read(membershipProvider).isPlus) return;

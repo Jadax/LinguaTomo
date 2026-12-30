@@ -54,24 +54,38 @@ class _ReviewViewState extends ConsumerState<ReviewView> {
         .map((entry) => entry.key)
         .toSet();
     final kanjiGarden = ref.watch(kanjiGardenProvider);
-    final dueKanjiSymbols = kanjiGarden.dueSymbols;
+    // Ignore any stored symbol that is no longer in the bundled kanji library
+    // rather than throwing from an unguarded firstWhere mid-review.
+    final dueKanjiSymbols = kanjiGarden.dueSymbols
+        .where((symbol) => _kanjiEntryFor(symbol) != null)
+        .toList();
     final totalDue = due.length + dueGrammarIds.length + dueKanjiSymbols.length;
     return Scaffold(
       appBar: AppBar(title: const Text('Memory Garden')),
       body: ResponsiveContent(
+        // The review card below uses `Expanded`, which needs a bounded
+        // height; without `fillHeight` the scroll view hands its child an
+        // unbounded axis and opening the Memory Garden throws a RenderFlex
+        // layout error instead of showing any due cards.
+        fillHeight: true,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Center(
-              child: LeoSprite(
-                pose: _celebrating ? LeoPose.highFive : LeoPose.curious,
-                size: 76,
-                semanticLabel: _celebrating
-                    ? 'Leo gives you a high five'
-                    : 'Leo waits curiously while you recall',
+            // The little curious Leo only belongs next to a live card; the
+            // empty state draws its own waving Leo, and showing both stacked
+            // two cats on top of each other.
+            if (totalDue > 0) ...[
+              Center(
+                child: LeoSprite(
+                  pose: _celebrating ? LeoPose.highFive : LeoPose.curious,
+                  size: 76,
+                  semanticLabel: _celebrating
+                      ? 'Leo gives you a high five'
+                      : 'Leo waits curiously while you recall',
+                ),
               ),
-            ),
-            const SizedBox(height: 8),
+              const SizedBox(height: 8),
+            ],
             Expanded(
               child: due.isNotEmpty
                   ? _ReviewCard(
@@ -110,11 +124,7 @@ class _ReviewViewState extends ConsumerState<ReviewView> {
                         }
                         if (dueKanjiSymbols.isNotEmpty) {
                           final symbol = dueKanjiSymbols.first;
-                          final entry = [
-                            ...characterLibrary[CharacterSet.kanjiN5]!,
-                            ...characterLibrary[CharacterSet.kanjiN4]!,
-                            ...characterLibrary[CharacterSet.kanjiN3]!,
-                          ].firstWhere((item) => item.symbol == symbol);
+                          final entry = _kanjiEntryFor(symbol)!;
                           return _KanjiReviewCard(
                             entry: entry,
                             remaining: totalDue,
@@ -141,6 +151,19 @@ class _ReviewViewState extends ConsumerState<ReviewView> {
       ),
     );
   }
+}
+
+CharacterEntry? _kanjiEntryFor(String symbol) {
+  for (final set in const [
+    CharacterSet.kanjiN5,
+    CharacterSet.kanjiN4,
+    CharacterSet.kanjiN3,
+  ]) {
+    for (final entry in characterLibrary[set] ?? const <CharacterEntry>[]) {
+      if (entry.symbol == symbol) return entry;
+    }
+  }
+  return null;
 }
 
 class _KanjiReviewCard extends StatelessWidget {

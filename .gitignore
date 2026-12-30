@@ -48,6 +48,10 @@ app.*.map.json
 *.jks
 *.keystore
 
+# Promo codes are private and must never be published in a public repo
+marketing/promo-codes/*.csv
+marketing/promo-codes/tracking.csv
+
 # Private local configuration and design references
 .env
 .env.*
