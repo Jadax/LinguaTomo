@@ -59,7 +59,9 @@ These groups ask beginner questions every day. You do not need to post links to 
 | r/Android and r/androidapps | "Free Japanese app, no ads?" | Reply in recommendation threads when relevant. Disclose | Read each thread's rules |
 | r/indiehackers, r/SideProject | Build-in-public and launch stories | Share the product, roadmap and numbers with an honest developer disclosure | Use each subreddit's own voice; no copy-paste |
 | Discord language-exchange servers | Live kana and vocab questions | Be present and helpful. Ask moderators before sharing any link | No unsolicited DMs |
+| Anoncracy (anoncracy.com) | Small Reddit alternative with elected moderators; a/indiedev is the maker community | Share real updates and ask for feedback in a/indiedev. u/jadax is a member and posted the three ように lesson labels there. Reply to comments like a person | Tiny community, so post rarely and never drop links across several communities |
 | Quora: Learn Japanese, Hiragana, JLPT | Long-tail search traffic, questions stay indexable for years | Answer 2 to 3 questions a week with a real method, then one disclosed link | No answers pasted across questions |
+| Anoncracy (a/indiedev, maker threads) | Newer Reddit-style site run by u/AnoncracyHQ, friendly to makers | Share concrete fixes and ask which lesson or feature people would review. Offer tester codes in the post or by DM | No cross-posting the same text everywhere. Keep it a maker question, not a sales pitch |
 
 F5Bot and Google Alerts keywords to watch: "learn japanese app", "hiragana practice app", "katakana quiz", "jlpt n5 vocabulary", "japanese writing practice app", "free japanese app no ads", "duolingo alternative japanese", "handwriting japanese app".
 

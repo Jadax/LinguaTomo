@@ -77,12 +77,14 @@ Use section 9 of the copy pack. Personalise the first line and reference one rea
 
 Use the copy pack 80-word and 220-word blurbs. Links: Play, site, web app. Add badges one at a time to the product page.
 
+**Anoncracy (https://anoncracy.com):** small, friendly Reddit alternative with elected moderators. The tester u/AnoncracyHQ helps run it, so treat it as a real community, not a link dump. Account u/jadax is a member of a/indiedev. First post (30 Dec): "Three ように lessons in LinguaTomo, which one would you review first?" It asks a real question about the grammar fix and offers a tester code by reply or DM. Check replies and answer as a person. Do not post the same text in several communities; a/indiedev is the right home for maker updates.
+
 ## 10. ASO cheat sheet
 
 - **Title:** LinguaTomo (brand).
 - **Short description tests:** "Learn Japanese with Leo: kana, kanji, JLPT words, no ads" (54), "Offline Japanese lessons, kana and JLPT vocabulary" (49).
 - **Full description:** keep the free-core and honest Plus framing; mention Japanese, hiragana, katakana, kanji, JLPT N5 to N1, grammar, spaced repetition, offline, handwriting.
-- **Screenshots:** captions leading with the learner benefit ("Learn 1,500+ words. Free.", "Write hiragana and kanji.", "Snap a photo, get a check.", "Your progress, offline.").
+- **Screenshots:** captions leading with the learner benefit ("Learn 1,575 words. Free core.", "Write hiragana and kanji.", "Snap a photo, get a check.", "Your progress, offline.").
 - **Video:** add the demo Short to the listing video field when live.
 - **Reviews:** reply to every review within 24 hours, calmly. Never ask for a rating inside the app.
 

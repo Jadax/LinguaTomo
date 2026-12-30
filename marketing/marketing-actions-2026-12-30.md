@@ -179,6 +179,24 @@ Not uploaded today. The upload script `D:\Dev\Monetization Project\youtube_api.p
 - Play published release 47 (1.20.1) on 30 December 2026 ("App update published" in Play Console). It is the live production release on 178 countries.
 - Because 1.20.1 shipped with the imported grammar defects, 1.20.2 (build 48) was built, uploaded to Play as production release 48 with full rollout, and submitted with release notes describing the grammar fixes. It is in review.
 
+## Anoncracy (new forum from tester feedback)
+
+- Tester u/AnoncracyHQ (who also helps run Anoncracy, a Reddit-style site in beta) invited us to share the three new ように lesson titles in the maker thread and ask which one people would review.
+- Posted in a/indiedev: https://anoncracy.com/a/indiedev/comments/fw/three_lessons_in_linguatomo_which_one_would_you_review_first
+- Post title: "Three ように lessons in LinguaTomo, which one would you review first?" It lists the three labels (so that / in order to, like / as, in a way that), asks which one a beginner would review first and what makes a grammar note click, and offers tester codes by reply or DM with no review needed. One Play link at the end.
+- Add Anoncracy to the weekly check: reply to comments, share the free kana trainer or guides only when relevant, and log any bug reports in `C:\Users\Tushant\Documents\Astraiva\feedback-log.md`.
+- Copy added to `copy-pack-2026-12-30.md` section 4.6 and the communities table in `hidden-gems-mass-reach-2026-12-30.md`.
+
+## Anoncracy (Reddit alternative)
+
+- Forum: https://anoncracy.com (small Fediverse-style communities with elected moderators). The tester u/AnoncracyHQ helps run it and invited a maker thread.
+- Account: u/jadax already logged in. Joined a/indiedev (15 members).
+- Live post: https://anoncracy.com/a/indiedev/comments/fw/three_lessons_in_linguatomo_which_one_would_you_review_first
+  Title: "Three ように lessons in LinguaTomo, which one would you review first?"
+  Body asks makers which of the three labelled lessons they would review first, what makes a grammar note click, and offers tester codes by reply or DM (no review needed) with the Play link.
+- Status: live, 0 comments at first check. Post copy is casual, no em dashes, no AI filler. Anoncracy added to the playbook in `launch-kit.md` and `hidden-gems-mass-reach-2026-12-30.md`.
+- Next: check replies every day, answer as a person, send a code to anyone who asks. Do not cross-post the same text across communities. A follow-up maker update can go in a/indiedev after 3 to 4 days if there is something new to show.
+
 ## Still pending
 
 - Confirm Play release 48 (1.20.2) goes live and that the store listing changes from earlier (short description, new screenshots, feature graphic) show on the public Play page.
