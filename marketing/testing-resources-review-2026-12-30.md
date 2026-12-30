@@ -37,7 +37,9 @@ The closed-test reciprocity groups (XDA, Fossify thread) are mainly for apps try
 - README now links to the tester guide and the existing GitHub issue templates (`bug_report.md`, `grammar_fix.md`).
 - Kept the 81 Flutter tests, `flutter analyze`, `flutter test`, and manual emulator QA as the release gate.
 
-## Recommended next step: on-device smoke flow
+## On-device smoke flow (done 30 Dec 2026)
+
+Implemented with Flutter's built-in `integration_test` instead of adding Maestro or Patrol yet. `integration_test/smoke_test.dart` runs the real app on the API 36 emulator: fresh onboarding, first word lesson through all 5 words and results, Memory Garden, Writing studio and Passport. Passed locally, and `.github/workflows/android-smoke.yml` runs it in GitHub Actions on API 36. Maestro and Patrol notes below stay as options if we want native dialogs or CI without Flutter's test runner.
 
 **Option A: Maestro (fastest to read and run)**
 

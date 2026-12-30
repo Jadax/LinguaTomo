@@ -263,6 +263,21 @@ Not uploaded today. The upload script `D:\Dev\Monetization Project\youtube_api.p
   - General feedback and launch: BetaTesting.com/BetaBound (managed panels), BetaList, Product Hunt, Hacker News Show HN, Indie Hackers, EOSEN and Anoncracy.
   - Discord/Telegram: r/betatests Discord, r/AndroidTesting Discord, Telegram "Google Play testing group". Read rules before posting.
 - Plan for LinguaTomo: keep learner communities and direct tester codes for real feedback. If a closed feature beta is needed later, start with TestLoop, AndroidBetaTesting or Betabee (free, track opt-ins), not paid testers.
+- **Posted LinguaTomo tester calls** (30 Dec, live):
+  - r/TestMyApp: https://www.reddit.com/r/TestMyApp/comments/1yxhvzm/looking_for_testers_linguatomo_japanese_learning/
+  - r/betatests: https://www.reddit.com/r/betatests/comments/1yxhx4h/testers_wanted_linguatomo_a_calm_japanese/
+  - r/alphaandbetausers: https://www.reddit.com/r/alphaandbetausers/comments/1yxhxw1/android_beta_linguatomo_a_calm_japanese_learning/
+  - Each post is slightly different, points to `docs/TESTER-GUIDE.md`, offers lifetime test codes with no review needed, and asks for phone/browser details. The Reddit bot auto-discovers comments on these posts because they mention LinguaTomo.
+- Added GitHub repo topics `testers-wanted`, `beta-testers` and `app-testing` so the repo shows up in those topic lists.
+- Also added the "Android smoke (API 36)" workflow note above.
+
+## On-device smoke test (Maestro/Patrol recommendation put to work)
+
+- Added Flutter `integration_test` dev dependency and `integration_test/smoke_test.dart`.
+- The smoke test runs the real app on the Android 16 (API 36) emulator and covers: fresh onboarding (Starter), the first word lesson (intro, all 5 words introduced and quizzed correctly, "5 of 5 correct" result), Memory Garden opening from the Nest card, Writing studio and Passport.
+- Ran locally with `flutter test integration_test/smoke_test.dart -d emulator-5554`: **passed** (28s after build).
+- Added `.github/workflows/android-smoke.yml`: manual run or on pull requests touching lib/test/integration_test/pubspec/android; runs `flutter pub get`, `flutter analyze`, `flutter test`, then the smoke test on an API 36 emulator via reactivecircus/android-emulator-runner.
+- README documents how to run it. The existing 81 unit and widget tests stay the fast gate.
 
 ## Still pending
 

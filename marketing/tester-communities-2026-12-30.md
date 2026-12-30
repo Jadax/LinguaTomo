@@ -4,6 +4,14 @@
 
 **First, the LinguaTomo context:** LinguaTomo is already live in production with 1 release behind it, so the 12-tester closed-test rule does not apply. Closed-test swap platforms are useful only if we run a closed beta for a new feature or want extra installs and bug reports. For real learner feedback, the general beta communities and language-learning places are better.
 
+## LinguaTomo tester posts live (30 December 2026)
+
+- r/TestMyApp: https://www.reddit.com/r/TestMyApp/comments/1yxhvzm/looking_for_testers_linguatomo_japanese_learning/
+- r/betatests: https://www.reddit.com/r/betatests/comments/1yxhx4h/testers_wanted_linguatomo_a_calm_japanese/
+- r/alphaandbetausers: https://www.reddit.com/r/alphaandbetausers/comments/1yxhxw1/android_beta_linguatomo_a_calm_japanese_learning/
+
+All three point to `docs/TESTER-GUIDE.md` and offer lifetime test codes by comment or DM with no review needed. The Reddit code bot watches them automatically for code requests.
+
 ## Reddit (active in 2026)
 
 | Subreddit | Size / activity | Best for | Notes |

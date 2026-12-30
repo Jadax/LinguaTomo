@@ -33,6 +33,17 @@ happened. Testers are welcome to ask for a free Plus code from the links on the
 product page. New testers can follow the 10 minute checklist in
 [docs/TESTER-GUIDE.md](docs/TESTER-GUIDE.md).
 
+For contributors, the on-device smoke test covers onboarding, the first word
+lesson, Memory Garden, writing studio and Passport:
+
+```powershell
+adb shell pm clear com.astraiva.linguatomo
+flutter test integration_test/smoke_test.dart -d emulator-5554
+```
+
+The same flow runs in GitHub Actions on API 36 through
+`.github/workflows/android-smoke.yml` (manual run or on pull requests).
+
 ## Product principles
 
 - Core learning free forever, without advertising or tracking
