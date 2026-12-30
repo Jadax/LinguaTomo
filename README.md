@@ -30,7 +30,8 @@ sync, and a supporter badge.
 Found a grammar typo or a bug? Open an issue at
 https://github.com/Jadax/LinguaTomo/issues and tell us the lesson title or what
 happened. Testers are welcome to ask for a free Plus code from the links on the
-product page.
+product page. New testers can follow the 10 minute checklist in
+[docs/TESTER-GUIDE.md](docs/TESTER-GUIDE.md).
 
 ## Product principles
 

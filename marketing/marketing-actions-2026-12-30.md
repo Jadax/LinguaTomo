@@ -240,6 +240,20 @@ Not uploaded today. The upload script `D:\Dev\Monetization Project\youtube_api.p
     - **TapTry** (Romil): cold pitch offering a browser demo link. LinguaTomo already has a free web app, so no reply sent; logged as cold pitch and skipped.
 - Added a daily OpenCode automation "LinguaTomo daily comms check" at 10:00 Africa/Johannesburg to sweep Reddit, Anoncracy, Gmail label App/LinguaTomo, GitHub issues and Play reviews, reply to real people in the LinguaTomo voice and log anything important.
 
+## Tester and testing resources review
+
+- Reviewed 13 supplied GitHub, forum and XDA links. Full verdicts are in `marketing/testing-resources-review-2026-12-30.md`.
+- Useful:
+  - GitHub Community discussion 212996 recommends **Maestro** (open-source YAML UI flows, works with Flutter, CI) and **Patrol** (Flutter integration tests with native dialogs). Best next step for on-device smoke flows.
+  - `takahirom/arbigent` and `pierridotite/mobile-agent-testers` are AI exploratory testers for Android, iOS and web. Good for a one-off pre-release bug hunt with API keys, not a release gate.
+  - `android/testing-samples` and `android/android-test` are official native Android testing references. Useful only if we add native Kotlin tests for billing, permissions or notifications.
+- Not useful right now:
+  - `assessment-platform` topic is online exam software, not app testing.
+  - `android-app-test-automation` has 2 tiny repos; `android-unit-testing` is small sample apps; `testers-wanted` has 7 tiny repos.
+  - XDA "12 Testers GT" thread, Fossify discussion 57 and closed-test reciprocity groups are for apps trying to meet Play closed testing requirements. LinguaTomo is already live, so do not post it there. Keep as a fallback for future closed feature tests.
+- Added `docs/TESTER-GUIDE.md`: clear 10 minute tester checklist (onboarding, word lesson and retry, Memory Garden, writing studio and Snap & Grade, N3 ように labels, offline, Plus page) and exactly how to report with version and device. Linked from README.
+- No app code changes in this pass; LinguaTomo stays on 1.20.2+48 with 81 tests passing and `flutter analyze` clean.
+
 ## Still pending
 
 - Reply to comments on both Reddit posts and the Anoncracy thread; check they stay live.
@@ -254,3 +268,5 @@ Not uploaded today. The upload script `D:\Dev\Monetization Project\youtube_api.p
 - Make the next Kana Short clips with `tool/make_kana_short.py` and set up Postiz or Post Bridge when posting 3 clips a week.
 - Check Play Console Android vitals weekly now that release 48 is live.
 - After the Play full description goes live, check the public Play page reflects it.
+- Add 1 to 3 on-device smoke flows with Maestro or Patrol for onboarding to lesson, Memory Garden and writing studio. Run on the API 36 emulator and CI.
+- Optionally try arbigent or mobile-agent-testers for one pre-release exploratory bug hunt when API keys are available.
