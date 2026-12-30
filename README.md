@@ -9,6 +9,29 @@ calm, modern interface.
 
 Created by **Tushant Sharma**. An **Astraiva** product.
 
+## Try LinguaTomo
+
+- **Google Play:** https://play.google.com/store/apps/details?id=com.astraiva.linguatomo
+- **Web app:** https://jadax.github.io/LinguaTomo-Web/
+- **Product page:** https://astraiva.app/apps/linguatomo.html
+- **Free kana trainer:** https://astraiva.app/tools/hiragana-katakana-trainer.html
+- **Privacy policy:** https://astraiva.app/privacy/linguatomo.html
+
+The core course is free forever, with no ads and no tracking SDKs. Optional
+LinguaTomo Plus adds unlimited Snap & Grade photo checks, cloud backup and
+sync, and a supporter badge.
+
+<p>
+  <img src="store/marketing/01_home.png" width="240" alt="LinguaTomo home screen with Leo the cat">
+  <img src="store/marketing/02_words.png" width="240" alt="LinguaTomo word lesson">
+  <img src="store/marketing/03_writing.png" width="240" alt="LinguaTomo writing studio">
+</p>
+
+Found a grammar typo or a bug? Open an issue at
+https://github.com/Jadax/LinguaTomo/issues and tell us the lesson title or what
+happened. Testers are welcome to ask for a free Plus code from the links on the
+product page.
+
 ## Product principles
 
 - Core learning free forever, without advertising or tracking

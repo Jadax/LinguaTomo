@@ -197,6 +197,23 @@ Not uploaded today. The upload script `D:\Dev\Monetization Project\youtube_api.p
 - Status: live, 0 comments at first check. Post copy is casual, no em dashes, no AI filler. Anoncracy added to the playbook in `launch-kit.md` and `hidden-gems-mass-reach-2026-12-30.md`.
 - Next: check replies every day, answer as a person, send a code to anyone who asks. Do not cross-post the same text across communities. A follow-up maker update can go in a/indiedev after 3 to 4 days if there is something new to show.
 
+## GitHub marketing resources review and repo polish
+
+- Reviewed all 12 supplied GitHub links and wrote `marketing/github-marketing-resources-2026-12-30.md` with a link by link verdict and action checklist.
+- Best finds:
+  - `pr124/app-development-marketing-links`: Remotion/animockup for repeatable Shorts, Postiz/Post Bridge for scheduling, onboarding teardown patterns (goal question, personalise, value first, soft paywall), Reddit first-100 playbook. Skip AI UGC/avatar factories and astroturf tools.
+  - `AsoBeast/asobeast`: open-source ASO keyword rank tracker for App Store and Google Play. Self-host with Docker (AGPL-3.0) or 7-day hosted trial. `google-play-scraper` for quick competitor checks.
+  - `Gingiris/gingiris-aso-growth`: on Google Play the long description carries real search weight, Android vitals affect ranking, and store listing experiments do not need review.
+  - GitHub blog 5 tips for promoting an open-source project: clear problem, docs and screenshots, fast replies, easy contributor/reporting path.
+- Skipped: AI ad generators and agency-style AI marketing stacks (generic voice, heavy setup), Mautic/phpList email suites (no list yet), GitHub Marketplace apps (dev tools), GitHub's 2026 AI/Git blog roundup (not marketing), dead github.pluskevin.com mirror (HTTP 550).
+- Repo polish done on `Jadax/LinguaTomo`:
+  - Description: "Free core Japanese learning app with Leo the cat: kana, kanji, 1,575 words, N5 to N1 grammar, offline lessons and spaced repetition. Flutter for Android, web and iOS."
+  - Website: https://astraiva.app/apps/linguatomo.html
+  - Topics: android, flutter, japanese, jlpt, language-learning, offline-first, spaced-repetition.
+  - README now opens with a Try LinguaTomo block (Play, web, product page, free kana trainer, privacy policy), three real screenshots, and a link to open issues.
+  - Added `.github/ISSUE_TEMPLATE/bug_report.md` and `grammar_fix.md` so testers can report bugs or grammar corrections easily.
+  - Published GitHub release v1.20.2: https://github.com/Jadax/LinguaTomo/releases/tag/v1.20.2
+
 ## Still pending
 
 - Confirm Play release 48 (1.20.2) goes live and that the store listing changes from earlier (short description, new screenshots, feature graphic) show on the public Play page.
@@ -208,3 +225,7 @@ Not uploaded today. The upload script `D:\Dev\Monetization Project\youtube_api.p
 - Schedule the Product Hunt launch when the demo Short is live and a warm audience is ready.
 - Start the kana trainer and guide distribution: answer 5 real beginner questions on Reddit or Quora with disclosed, genuinely useful answers; build the kanji reading quiz next.
 - Claim AppAgg and AppBrain once the Play listing is indexed.
+- Run the first ASO keyword check for LinguaTomo with AsoBeast (trial or self-host) or `google-play-scraper` against the 13 keywords listed in `github-marketing-resources-2026-12-30.md`. Then update the Play long description and test short description or screenshots with a Play store listing experiment.
+- Build one Remotion or animockup template for the "Kana in 15 seconds" Shorts series and schedule clips with Postiz or Post Bridge when the weekly cadence starts.
+- Try one soft onboarding goal question ("Why are you learning Japanese?") before the first lesson and watch D2 return before keeping it.
+- Check Play Console Android vitals weekly.
