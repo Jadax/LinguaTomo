@@ -4,7 +4,28 @@ Stability and pedagogical correctness outrank feature count. A feature is not
 complete until its content rights, accessibility, persistence and tests are
 defined.
 
-## Current version: 1.20.1 (build 47)
+## Current version: 1.20.2 (build 48)
+
+## 1.20.2: grammar corpus corrections (completed)
+
+- **Duplicate N3 ～ように lessons.** The imported Hanabira corpus had three
+  entries with the same title (lines 3111, 3139 and 3167 of `grammar_N3.json`).
+  They are now three clearly labelled lessons: so that / in order to, like / as,
+  and in a way that. Each has its own explanation, accurate formation table and
+  non-repeating examples.
+- **Nonstandard な-adjective and noun endings.** The middle ～ように entry listed
+  `な-Adjective + だように` and the other two listed `な-Adjective + に`; all
+  three were wrong. A full audit of the 828-entry corpus found the same class
+  of error in おかげで, かわりに, かなあ, かもしれない, らしい, わけではない,
+  わりには, とおり, からには, に決まっている, にすぎない, といったらない and
+  related entries. Formation tables and the matching example sentences are
+  corrected.
+- **Duplicate example sentences.** Repeated examples within and across levels
+  were replaced with fresh ones (now 828 unique example sentences).
+- **Regression guards.** `test/grammar_repository_test.dart` now fails if a
+  level has duplicate lesson titles, if any example sentence repeats, or if any
+  of the known bad endings return. Local corrections are recorded in
+  `THIRD_PARTY_CONTENT.md` under the same CC BY-SA 3.0 terms.
 
 ## 1.20.1: hardening and Memory Garden fix (completed)
 

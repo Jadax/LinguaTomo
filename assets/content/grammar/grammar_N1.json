@@ -5323,7 +5323,7 @@
     "title": "～とあれば (〜to areba)",
     "short_explanation": "Expresses a condition; 'if', 'when', 'since'.",
     "long_explanation": "The ～とあれば grammar point is used to express a condition or premise in which a certain outcome or action naturally follows. It can be translated as 'if,' 'when,' or 'since,' depending on context. It emphasizes that under this specific condition, a certain response is expected.",
-    "formation": "Verb-casual + とあれば / い-Adjective + とあれば / な-Adjective + だとあれば / Noun + だとあれば",
+    "formation": "Verb-casual + とあれば, い-Adjective + とあれば, な-Adjective + である + とあれば, Noun + とあれば",
     "examples": [
       {
         "jp": "無料とあれば、誰でも利用したいと思います。",
@@ -5336,8 +5336,8 @@
         "en": "If this song starts playing, he will definitely begin to dance."
       },
       {
-        "jp": "明日が休日だとあれば、今夜は遅くまで起きていられます。",
-        "romaji": "Ashita ga kyuujitsu da to areba, konya wa osoku made okite iraremasu.",
+        "jp": "明日が休日とあれば、今夜は遅くまで起きていられます。",
+        "romaji": "Ashita ga kyuujitsu to areba, konya wa osoku made okite iraremasu.",
         "en": "If tomorrow is a holiday, I can stay up late tonight."
       },
       {
@@ -5435,7 +5435,7 @@
     "title": "～といったらない (〜to ittara nai)",
     "short_explanation": "Expresses the extreme of something; 'nothing can be more ... than this'.",
     "long_explanation": "The ～といったらない grammar point is used to emphasize the high degree or intensity of an action or state. It can be translated as “nothing can be more ... than this” or “it’s extremely...”. It conveys that something is so intense or extreme that it cannot be adequately described.",
-    "formation": "い-Adjective + といったらない / な-Adjective + だといったらない / Noun + だといったらない",
+    "formation": "い-Adjective + といったらない, な-Adjective + といったらない, Noun + といったらない",
     "examples": [
       {
         "jp": "今日は寒いといったらない。",
@@ -5448,13 +5448,13 @@
         "en": "Nothing can be more delicious than her cooking."
       },
       {
-        "jp": "この子の頭の良さだといったらない。",
-        "romaji": "Kono ko no atama no yosa da to ittara nai.",
+        "jp": "この子の頭の良さといったらない。",
+        "romaji": "Kono ko no atama no yosa to ittara nai.",
         "en": "This child is unbelievably smart."
       },
       {
-        "jp": "彼の怠けっぷりだといったらない。",
-        "romaji": "Kare no namakeppuri da to ittara nai.",
+        "jp": "彼の怠けっぷりといったらない。",
+        "romaji": "Kare no namakeppuri to ittara nai.",
         "en": "Nobody could be lazier than him."
       }
     ]

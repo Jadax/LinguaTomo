@@ -51,6 +51,8 @@ app.*.map.json
 # Promo codes are private and must never be published in a public repo
 marketing/promo-codes/*.csv
 marketing/promo-codes/tracking.csv
+marketing/promo-codes/outbox/
+marketing/promo-codes/reddit-state.json
 
 # Private local configuration and design references
 .env

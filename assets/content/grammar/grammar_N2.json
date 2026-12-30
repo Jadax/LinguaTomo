@@ -1543,7 +1543,7 @@
     "title": "～からには (〜kara niwa)",
     "short_explanation": "Express a sense of responsibility or determination; 'since', 'now that', 'if'.",
     "long_explanation": "The ～からには grammar point is used to show a sense of responsibility or strong resolve once a certain condition is met. It can be translated as 'since', 'now that', or 'if'.",
-    "formation": "Noun + だ + からには, な-Adjective + だ + からには, い-Adjective + からには, Verb-casual + からには",
+    "formation": "Verb-casual + からには, い-Adjective + からには, な-Adjective + である + からには, Noun + である + からには",
     "examples": [
       {
         "jp": "試験に合格したからには、一所懸命働かなければならない。",
@@ -2579,7 +2579,7 @@
     "title": "～とおり (〜toori)",
     "short_explanation": "Express doing something as instructed or describing how something matches a rule or guideline; 'as', 'according to'.",
     "long_explanation": "The ～とおり grammar point is used to express doing something exactly as instructed or describing how something matches a guideline or is exactly as one heard/expected. It can be translated as 'as', 'according to', or 'the same way...'.",
-    "formation": "Verb-casual + とおり, い-Adjective + とおり, な-Adjective + だとおり, Noun + だとおり",
+    "formation": "Verb-casual + とおり, い-Adjective + とおり, な-Adjective + な + とおり, Noun + の + とおり",
     "examples": [
       {
         "jp": "先生が言ったとおりに宿題をしました。",
@@ -2737,9 +2737,9 @@
         "en": "If he is sick, he needs to go to the hospital soon."
       },
       {
-        "jp": "彼女が学生だとしたら、このレストランは割引があるでしょう。",
-        "romaji": "Kanojo ga gakusei da to shitara, kono resutoran wa waribiki ga aru deshō.",
-        "en": "If she’s a student, there’s probably a discount at this restaurant."
+        "jp": "彼が来るとしたら、駅まで迎えに行きます。",
+        "romaji": "Kare ga kuru to shitara, eki made mukae ni ikimasu.",
+        "en": "If he comes, I will go to pick him up at the station."
       }
     ]
   },
@@ -2999,7 +2999,7 @@
     "title": "～にかかわらず (〜ni kakawarazu)",
     "short_explanation": "Regardless of; irrespective of; (often used as) 'whether or not'.",
     "long_explanation": "The ～にかかわらず grammar point is used to express that something happens or is true regardless of a particular fact, condition, or circumstance. It can be translated as 'regardless of', 'irrespective of', or 'whether or not'. It can be used with verbs, い-adjectives, な-adjectives, or nouns.",
-    "formation": "Verb-dictionary form + にかかわらず, い-Adjective + にかかわらず, な-Adjective + にかかわらず, Noun + にかかわらず",
+    "formation": "Noun + にかかわらず, Verb-casual + かどうか + にかかわらず, い-Adjective + かどうか + にかかわらず, な-Adjective + かどうか + にかかわらず",
     "examples": [
       {
         "jp": "天気にかかわらず、今日の試合は行われます。",
@@ -3223,7 +3223,7 @@
     "title": "～にほかならない (〜ni hoka naranai)",
     "short_explanation": "Express that something is 'nothing but' or 'none other than'.",
     "long_explanation": "The ～にほかならない grammar point is used to emphasize that something is no more or no less than what is specified. It can be seen as a strong way to say that something is 'nothing but' or 'none other than'.",
-    "formation": "Verb-plain + にほかならない, い-Adjective + にほかならない, な-Adjective + にほかならない, Noun + にほかならない",
+    "formation": "Noun + にほかならない, Verb-casual + から + にほかならない",
     "examples": [
       {
         "jp": "彼の成功は努力にほかならない。",
@@ -3503,7 +3503,7 @@
     "title": "～に決まっている (〜ni kimatte iru)",
     "short_explanation": "Express certainty; 'it is obvious', 'it must be', 'no doubt'.",
     "long_explanation": "The ～に決まっている grammar point is used to express certainty or a strong conviction about a situation or event. It can be translated in English as 'it is obvious', 'it must be', or 'no doubt'. The formation differs depending on whether it is used with a verb, い-adjective, な-adjective, or noun.",
-    "formation": "Verb-casual + に決まっている, い-Adjective + に決まっている, な-Adjective + だに決まっている, Noun + だに決まっている",
+    "formation": "Verb-casual + に決まっている, い-Adjective + に決まっている, な-Adjective + である + に決まっている, Noun + に決まっている",
     "examples": [
       {
         "jp": "こんなに暑い日に運動したら、汗をかくに決まっている。",
@@ -3559,7 +3559,7 @@
     "title": "～に過ぎない (〜ni suginai)",
     "short_explanation": "Expresses that something is 'just' or 'nothing more than'; 'merely', 'only', 'simply'.",
     "long_explanation": "The ～に過ぎない grammar point is used to indicate that something is 'just' or 'nothing more than' the stated quality or condition. It implies that the thing is not as significant or important as it might seem at first glance. This grammar point can be translated as 'merely', 'only', or 'simply' in English. It can be used with verbs, い-adjectives, な-adjectives, and nouns.",
-    "formation": "Verb-casual + に過ぎない, い-Adjective + に過ぎない, な-Adjective + に過ぎない, Noun + に過ぎない",
+    "formation": "Verb-casual + に過ぎない, い-Adjective + に過ぎない, な-Adjective + である + に過ぎない, Noun + に過ぎない",
     "examples": [
       {
         "jp": "彼の失敗はミスに過ぎない。",
@@ -3587,7 +3587,7 @@
     "title": "～に関わって (〜ni kakawatte)",
     "short_explanation": "Indicates that something is related to or influenced by a certain matter or factor; 'concerning', 'in connection with', 'regarding'.",
     "long_explanation": "The ～に関わって grammar point is used to express that something is related to, influenced by, or connected with a certain matter or factor. It can be translated as 'concerning', 'in connection with', or 'regarding' in English. The formation depends on whether it is used with a verb, い-adjective, な-adjective, or noun.",
-    "formation": "Verb-casual + に関わって, い-Adjective + に関わって, な-Adjective + に関わって, Noun + に関わって",
+    "formation": "Noun + に関わって",
     "examples": [
       {
         "jp": "試験の内容に関わって、先生に質問があります。",
@@ -4567,7 +4567,7 @@
     "title": "～わけではない (〜wake dewa nai)",
     "short_explanation": "Not necessarily; it doesn't mean that ~.",
     "long_explanation": "The ～わけではない grammar point is used to express that something is not necessarily the case or 'it doesn’t mean that...' It negates a broad assumption or generalization.",
-    "formation": "Verb-plain + わけではない, い-Adjective + わけではない, な-Adjective + だわけではない, Noun + だわけではない",
+    "formation": "Verb-casual + わけではない, い-Adjective + わけではない, な-Adjective + な + わけではない, Noun + である + わけではない",
     "examples": [
       {
         "jp": "彼が勉強しないわけではないが、成績があまり良くない。",

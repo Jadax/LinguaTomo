@@ -87,7 +87,7 @@
     "title": "～おかげで (〜okagede)",
     "short_explanation": "Expresses gratitude or shows a positive result due to a certain factor; 'thanks to', 'because of'.",
     "long_explanation": "The ～おかげで grammar point is used to express gratitude or show a positive outcome resulting from a certain factor, event or person. It can be translated as 'thanks to' or 'because of' in English. The formation is straightforward and can be used with verbs, い-adjectives, な-adjectives, and nouns.",
-    "formation": "Verb-casual + おかげで, い-Adjective + おかげで, な-Adjective + だおかげで, Noun + のおかげで",
+    "formation": "Verb-casual + おかげで, い-Adjective + おかげで, な-Adjective + な + おかげで, Noun + の + おかげで",
     "examples": [
       {
         "jp": "お母さんのおかげで、私は元気になりました。",
@@ -143,7 +143,7 @@
     "title": "～かなあ (〜kanaa)",
     "short_explanation": "Expressing uncertainty or a mild wish; 'I wonder', 'maybe'.",
     "long_explanation": "The ～かなあ grammar point is used to express uncertainty or a mild wish. It can be translated as 'I wonder' or 'maybe' in English. The formation differs depending on whether it is used with a verb, い-adjective, な-adjective, or noun.",
-    "formation": "Verb-casual + かなあ, い-Adjective + かなあ, な-Adjective + だかなあ, Noun + だかなあ",
+    "formation": "Verb-casual + かなあ, い-Adjective + かなあ, な-Adjective + かなあ, Noun + かなあ",
     "examples": [
       {
         "jp": "明日晴れるかなあ。",
@@ -156,13 +156,13 @@
         "en": "I wonder if this soup is spicy."
       },
       {
-        "jp": "彼は静かだかなあ。",
-        "romaji": "Kare wa shizuka da kanaa.",
+        "jp": "彼は静かかなあ。",
+        "romaji": "Kare wa shizuka kanaa.",
         "en": "I wonder if he is quiet."
       },
       {
-        "jp": "彼女は医者だかなあ。",
-        "romaji": "Kanojo wa isha da kanaa.",
+        "jp": "彼女は医者かなあ。",
+        "romaji": "Kanojo wa isha kanaa.",
         "en": "I wonder if she is a doctor."
       }
     ]
@@ -227,7 +227,7 @@
     "title": "～かわりに (〜kawari ni)",
     "short_explanation": "In place of; instead of; as a substitute for.",
     "long_explanation": "The ～かわりに grammar point is used to express doing something in place of or as a substitute for something else. It can be translated as 'instead of', 'in place of', or 'as a substitute for' in English. The formation differs depending on whether it is used with a verb, い-adjective, な-adjective, or noun.",
-    "formation": "Verb-casual + かわりに, い-Adjective + かわりに, な-Adjective + だかわりに, Noun + だかわりに",
+    "formation": "Verb-casual + かわりに, い-Adjective + かわりに, な-Adjective + な + かわりに, Noun + の + かわりに",
     "examples": [
       {
         "jp": "映画を見るかわりに、本を読んだ。",
@@ -507,7 +507,7 @@
     "title": "～ことは…が (～koto wa... ga)",
     "short_explanation": "Indicates that while something may be true or valid, there is another contrasting point.",
     "long_explanation": "The ～ことは…が grammar point is used to express that although something might be true, there is another point or fact that is being contrasted with it. It can be translated as 'it may be true but...', 'it is that... however...', etc. The formation differs depending on whether it is used with a verb, い-adjective, な-adjective, or noun.",
-    "formation": "Verb-casual + ことは + が, い-Adjective + ことは + が, な-Adjective + だ + ことは + が, Noun + だ + ことは + が",
+    "formation": "Verb-casual + ことは + が, い-Adjective + ことは + が, な-Adjective + な + ことは + が, Noun + である + ことは + が",
     "examples": [
       {
         "jp": "この映画は面白いことは面白いが、ちょっと長すぎる。",
@@ -749,9 +749,9 @@
         "en": "Please let me see that book."
       },
       {
-        "jp": "ここで待たせてください。",
-        "romaji": "Koko de matasete kudasai.",
-        "en": "Please let me wait here."
+        "jp": "少し休ませてください。",
+        "romaji": "Sukoshi yasumasete kudasai.",
+        "en": "Please let me rest for a while."
       }
     ]
   },
@@ -1406,13 +1406,13 @@
     "formation": "Verb-て form + ほしい",
     "examples": [
       {
-        "jp": "子供にもっと勉強してほしい。",
-        "romaji": "Kodomo ni motto benkyou shite hoshii.",
-        "en": "I want my child to study more."
+        "jp": "弟にもっと野菜を食べてほしい。",
+        "romaji": "Otouto ni motto yasai wo tabete hoshii.",
+        "en": "I want my little brother to eat more vegetables."
       },
       {
-        "jp": "彼に私に電話してほしい。",
-        "romaji": "Kare ni watashi ni denwa shite hoshii.",
+        "jp": "彼に私へ電話してほしい。",
+        "romaji": "Kare ni watashi e denwa shite hoshii.",
         "en": "I want him to call me."
       },
       {
@@ -2159,7 +2159,7 @@
     "title": "～にしても (〜ni shitemo)",
     "short_explanation": "Expresses 'even if', 'no matter', 'regardless of'.",
     "long_explanation": "The ～にしても grammar point is used to express that even if a certain condition is true or a certain situation occurs, the outcome will not change. It can be translated as 'even if', 'no matter', or 'regardless of' in English. The formation differs depending on whether it is used with a verb, い-adjective, な-adjective, or noun.",
-    "formation": "Verb-casual + にしても, い-Adjective + にしても, な-Adjective + だにしても, Noun + だにしても",
+    "formation": "Verb-casual + にしても, い-Adjective + にしても, な-Adjective + である + にしても, Noun + にしても",
     "examples": [
       {
         "jp": "雨が降るにしても、学校へ行かなければなりません。",
@@ -2177,8 +2177,8 @@
         "en": "Even if this restaurant is expensive, I recommend it because the quality of the food is good."
       },
       {
-        "jp": "彼が有名だにしても、彼の私生活について話すのは失礼だ。",
-        "romaji": "Kare ga yuumei da ni shitemo, kare no shiseikatsu ni tsuite hanasu no wa shitsurei da.",
+        "jp": "彼が有名であるにしても、彼の私生活について話すのは失礼だ。",
+        "romaji": "Kare ga yuumei de aru ni shitemo, kare no shiseikatsu ni tsuite hanasu no wa shitsurei da.",
         "en": "Even if he is famous, it's rude to talk about his private life."
       }
     ]
@@ -2243,7 +2243,7 @@
     "title": "～によって (〜ni yotte)",
     "short_explanation": "Indicates the reason or cause, difference depending on a factor, or methods used.",
     "long_explanation": "The ～によって grammar point is used to express the reason or cause of something, to show a difference depending on a certain factor, or to indicate the method or means by which something is done. It can be translated as 'by', 'depending on', 'due to', or 'according to' in English. The formation is the same for verbs, い-adjectives, な-adjectives, and nouns.",
-    "formation": "Verb-casual + によって, い-Adjective + によって, な-Adjective + によって, Noun + によって",
+    "formation": "Noun + によって, Verb-dictionary + こと + によって",
     "examples": [
       {
         "jp": "その事故は悪天候によって引き起こされた。",
@@ -2299,7 +2299,7 @@
     "title": "～に対して (～ni taishite)",
     "short_explanation": "Indicates a target or contrast; 'toward', 'against', 'in contrast to', 'in response to'.",
     "long_explanation": "The ～に対して grammar point is used to indicate the target or direction of an action, or to show a contrast between two situations or objects. It can be translated as 'toward', 'against', 'in contrast to', or 'in response to' in English. It can be used with verbs, adjectives, and nouns.",
-    "formation": "Verb-casual + に対して, い-Adjective + に対して, な-Adjective + に対して, Noun + に対して",
+    "formation": "Noun + に対して, Verb-casual + の + に対して, い-Adjective + の + に対して, な-Adjective + な + の + に対して",
     "examples": [
       {
         "jp": "子供たちに対して、親は常にやさしくあるべきです。",
@@ -2312,8 +2312,8 @@
         "en": "He answered the questions honestly."
       },
       {
-        "jp": "田中さんは成功したに対して、佐藤さんは失敗しました。",
-        "romaji": "Tanaka-san wa seikou shita ni taishite, Satou-san wa shippai shimashita.",
+        "jp": "田中さんが成功したのに対して、佐藤さんは失敗しました。",
+        "romaji": "Tanaka-san ga seikou shita no ni taishite, Satou-san wa shippai shimashita.",
         "en": "In contrast to Tanaka-san's success, Satou-san failed."
       },
       {
@@ -2327,7 +2327,7 @@
     "title": "～に比べて (〜ni kurabete)",
     "short_explanation": "Comparing to; in comparison with; as opposed to.",
     "long_explanation": "The ～に比べて grammar point is used to compare two things or situations by highlighting their differences. It can be translated as 'comparing to', 'in comparison with', or 'as opposed to' in English. The formation differs depending on whether it is used with a verb, い-adjective, な-adjective, or noun.",
-    "formation": "Verb-casual + に比べて, い-Adjective + に比べて, な-Adjective + だ/である + に比べて, Noun + だ/である + に比べて",
+    "formation": "Noun + に比べて, Verb-casual + の + に比べて, い-Adjective + の + に比べて, な-Adjective + な + の + に比べて",
     "examples": [
       {
         "jp": "夏に比べて、冬は寒いです。",
@@ -2439,7 +2439,7 @@
     "title": "～ばかりか (〜bakarika) ～も (mo)",
     "short_explanation": "Not only... but also; more than just; not just",
     "long_explanation": "The grammar point ～ばかりか ～も is used to emphasize that something is not limited to only one thing, but also includes another thing. It can be translated as 'not only... but also', 'more than just', or 'not just' in English. This expression is typically used with verbs, adjectives, and nouns.",
-    "formation": "Verb-casual + ばかりか/も, い-Adjective + ばかりか/も, な-Adjective + だ + ばかりか/も, Noun + だ + ばかりか/も",
+    "formation": "Verb-casual + ばかりか/も, い-Adjective + ばかりか/も, な-Adjective + な + ばかりか/も, Noun + ばかりか/も",
     "examples": [
       {
         "jp": "彼女は英語ばかりか、フランス語も話せます。",
@@ -2923,9 +2923,9 @@
         "en": "It hardly ever snows in this town."
       },
       {
-        "jp": "彼はめったに外食しない。",
-        "romaji": "Kare wa metta ni gaishoku shinai.",
-        "en": "He rarely eats out."
+        "jp": "彼が約束を破ることはめったにない。",
+        "romaji": "Kare ga yakusoku wo yaburu koto wa metta ni nai.",
+        "en": "He hardly ever breaks a promise."
       },
       {
         "jp": "友達が遊びに来るのはめったにない。",
@@ -2933,9 +2933,9 @@
         "en": "Friends seldom come to visit."
       },
       {
-        "jp": "彼女はめったに怒らない。",
-        "romaji": "Kanojo wa metta ni okoranai.",
-        "en": "She hardly ever gets angry."
+        "jp": "こんなにきれいな夕焼けはめったにない。",
+        "romaji": "Konna ni kirei na yuuyake wa metta ni nai.",
+        "en": "A sunset this beautiful is rare."
       }
     ]
   },
@@ -3108,10 +3108,10 @@
     ]
   },
   {
-    "title": "～ように (〜you ni)",
-    "short_explanation": "Expressing a purpose, a goal or a way of doing something; 'in order to', 'so that', 'like', 'as'",
-    "long_explanation": "The ～ように grammar point is used to express a purpose, a goal, or a way of doing something. It can be translated as 'in order to', 'so that', 'like', or 'as' in English. The formation differs depending on whether it is used with a verb, い-adjective, な-adjective, or noun.",
-    "formation": "Verb-casual + ように, い-Adjective + ように, な-Adjective + に, Noun + のように",
+    "title": "～ように (so that / in order to) (〜you ni)",
+    "short_explanation": "Expresses a purpose or goal; 'so that' or 'in order to'.",
+    "long_explanation": "The ～ように grammar point expresses a purpose or goal: doing one thing so that another situation or result happens. It can be translated as 'so that' or 'in order to'. It follows a verb in the non-past plain form, often a potential or negative verb (for example 話せるように or 忘れないように), or an い-adjective in the plain form. With な-adjectives it usually appears as に + なる + ように (for example きれいになるように).",
+    "formation": "Verb-casual (non-past, often potential or negative) + ように, い-Adjective + ように, な-Adjective + に + なる + ように",
     "examples": [
       {
         "jp": "早く家に帰るように、仕事を急いで終わらせました。",
@@ -3119,65 +3119,60 @@
         "en": "In order to get home early, I hurried to finish my work."
       },
       {
-        "jp": "彼女は美しい花のように見えました。",
-        "romaji": "Kanojo wa utsukushii hana no you ni miemashita.",
-        "en": "She looked like a beautiful flower."
-      },
-      {
         "jp": "この部屋がきれいになるように、掃除をしましょう。",
         "romaji": "Kono heya ga kirei ni naru you ni, souji wo shimashou.",
         "en": "Let's clean so that this room becomes clean."
       },
-      {
-        "jp": "山田さんは元気なように振る舞っていましたが、実際は疲れているらしいです。",
-        "romaji": "Yamada-san wa genki na you ni furumatte imashita ga, jissai wa tsukarete iru rashii desu.",
-        "en": "Yamada-san was acting as if he was energetic, but he actually seems to be tired."
-      }
-    ]
-  },
-  {
-    "title": "～ように (〜you ni)",
-    "short_explanation": "Used to express a purpose, a way, or a natural tendency.",
-    "long_explanation": "The ～ように grammar point is used to express a purpose, a way or a method, or a natural tendency. It can be used with verbs, い-adjectives, な-adjectives, or nouns. It is frequently used with the verb する (to do) to express the purpose or method.",
-    "formation": "Verb-casual + ように, い-Adjective + ように, な-Adjective + だように, Noun + のように",
-    "examples": [
       {
         "jp": "子供が安全に過ごせるように、家の中を整理します。",
         "romaji": "Kodomo ga anzen ni sugoseru you ni, ie no naka wo seiri shimasu.",
         "en": "I will organize the inside of the house so that the children can spend time safely."
       },
       {
-        "jp": "美しい花のように、彼女は笑顔が素敵です。",
-        "romaji": "Utsukushii hana no you ni, kanojo wa egao ga suteki desu.",
-        "en": "Like a beautiful flower, her smile is lovely."
-      },
-      {
         "jp": "自然に英語を話せるように、毎日練習しています。",
         "romaji": "Shizen ni eigo wo hanaseru you ni, mainichi renshuu shiteimasu.",
         "en": "I practice every day to be able to speak English naturally."
-      },
-      {
-        "jp": "成功するように、計画を立てましょう。",
-        "romaji": "Seikou suru you ni, keikaku wo tatemashou.",
-        "en": "Let's make a plan to succeed."
       }
     ]
   },
   {
-    "title": "～ように (〜you ni)",
-    "short_explanation": "Used to express purpose or how something is done; 'like', 'as if', 'in order to'.",
-    "long_explanation": "The ～ように grammar point is used to express the purpose of an action or the manner in which something is done. It can be translated as 'like', 'as if', or 'in order to' in English. The formation differs depending on whether it is used with a verb, い-adjective, な-adjective, or noun.",
-    "formation": "Verb-casual + ように, い-Adjective + ように, な-Adjective + に, Noun + のように",
+    "title": "～ように (like / as) (〜you ni)",
+    "short_explanation": "Expresses similarity or resemblance; 'like' or 'as'.",
+    "long_explanation": "The ～ように grammar point can compare one thing to another or describe how something seems. It translates as 'like' or 'as'. It follows a noun with の (花のように, 'like a flower'), a な-adjective with な (元気なように, 'as if energetic'), or a verb or い-adjective in the plain form. It often appears with verbs such as 見える (to look), 振る舞う (to behave) and 歌う (to sing).",
+    "formation": "Noun + のように, な-Adjective + な + ように, Verb-casual + ように, い-Adjective + ように",
     "examples": [
       {
-        "jp": "分かりやすいように説明してください。",
-        "romaji": "Wakariyasui you ni setsumei shite kudasai.",
-        "en": "Please explain it in a way that is easy to understand."
+        "jp": "彼女は美しい花のように見えました。",
+        "romaji": "Kanojo wa utsukushii hana no you ni miemashita.",
+        "en": "She looked like a beautiful flower."
+      },
+      {
+        "jp": "山田さんは元気なように振る舞っていましたが、実際は疲れているらしいです。",
+        "romaji": "Yamada-san wa genki na you ni furumatte imashita ga, jissai wa tsukarete iru rashii desu.",
+        "en": "Yamada-san was acting as if he was energetic, but he actually seems to be tired."
       },
       {
         "jp": "彼は鳥のように歌います。",
         "romaji": "Kare wa tori no you ni utaimasu.",
         "en": "He sings like a bird."
+      },
+      {
+        "jp": "彼は子供のように無邪気に笑いました。",
+        "romaji": "Kare wa kodomo no you ni mujaki ni waraimashita.",
+        "en": "He laughed innocently like a child."
+      }
+    ]
+  },
+  {
+    "title": "～ように (in a way that) (〜you ni)",
+    "short_explanation": "Expresses the aim or manner of an action; 'in a way that' or 'so that'.",
+    "long_explanation": "The ～ように grammar point can describe the aim or manner of an action, especially when paired with verbs such as 説明する (to explain), 努める (to make an effort) and 勉強する (to study). It translates as 'in a way that' or 'so that'. It follows a verb or い-adjective in the plain form, or a な-adjective with な.",
+    "formation": "Verb-casual + ように, い-Adjective + ように, な-Adjective + な + ように",
+    "examples": [
+      {
+        "jp": "分かりやすいように説明してください。",
+        "romaji": "Wakariyasui you ni setsumei shite kudasai.",
+        "en": "Please explain it in a way that is easy to understand."
       },
       {
         "jp": "友達と仲良くするように努めています。",
@@ -3188,6 +3183,11 @@
         "jp": "日本語が上手になるように勉強しています。",
         "romaji": "Nihongo ga jouzu ni naru you ni benkyou shiteimasu.",
         "en": "I am studying to become better at Japanese."
+      },
+      {
+        "jp": "成功するように、計画を立てましょう。",
+        "romaji": "Seikou suru you ni, keikaku wo tatemashou.",
+        "en": "Let's make a plan to succeed."
       }
     ]
   },
@@ -3279,7 +3279,7 @@
     "title": "～らしい (〜rashii)",
     "short_explanation": "Expresses hearsay; 'I heard', 'it seems', 'apparently'.",
     "long_explanation": "The ～らしい grammar point is used to indicate that the information provided is based on hearsay or an indirect source. In English, this can be translated as 'I heard', 'it seems', or 'apparently'. The formation differs depending on whether it is used with a verb, い-adjective, な-adjective, or noun.",
-    "formation": "Verb-casual + らしい, い-Adjective + らしい, な-Adjective + だらしい, Noun + だらしい",
+    "formation": "Verb-casual + らしい, い-Adjective + らしい, な-Adjective + らしい, Noun + らしい",
     "examples": [
       {
         "jp": "彼はインフルエンザらしい。",
@@ -3297,8 +3297,8 @@
         "en": "I heard that this restaurant is delicious."
       },
       {
-        "jp": "彼女は医者だらしい。",
-        "romaji": "Kanojo wa isha darashii.",
+        "jp": "彼女は医者らしい。",
+        "romaji": "Kanojo wa isha rashii.",
         "en": "It seems that she is a doctor."
       }
     ]
@@ -3419,7 +3419,7 @@
     "title": "～わけではない (〜wake dewa nai)",
     "short_explanation": "Denies a general assumption; 'it does not mean that', 'it's not the case'.",
     "long_explanation": "The ～わけではない grammar point is used to deny or correct a general assumption or statement without completely negating the situation. It often emphasizes one particular point that is not true, while acknowledging other possibilities.",
-    "formation": "Verb-casual + わけではない, い-Adjective + わけではない, な-Adjective + だわけではない, Noun + だわけではない",
+    "formation": "Verb-casual + わけではない, い-Adjective + わけではない, な-Adjective + な + わけではない, Noun + である + わけではない",
     "examples": [
       {
         "jp": "彼が忙しいからといって、友達がいないわけではない。",
@@ -3437,8 +3437,8 @@
         "en": "Just because she's sick doesn't mean she's in bed all day."
       },
       {
-        "jp": "彼が大学に行っていないからといって、バカだわけではない。",
-        "romaji": "Kare ga daigaku ni itte inai kara to itte, baka da wake dewa nai.",
+        "jp": "彼が大学に行っていないからといって、バカなわけではない。",
+        "romaji": "Kare ga daigaku ni itte inai kara to itte, baka na wake dewa nai.",
         "en": "Just because he didn't go to college doesn't mean he's stupid."
       }
     ]
@@ -3475,7 +3475,7 @@
     "title": "～わりには (〜wari ni wa)",
     "short_explanation": "Expresses contrast between expectation and reality; 'despite', 'considering', 'even though'.",
     "long_explanation": "The ～わりには grammar point is used to highlight a contrast between what is expected from a certain condition and the actual result. It can be translated as 'despite', 'considering', or 'even though'.",
-    "formation": "Verb-casual + わりには, い-Adjective + わりには, な-Adjective + だわりには, Noun + だわりには",
+    "formation": "Verb-casual + わりには, い-Adjective + わりには, な-Adjective + な + わりには, Noun + の + わりには",
     "examples": [
       {
         "jp": "彼はあまり勉強しないわりには、テストの点数が高いです。",

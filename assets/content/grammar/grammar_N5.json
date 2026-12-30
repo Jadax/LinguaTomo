@@ -1645,9 +1645,9 @@
         "en": "I'm very happy that I can go to Japan."
       },
       {
-        "jp": "彼女はピアノを弾くことができます。",
-        "romaji": "Kanojo wa piano o hiku koto ga dekimasu.",
-        "en": "She can play the piano."
+        "jp": "姉はフランス語を話すことができる。",
+        "romaji": "Ane wa furansugo o hanasu koto ga dekiru.",
+        "en": "My older sister can speak French."
       }
     ]
   },
@@ -3796,9 +3796,9 @@
         "en": "There is a pond in the park."
       },
       {
-        "jp": "駅の前にコンビニがあります。",
-        "romaji": "Eki no mae ni konbini ga arimasu.",
-        "en": "There is a convenience store in front of the station."
+        "jp": "台所に冷蔵庫があります。",
+        "romaji": "Daidokoro ni reizouko ga arimasu.",
+        "en": "There is a refrigerator in the kitchen."
       },
       {
         "jp": "山の上に神社があります。",

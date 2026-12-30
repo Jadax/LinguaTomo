@@ -21,6 +21,25 @@ Uncommitted work at the start of the day was fixed, tested, version-bumped and r
 
 New regression tests in `test/hardening_test.dart` (4 tests): retry credit, dashboard kanji route opens Memory Garden, stale kanji symbol tolerated, `forgetCloudState`. Full suite: **77/77 tests pass**; `flutter analyze` clean.
 
+## 1.20.2 (build 48): grammar corpus corrections after tester feedback
+
+A tester (u/AnoncracyHQ on r/IMadeThis) read `grammar_N3.json` on GitHub and found three entries with the same title `～ように` at lines 3111, 3139 and 3167. The middle one listed `な-Adjective + だように` while the other two listed `な-Adjective + に`, and the tester asked for short labels if the three lessons teach different uses.
+
+What we found:
+
+- The file matched the upstream Hanabira source revision `fb2d03f` byte for byte (all 132 N3 records and every field identical), so the defect came from the imported corpus itself. It was copied in without a formation audit.
+- The upstream corpus really does have three near-identical `～ように` entries. On the な-adjective formation, `だように` is wrong and `に` is also wrong for `ように` (the right form is `な-Adjective + な + ように`, as in the entry's own example 元気なように). Each entry also mixed purpose and similarity examples, and two shared the same 美しい花のように example.
+- The same kind of bad な-adjective/noun ending appeared in other entries: `だおかげで`, `だかわりに`, `だかなあ`, `だかもしれない`, `だらしい`, `だわけではない`, `だわりには`, `だに決まっている`, `だとおり`, `だからには`, `だ ばかり`, `だにしても`, `だといったらない`, plus a few patterns that attached `に` or `だ` where the grammar needs `である`, `な`, `の` or a plain form.
+
+What changed:
+
+- N3 111 to 113 are now three labelled lessons: `～ように (so that / in order to) (〜you ni)`, `～ように (like / as) (〜you ni)` and `～ように (in a way that) (〜you ni)`. Each has its own explanation, accurate formation table and four distinct examples.
+- Formation tables and matching example sentences were corrected across N3, N2, N4, N1 and N5 (おかげで, かなあ, かわりに, ことは…が, にしても, によって, に対して, に比べて, ばかりか, らしい, わけではない, わりには, ばかり, かもしれない, からには, とおり, にかかわらず, にほかならない, に決まっている, に過ぎない, に関わって, とあれば, といったらない).
+- Every duplicate example sentence within and across levels was replaced with a fresh one. All 828 entries now have unique examples.
+- `test/grammar_repository_test.dart` grew from 1 to 5 tests: unique titles per level, unique example sentences across the corpus, banned nonstandard endings, and the labelled ように lessons. Total suite now **81 tests**, all passing; `flutter analyze` clean.
+- `THIRD_PARTY_CONTENT.md` records the local corrections under the same CC BY-SA 3.0 terms. `docs/QUALITY.md`, `docs/ROADMAP.md`, `README.md`, `pubspec.yaml`, `lib/config/app_info.dart` and `supabase/linguatomo.sql` are on **1.20.2+48**.
+- Built Web, release APK (90.7 MB) and release AAB (72.9 MB), then stripped/re-signed upload AAB (46,308,472 bytes). Uploaded as production release 48 (1.20.2), full rollout, with release notes about the grammar fixes.
+
 ## Builds
 
 | Artifact | Size | Notes |
@@ -135,14 +154,38 @@ Not uploaded today. The upload script `D:\Dev\Monetization Project\youtube_api.p
 - `tool/make_store_assets.py`: Play screenshots and feature graphic generator
 - `tool/make_ph_gallery.py`: Product Hunt gallery generator
 
+## Afternoon update: tester code offer, Reddit edits and automation
+
+- **Reddit posts edited** to add the tester code offer in plain words:
+  - r/SideProject: https://www.reddit.com/r/SideProject/comments/1yx7gyi/linguatomo_a_warm_offline_japanese_learning_app/ now says: "I also have some free lifetime Plus codes for people who want to test it and share honest feedback. If you would like one, just comment or send me a DM. No review or post needed."
+  - r/IMadeThis: https://www.reddit.com/r/IMadeThis/comments/1yx7h85/i_made_a_free_adfree_japanese_learning_app_with_a/ now says: "I have some free lifetime Plus codes for people who want to test it out. Comment or DM me and I will send one. No review or post needed, just honest feedback if you have any." Also added the missing web link.
+- **Replied to the tester** (u/AnoncracyHQ) under the r/IMadeThis comment. The reply admits the mistake, explains the three ように lessons are now labelled (so that / in order to, like / as, in a way that), says the formation tables and examples are fixed and a test now guards them, and offers a free lifetime code by DM for testing with no review needed.
+- **Promo code automation added**: `tool/promo_codes.py` (stdlib only).
+  - `status` shows 50 total, 0 assigned, 50 left.
+  - `assign --recipient u/name` picks the next unused code, records it in `tracking.csv`, writes a short private message to `outbox/` and prints it. One code per person; running it again for the same person refuses a second code.
+  - `add-thread --url` adds Reddit threads to `marketing/promo-codes/reddit-threads.json` (the two launch posts are already there).
+  - `process` reads tracked threads through the Reddit API, spots clear code requests, sends the code by private message, then posts a short public reply saying a message was sent. `watch --interval 180` keeps checking.
+  - Without Reddit credentials, `process --input comments.json` still works on a saved comment list and writes drafts to `outbox/`.
+  - Tested on a 7-comment sample: 2 real requests got codes, 1 repeat request from the same person was skipped, and 4 non-requests (source-code question, own comment, AutoModerator, bug report) were ignored. A second run assigned 0 new codes. The real `tracking.csv` was not touched; it still has 0 issued.
+  - Live automatic sending needs Reddit API credentials (`REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, `REDDIT_USERNAME`, `REDDIT_PASSWORD`) from a free script app at reddit.com/prefs/apps. Setup steps are in `marketing/promo-codes/README.md`.
+  - Outbox and tracking files are gitignored because the repo is public. Codes are scheduled in Play Console from 31 Dec 2026 10:51 to 28 Feb 2027 00:00.
+- **Copy pack updated**: sections 4.1 to 4.5 now include the code offer and testing wording; new section 12 has ready lines for posts, replies, the DM, follow-ups, early requests and review offers; new section 13 lists human voice rules and words to avoid. `launch-kit.md` and `hidden-gems-mass-reach-2026-12-30.md` carry the same offer and automation notes.
+- **New doc**: `marketing/how-products-start-2026-12-30.md` looks at how top products actually got their first users and what to do next for LinguaTomo.
+- **Test count in copy**: updated to 81 automated tests; fixed copy-pack source label to public.
+
+## Release 47 went live, release 48 fixes the grammar data
+
+- Play published release 47 (1.20.1) on 30 December 2026 ("App update published" in Play Console). It is the live production release on 178 countries.
+- Because 1.20.1 shipped with the imported grammar defects, 1.20.2 (build 48) was built, uploaded to Play as production release 48 with full rollout, and submitted with release notes describing the grammar fixes. It is in review.
+
 ## Still pending
 
-- Monitor the Play Console quick checks for release 47 and confirm the listing changes go live after review. If review rejects anything, fix and resubmit.
+- Confirm Play release 48 (1.20.2) goes live and that the store listing changes from earlier (short description, new screenshots, feature graphic) show on the public Play page.
 - Reply to comments on both Reddit posts; check they stay live after a few hours.
+- Set up the Reddit API credentials for `tool/promo_codes.py` so `process` or `watch` can read replies and send codes without manual steps. Until then, hand out codes with `assign` and reply by hand.
+- Up to 50 testers can be offered lifetime codes; codes work from 31 December 2026 to 28 February 2027. Keep each hand-out in `tracking.csv` (private).
 - Re-auth YouTube and upload the 20 second demo Short; add it to Play, Product Hunt and the site.
 - Submit 4 to 6 more free directories and log them here.
 - Schedule the Product Hunt launch when the demo Short is live and a warm audience is ready.
 - Start the kana trainer and guide distribution: answer 5 real beginner questions on Reddit or Quora with disclosed, genuinely useful answers; build the kanji reading quiz next.
-- Hand out the first promo codes to micro creators, teachers and giveaway winners inside the 31 December 2026 to 28 February 2027 window; log each one privately.
 - Claim AppAgg and AppBrain once the Play listing is indexed.
-- Restore the emulator display with `adb shell wm size reset` after QA.

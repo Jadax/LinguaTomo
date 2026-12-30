@@ -12,6 +12,8 @@ No paid promotion, no upvote services, no review incentives. Disclose that you a
 - **Site:** https://astraiva.app/apps/linguatomo.html
 - **Privacy:** https://astraiva.app/privacy/linguatomo.html
 - **Honest limits:** device text-to-speech, no native-speaker recordings yet; no speech recognition; curated kanji cores; iOS in progress.
+- **Tester codes:** 50 free lifetime Plus codes are set aside for real testers. Offer them in plain words: "I have some free lifetime Plus codes for people who want to test it and share honest feedback. Comment or send me a DM. No review or post needed." Send one per person by DM, never in public. Codes can be redeemed from 31 December 2026 to 28 February 2027. Automate hand-outs with `tool/promo_codes.py` (see `marketing/promo-codes/README.md`).
+- **Voice:** human first. No em dashes, no AI filler words, no "unlock", "elevate", "seamless", "game-changer". Write like you are telling one friend. Full word list and rules in `copy-pack-2026-12-30.md` sections 12 and 13.
 
 ## 2. Product Hunt
 
@@ -30,6 +32,7 @@ No paid promotion, no upvote services, no review incentives. Disclose that you a
 - **r/Android Saturday APPreciation thread:** post only inside the live thread (4.4).
 - **r/droidappshowcase:** Play link only, once 7 days have passed since any previous post (4.5).
 - **r/LearnJapanese, r/LanguageLearning, r/JLPT, r/japanese:** do not post links as standalone posts. Help in daily threads and answer questions. Mention the app only when it genuinely answers the question, and say you made it.
+- **Replying to code requests:** when someone comments or DMs asking for a code, send the code by private message, then reply publicly that a message went out. Say it is for testing and no review is needed. Keep it warm and short. Use `python tool/promo_codes.py process` (with Reddit API credentials) to do this automatically, or `assign` to do it by hand.
 
 ## 4. X thread
 

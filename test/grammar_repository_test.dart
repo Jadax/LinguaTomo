@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linguatomo/data/grammar_repository.dart';
+import 'package:linguatomo/models/grammar_models.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -16,6 +17,107 @@ void main() {
     expect(
       catalogue.points.every((point) => point.examples.isNotEmpty),
       isTrue,
+    );
+  });
+
+  test('grammar titles are unique inside each JLPT level', () async {
+    final catalogue = await const GrammarRepository().load();
+
+    for (final level in GrammarRepository.levels) {
+      final titles = catalogue.points
+          .where((point) => point.level == level)
+          .map((point) => point.title.replaceAll(RegExp(r'\s+'), ''))
+          .toList();
+      expect(
+        titles.toSet(),
+        hasLength(titles.length),
+        reason: 'duplicate lesson titles in $level',
+      );
+    }
+  });
+
+  test('grammar example sentences are unique across the corpus', () async {
+    final catalogue = await const GrammarRepository().load();
+
+    final seen = <String, GrammarPoint>{};
+    for (final point in catalogue.points) {
+      for (final example in point.examples) {
+        final key = example.japanese.replaceAll(RegExp(r'\s+'), '');
+        final previous = seen[key];
+        expect(
+          previous,
+          isNull,
+          reason:
+              'example "${example.japanese}" appears in both '
+              '${previous?.id} and ${point.id}',
+        );
+        seen[key] = point;
+      }
+    }
+  });
+
+  test('formation tables never use nonstandard na-adjective or noun endings',
+      () async {
+    final catalogue = await const GrammarRepository().load();
+
+    // These endings were present in the imported Hanabira corpus. Keep them
+    // out so errors such as "な-Adjective + だように" cannot return.
+    const banned = [
+      'だように',
+      'だおかげで',
+      'だかわりに',
+      'だかなあ',
+      'だかもしれない',
+      'だらしい',
+      'だわけではない',
+      'だわりには',
+      'だに決まっている',
+      'だとおり',
+      'だからには',
+      'だ ばかり',
+      'だばかり',
+      'だにしても',
+      'だといったらない',
+    ];
+
+    for (final point in catalogue.points) {
+      final text = [
+        point.formation,
+        ...point.examples.map((example) => example.japanese),
+      ].join(' ');
+      for (final pattern in banned) {
+        expect(
+          text.contains(pattern),
+          isFalse,
+          reason: '${point.id} (${point.title}) contains "$pattern"',
+        );
+      }
+    }
+  });
+
+  test('the three N3 ように lessons are labelled and formed correctly',
+      () async {
+    final catalogue = await const GrammarRepository().load();
+    final youni = catalogue.points
+        .where((point) => point.level == 'N3' && point.title.contains('ように'))
+        .where((point) => point.title.startsWith('～ように '))
+        .toList();
+
+    expect(youni.map((point) => point.title), [
+      '～ように (so that / in order to) (〜you ni)',
+      '～ように (like / as) (〜you ni)',
+      '～ように (in a way that) (〜you ni)',
+    ]);
+    expect(youni[0].formation, contains('な-Adjective + に + なる + ように'));
+    expect(youni[1].formation, contains('な-Adjective + な + ように'));
+    expect(youni[2].formation, contains('な-Adjective + な + ように'));
+    expect(
+      youni.every((point) => point.formation.contains('だように')),
+      isFalse,
+    );
+    expect(
+      youni.every((point) => point.formation.contains('な-Adjective + に,')),
+      isFalse,
     );
   });
 }

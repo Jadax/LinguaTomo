@@ -48,6 +48,19 @@ parity even though Apple signing and device distribution require Xcode on macOS.
 
 ## Release verification
 
+Version 1.20.2, build 48 passed local analysis and all 81 automated tests. The
+grammar corpus audit and regression guards added in this release:
+
+- No duplicate lesson titles inside any JLPT level (the N3 ～ように triple is now
+  labelled so that / in order to, like / as, and in a way that).
+- All 828 example sentences are unique across the five levels.
+- No formation table or example uses the nonstandard endings that were in the
+  imported corpus (`な-Adjective + だように`, `な-Adjective + に` before ように,
+  `だおかげで`, `だかわりに`, `だかなあ`, `だかもしれない`, `だらしい`,
+  `だわけではない`, `だわりには`, `だに決まっている`, `だとおり`, `だからには`,
+  `だ ばかり`, `だにしても`, `だといったらない`).
+- Local corrections are recorded in `THIRD_PARTY_CONTENT.md` (CC BY-SA 3.0).
+
 Version 1.20.1, build 47 passed local analysis, all 77 automated tests, a Web
 release build, an Android APK release build and an Android App Bundle release
 build. Hardening fixes (see `test/hardening_test.dart`):

@@ -118,9 +118,9 @@
     "formation": "い-Adjective (remove い) + く + する/なる",
     "examples": [
       {
-        "jp": "部屋を明るくします。",
-        "romaji": "Heya o akaruku shimasu.",
-        "en": "I will make the room brighter."
+        "jp": "テレビの音を小さくします。",
+        "romaji": "Terebi no oto o chiisaku shimasu.",
+        "en": "I will make the TV volume lower."
       },
       {
         "jp": "彼の顔は赤くなりました。",
@@ -311,7 +311,7 @@
     "title": "Noun ばかり (〜bakari)",
     "short_explanation": "Expresses 'only', 'nothing but', 'always', or 'just'.",
     "long_explanation": "The ばかり grammar point is used to express that something is only, nothing but, just, or always. It can be attached to nouns, verbs, or adjectives, and has various meanings based on the context.",
-    "formation": "Noun + ばかり, Verb-casual + ばかり, い-Adjective + ばかり, な-Adjective + だ ばかり",
+    "formation": "Noun + ばかり, Verb-casual + ばかり, い-Adjective + ばかり",
     "examples": [
       {
         "jp": "彼はお金の話ばかりする。",
@@ -482,14 +482,14 @@
     "formation": "Noun + を + もらう",
     "examples": [
       {
-        "jp": "友達からプレゼントをもらいました。",
-        "romaji": "Tomodachi kara purezento wo moraimashita.",
-        "en": "I received a gift from my friend."
+        "jp": "先輩から本をもらいました。",
+        "romaji": "Senpai kara hon wo moraimashita.",
+        "en": "I received a book from my senior."
       },
       {
-        "jp": "先生にアドバイスをもらいました。",
-        "romaji": "Sensei ni adobaisu wo moraimashita.",
-        "en": "I got advice from my teacher."
+        "jp": "友達に写真をもらいました。",
+        "romaji": "Tomodachi ni shashin wo moraimashita.",
+        "en": "I received a photo from my friend."
       },
       {
         "jp": "お父さんからお小遣いをもらう。",
@@ -2131,7 +2131,7 @@
     "title": "～かもしれない (〜kamoshirenai)",
     "short_explanation": "Express uncertainty; 'maybe', 'might', 'possibly'.",
     "long_explanation": "The ～かもしれない grammar point is used to express uncertainty or the possibility of something occurring. It can be translated as 'maybe', 'might', or 'possibly' in English. The formation differs depending on whether it is used with a verb, い-adjective, な-adjective, or noun. In everyday speech, speakers often omit だ before かもしれない for nouns and な-adjectives.",
-    "formation": "Verb-casual + かもしれない, い-Adjective + かもしれない, な-Adjective + だかもしれない, Noun + だかもしれない",
+    "formation": "Verb-casual + かもしれない, い-Adjective + かもしれない, な-Adjective + かもしれない, Noun + かもしれない",
     "examples": [
       {
         "jp": "明日雨が降るかもしれない。",

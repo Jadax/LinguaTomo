@@ -104,6 +104,11 @@ Ways to use them:
 - **Teachers and tutors:** offer a few codes for classroom devices and the free kana trainer for students. Do not pitch Plus to teachers.
 - **The first 10 people who give useful feedback:** send a code with a thank-you for real, specific feedback in your own community or Discord.
 
+How to offer them in a post or reply (plain words, no hype):
+
+- "I have some free lifetime Plus codes for people who want to test it and share honest feedback. If you would like one, just comment or send me a DM. No review or post needed."
+- Reply to a request after the DM goes out: "I sent you a message with a free lifetime Plus code. It is just for testing, so no review or post needed. If anything feels off, tell me here and I will fix it."
+
 Rules for every code:
 
 - One code per person by DM, never the whole list in public.
@@ -111,7 +116,9 @@ Rules for every code:
 - Record the hand-out in `marketing/promo-codes/tracking.csv` (code, date, recipient, channel, notes).
 - Codes are scheduled in Play Console from 31 December 2026 to 28 February 2027, so hand them out inside that window.
 
-Time: ongoing, 15 minutes a day.
+Automation: `tool/promo_codes.py` tracks the CSV and `tracking.csv`, assigns one code per person, writes private-message drafts to `outbox/`, and with Reddit API credentials checks the tracked threads in `reddit-threads.json`, sends the code by private message and posts a short public reply. Run `python tool/promo_codes.py status` or see `marketing/promo-codes/README.md`. It ignores comments about source code, GitHub or bugs, and never posts a code in public.
+
+Time: ongoing, 15 minutes a day (less once `python tool/promo_codes.py watch` is running).
 
 ---
 
@@ -201,7 +208,7 @@ Pitch a story, not a product. Three angles work:
 
 1. **Consumer:** "A solo developer built a free, ad-free Japanese learning app that checks your handwriting on paper." Warm, Leo the cat, no tracking. Fit: Android Police, Android Authority, MakeUseOf, XDA, TechRadar and Android app roundups.
 2. **Indian students and beginners:** "Free offline Japanese lessons with kana and JLPT N5 vocabulary, built for low-bandwidth phones." Fit: Indian tech blogs, YouTube study channels, Japanese language schools in India.
-3. **Indie builders:** "A solo Flutter build with 77 tests, Play Billing without an analytics SDK, offline-first Hive architecture and a free web build." Fit: Hacker News Show HN, Flutter communities, Indie Hackers.
+3. **Indie builders:** "A solo Flutter build with 81 tests, Play Billing without an analytics SDK, offline-first Hive architecture and a free web build." Fit: Hacker News Show HN, Flutter communities, Indie Hackers.
 
 Keep the pitch to five sentences, include one screenshot, the Play link and the web link, and say plainly that you are the developer.
 

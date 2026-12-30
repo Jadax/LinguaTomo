@@ -124,7 +124,7 @@ Notes: add badges one at a time; keep the site clean. Play Billing may not work 
 
 - **Angle 1 (consumer):** "A solo developer built a free, ad-free Japanese learning app that checks your handwriting on paper." Warm, Leo-the-cat visual, no-ads promise. Fit: Android Police, Android Authority, MakeUseOf, XDA, TechRadar roundups.
 - **Angle 2 (India/global students):** "Free Japanese learning app with offline lessons and JLPT N5 vocabulary, built for low-bandwidth phones." Fit: Indian tech blogs and YouTube study channels.
-- **Angle 3 (indie builders):** the solo Flutter build with 77 tests, Play Billing 9 without an analytics SDK, offline-first Hive architecture. Fit: Hacker News Show HN, Flutter communities, Indie Hackers.
+- **Angle 3 (indie builders):** the solo Flutter build with 81 tests, Play Billing 9 without an analytics SDK, offline-first Hive architecture. Fit: Hacker News Show HN, Flutter communities, Indie Hackers.
 - **Micro creators:** Japanese learning TikTok and YouTube Shorts channels with 1k to 50k followers; send a short personalised DM and a free lifetime Plus code. Never ask for a rating or a scripted review.
 - **Teachers/tutors:** offer free lifetime codes for classrooms and the printable kana trainer; teachers often share tools with students, which is the best word of mouth.
 
