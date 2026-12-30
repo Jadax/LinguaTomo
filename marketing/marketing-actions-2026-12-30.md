@@ -1,5 +1,7 @@
 # Marketing and release actions log for LinguaTomo, 30 December 2026
 
+Repo: pushed to `main` at https://github.com/Jadax/LinguaTomo in commit `0ac8c70` (app fixes, tests, docs, store and marketing assets; promo code CSVs excluded because the repo is public).
+
 No em dashes in copy. No paid promotion, no upvote services, no review incentives. Disclose that you are the developer.
 
 ## App changes shipped in 1.20.1 (build 47)
