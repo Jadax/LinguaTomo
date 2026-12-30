@@ -12,6 +12,13 @@
 
 All three point to `docs/TESTER-GUIDE.md` and offer lifetime test codes by comment or DM with no review needed. The Reddit code bot watches them automatically for code requests.
 
+## Tester exchange listings (live 31 December 2026)
+
+- IndieAppCircle: https://www.indieappcircle.com/apps/j57582aqfqxnx7pr530qrqfp2x8n2m14
+- Same account and setup as Silvae: free test exchange, 5 credits per tester, 5 minutes, Web + Android, Education, live in the feed.
+- Credits come from testing other indie apps on the site and from the IndieAppCircle badge in the astraiva.app LinguaTomo footer. Keep 10 credits or more so the listing does not pause.
+- Listing discoverability is filled (8 of 8): features, use cases, alternatives and FAQs show on the public page for search and AI answers.
+
 ## Reddit (active in 2026)
 
 | Subreddit | Size / activity | Best for | Notes |

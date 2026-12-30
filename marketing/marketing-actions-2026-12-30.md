@@ -279,6 +279,14 @@ Not uploaded today. The upload script `D:\Dev\Monetization Project\youtube_api.p
 - Added `.github/workflows/android-smoke.yml`: manual run or on pull requests touching lib/test/integration_test/pubspec/android; runs `flutter pub get`, `flutter analyze`, `flutter test`, then the smoke test on an API 36 emulator via reactivecircus/android-emulator-runner.
 - README documents how to run it. The existing 81 unit and widget tests stay the fast gate.
 
+## IndieAppCircle listing (same tester exchange as Silvae)
+
+- Listed LinguaTomo on IndieAppCircle under the same astraiva.apps account as Silvae: https://www.indieappcircle.com/apps/j57582aqfqxnx7pr530qrqfp2x8n2m14
+- Setup: Web + Android, Education, 5 credits per test, 5 minutes. Android access is "Anyone on Google Play" so the live Play link just works. Tester instructions ask for the first lesson, one wrong answer and the retry, then searching the grammar library for ように, and to say what confused them or broke. No signup or review asked.
+- Credits: added the IndieAppCircle feedback badge to the LinguaTomo page footer on astraiva.app (commit 87bdb09), next to the other product badges. It uses the Ask badge until the listing has approved tests to show. The shared balance at check is 60 credits, 22 pending from 4 tests sent, and Silvae, LinguaTomo and SnapSquish are all visible in the feed and taking tests. LinguaTomo is around #178 of 460 (feed page 9).
+- Filled the IndieAppCircle discoverability page to 8 of 8: Education + Freemium, three key features, two use cases, alternatives (Duolingo, Anki, WaniKani), three FAQs (who it is for, account needed, data safety) and a 356-character summary for AI assistants. Links are rejected in FAQ answers, and auto-answered questions (Is LinguaTomo free?) cannot be added; those were left to the automatic answers.
+- This listing is now a tester channel alongside the Reddit tester posts and direct codes. Testing other IndieAppCircle apps is what funds the credits that keep the listing live, so keep the balance at 10 credits or more.
+
 ## Still pending
 
 - Reply to comments on both Reddit posts and the Anoncracy thread; check they stay live.
