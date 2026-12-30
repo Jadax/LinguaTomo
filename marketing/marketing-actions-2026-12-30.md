@@ -227,6 +227,19 @@ Not uploaded today. The upload script `D:\Dev\Monetization Project\youtube_api.p
 - **Kana Short template built**: `tool/make_kana_short.py` uses Pillow and local ffmpeg to render a 1080x1920, 16 second vertical video with hooks, stroke count, real word, real app writing screen and end card. Sample outputs: `marketing/demo/kana_ki_16s.mp4` (1.0 MB), `kana_ki_16s.jpg` cover and `kana_ki_16s.txt` title + description. Reusable with `--kana`, `--romaji`, `--strokes`, `--word`, `--word-romaji`, `--word-meaning`. Uses local ffmpeg already installed, so no Remotion install was needed. Ready to post on Shorts, TikTok and Reels once YouTube auth is refreshed.
 - **Onboarding goal question (deferred)**: not shipped in this pass. Most first-time users pick their level on the loading screen, so a goal question needs a flow change plus a way to read day-2 return. Play Console only shows 7-day device retention and data is unavailable at 1 install. Keep it as the next product experiment after more users; do not add an analytics SDK without revisiting the privacy promise.
 
+## Comms handling and EOSEN listing
+
+- Wrote `marketing/comms-runbook.md` with where to check, voice rules, reply starters, code rules and logging. Added `C:\Users\Tushant\Documents\Astraiva\comms-log.csv` for conversations.
+- Checked all live channels on 30 Dec:
+  - Reddit posts: no new comments on r/SideProject or r/IMadeThis since the tester thread. No new LinguaTomo chat asks (bot status: 50 codes left, 0 sent; log shows only two manual-review messages that were about Silvae, left for Silvae's own channel).
+  - Anoncracy: 3 notifications, all first upvotes (LinguaTomo, SnapSquish, Silvae). 0 comments, 0 messages.
+  - GitHub: 0 issues.
+  - Play reviews: 0 reviews.
+  - Gmail `App/LinguaTomo`: 4 conversations. Two are old (IARC rating notice from Aug, old policy rejection from Aug 21 already resolved; app is live now). Two new:
+    - **EOSEN** (Taeheon Kim): invited LinguaTomo to a discovery site for indie browser apps. Replied yes in Gmail. Created an EOSEN account for astraiva.apps@gmail.com, verified the email, and published **LinguaTomo** publicly under Education with the feature graphic as cover and a clear description. Live: https://eosen.vercel.app/creation/creation-d7b7b5b7-1c68-4aad-b21a-d18db3f063dd. Account details saved privately at `C:\Users\Tushant\Documents\Astraiva\eosen-account.txt`.
+    - **TapTry** (Romil): cold pitch offering a browser demo link. LinguaTomo already has a free web app, so no reply sent; logged as cold pitch and skipped.
+- Added a daily OpenCode automation "LinguaTomo daily comms check" at 10:00 Africa/Johannesburg to sweep Reddit, Anoncracy, Gmail label App/LinguaTomo, GitHub issues and Play reviews, reply to real people in the LinguaTomo voice and log anything important.
+
 ## Still pending
 
 - Reply to comments on both Reddit posts and the Anoncracy thread; check they stay live.
