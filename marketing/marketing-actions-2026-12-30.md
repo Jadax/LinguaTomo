@@ -214,18 +214,30 @@ Not uploaded today. The upload script `D:\Dev\Monetization Project\youtube_api.p
   - Added `.github/ISSUE_TEMPLATE/bug_report.md` and `grammar_fix.md` so testers can report bugs or grammar corrections easily.
   - Published GitHub release v1.20.2: https://github.com/Jadax/LinguaTomo/releases/tag/v1.20.2
 
+## ASO check, Play description, Kana Short and vitals
+
+- **Release 48 (1.20.2) is live** in Play Console production: Latest release 48 (1.20.2), 178 countries/regions.
+- **First ASO keyword check done** with `google-play-scraper` (US Play storefront, 46 keywords plus 16 long-tail phrases). LinguaTomo ranks #1 for "LinguaTomo" and not in the top 25 for any head keyword yet, which is expected with 1 install and 0 ratings. Head terms are held by apps with 50k to 5M installs. Better early targets: japanese handwriting practice app, learn japanese offline, japanese writing, jlpt n5, learn japanese offline free, japanese kana writing app, katakana practice offline. Full data and competitor table in `marketing/aso-keyword-check-2026-12-30.md`.
+- **Play full description updated** (2,945 characters) and submitted for review:
+  - Corrected facts: 1,575 words, 46 hiragana, 46 katakana, 241 curated kanji (N5 to N3 core sets), 828 grammar points N5 to N1, context sentences for beginner words, Snap & Grade Android-only with 3 free checks a day.
+  - Natural search phrases added: learn Japanese offline, hiragana, katakana, kanji, JLPT N5/N4/N3, Japanese grammar, Japanese vocabulary, kana writing, spaced repetition, free, no ads.
+  - Short description kept as "Learn Japanese with Leo: kana, kanji, JLPT words, no ads" (56 characters).
+  - Play store listing experiments redirect to Listings at current traffic (1 visitor, 0 experiments). Deferred until there are a few hundred visitors; no custom listing needed yet.
+- **Android vitals checked** (30 Dec): crash, ANR, LMK, memory, start-up and rendering all show "Data unavailable" because 1 install is below the reporting threshold. No Play warnings. Check weekly at the vitals overview link in the ASO report.
+- **Kana Short template built**: `tool/make_kana_short.py` uses Pillow and local ffmpeg to render a 1080x1920, 16 second vertical video with hooks, stroke count, real word, real app writing screen and end card. Sample outputs: `marketing/demo/kana_ki_16s.mp4` (1.0 MB), `kana_ki_16s.jpg` cover and `kana_ki_16s.txt` title + description. Reusable with `--kana`, `--romaji`, `--strokes`, `--word`, `--word-romaji`, `--word-meaning`. Uses local ffmpeg already installed, so no Remotion install was needed. Ready to post on Shorts, TikTok and Reels once YouTube auth is refreshed.
+- **Onboarding goal question (deferred)**: not shipped in this pass. Most first-time users pick their level on the loading screen, so a goal question needs a flow change plus a way to read day-2 return. Play Console only shows 7-day device retention and data is unavailable at 1 install. Keep it as the next product experiment after more users; do not add an analytics SDK without revisiting the privacy promise.
+
 ## Still pending
 
-- Confirm Play release 48 (1.20.2) goes live and that the store listing changes from earlier (short description, new screenshots, feature graphic) show on the public Play page.
-- Reply to comments on both Reddit posts; check they stay live after a few hours.
+- Reply to comments on both Reddit posts and the Anoncracy thread; check they stay live.
 - Check `tool/reddit_bot.py --status` and `marketing/reddit-bot/bot.log` daily for follow-ups and failed sends. Reply by hand to tester follow-ups and log anything they report in `C:\Users\Tushant\Documents\Astraiva\feedback-log.md`.
 - Up to 50 testers can be offered lifetime codes; codes work from 31 December 2026 to 28 February 2027. Hand-outs are tracked automatically in `marketing/reddit-bot/ledger.csv` (private).
-- Re-auth YouTube and upload the 20 second demo Short; add it to Play, Product Hunt and the site.
+- Re-auth YouTube and upload `marketing/demo/kana_ki_16s.mp4` plus a demo Short; add links to Play, Product Hunt and the site.
 - Submit 4 to 6 more free directories and log them here.
 - Schedule the Product Hunt launch when the demo Short is live and a warm audience is ready.
 - Start the kana trainer and guide distribution: answer 5 real beginner questions on Reddit or Quora with disclosed, genuinely useful answers; build the kanji reading quiz next.
 - Claim AppAgg and AppBrain once the Play listing is indexed.
-- Run the first ASO keyword check for LinguaTomo with AsoBeast (trial or self-host) or `google-play-scraper` against the 13 keywords listed in `github-marketing-resources-2026-12-30.md`. Then update the Play long description and test short description or screenshots with a Play store listing experiment.
-- Build one Remotion or animockup template for the "Kana in 15 seconds" Shorts series and schedule clips with Postiz or Post Bridge when the weekly cadence starts.
-- Try one soft onboarding goal question ("Why are you learning Japanese?") before the first lesson and watch D2 return before keeping it.
-- Check Play Console Android vitals weekly.
+- Re-run the ASO keyword check in 2 to 4 weeks or set up AsoBeast; check that the new full description goes live; test short description and screenshots once Play experiments open.
+- Make the next Kana Short clips with `tool/make_kana_short.py` and set up Postiz or Post Bridge when posting 3 clips a week.
+- Check Play Console Android vitals weekly now that release 48 is live.
+- After the Play full description goes live, check the public Play page reflects it.

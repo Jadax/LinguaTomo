@@ -81,9 +81,9 @@ Suggested first keyword set to track: learn japanese, learn japanese free, japan
 |---|---|---|---|
 | GitHub description, homepage, topics, README Try block, issue templates | 30 min | Trust and discoverability for repo visitors and testers | Done 30 Dec |
 | Create GitHub Release for 1.20.2 with notes | 10 min | Release history, easier sharing | Done 30 Dec: https://github.com/Jadax/LinguaTomo/releases/tag/v1.20.2 |
-| Pick 10 to 15 ASO keywords and run them through AsoBeast trial or google-play-scraper | 1 hour | Know where LinguaTomo ranks and which listing words to change | Next |
-| Check Play Console Android vitals weekly | 5 min a week | Technical ranking signal and quality | Ongoing |
-| Build one Remotion/animockup template for Kana in 15 seconds | 1 to 2 hours | Repeatable weekly Shorts with low effort | Next |
+| Pick 10 to 15 ASO keywords and run them through AsoBeast trial or google-play-scraper | 1 hour | Know where LinguaTomo ranks and which listing words to change | Done 30 Dec with google-play-scraper (46 head terms + 16 long-tail). Full description updated and submitted. See `aso-keyword-check-2026-12-30.md` |
+| Check Play Console Android vitals weekly | 5 min a week | Technical ranking signal and quality | Checked 30 Dec: data unavailable at 1 install; check weekly |
+| Build one Remotion/animockup template for Kana in 15 seconds | 1 to 2 hours | Repeatable weekly Shorts with low effort | Done 30 Dec: `tool/make_kana_short.py` and `marketing/demo/kana_ki_16s.mp4` (Pillow + ffmpeg template) |
 | Add a goal question to onboarding and measure D2 return | Half day plus test | Better first-week habit | Backlog |
 | Set up Postiz or Post Bridge when posting 3 clips a week | 1 hour | One upload, three platforms | Later |
 | Contact 10 study micro-creators with free lifetime codes | 1 hour | First outside voices | Next |
