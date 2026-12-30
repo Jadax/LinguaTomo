@@ -254,6 +254,16 @@ Not uploaded today. The upload script `D:\Dev\Monetization Project\youtube_api.p
 - Added `docs/TESTER-GUIDE.md`: clear 10 minute tester checklist (onboarding, word lesson and retry, Memory Garden, writing studio and Snap & Grade, N3 ように labels, offline, Plus page) and exactly how to report with version and device. Linked from README.
 - No app code changes in this pass; LinguaTomo stays on 1.20.2+48 with 81 tests passing and `flutter analyze` clean.
 
+## Tester communities research (update to old r/AndroidAppTesters guide)
+
+- The r/AndroidAppTesters post is 10 months old and is about Google Play's 12 testers / 14 days closed-test rule. LinguaTomo is already live, so closed-test swap groups are a fallback only, not a growth channel.
+- Added `marketing/tester-communities-2026-12-30.md` with active 2026 options:
+  - Reddit: r/TestMyApp (about 33k), r/betatests (about 30k, Discord), r/alphaandbetausers (about 51k), r/AndroidTesting (newer, Discord), r/AndroidClosedTesting, r/AndroidAppTesters, r/12TestersIn12Hours, r/12TesterFor14Day, r/AndroidAppTesting, r/TestersCommunity.
+  - Free closed-test swap platforms: TestLoop (testloop.community), AndroidBetaTesting.com, Betabee (betabee.app), BetaLobby (Play app), TestTrack (new 2026 Play app), Testers Community (free peer app, paid upsell), PlayTestStore, CloseBeta, 12Tester, 12 Testers GT.
+  - General feedback and launch: BetaTesting.com/BetaBound (managed panels), BetaList, Product Hunt, Hacker News Show HN, Indie Hackers, EOSEN and Anoncracy.
+  - Discord/Telegram: r/betatests Discord, r/AndroidTesting Discord, Telegram "Google Play testing group". Read rules before posting.
+- Plan for LinguaTomo: keep learner communities and direct tester codes for real feedback. If a closed feature beta is needed later, start with TestLoop, AndroidBetaTesting or Betabee (free, track opt-ins), not paid testers.
+
 ## Still pending
 
 - Reply to comments on both Reddit posts and the Anoncracy thread; check they stay live.
