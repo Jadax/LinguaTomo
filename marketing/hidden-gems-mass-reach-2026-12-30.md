@@ -113,12 +113,12 @@ Rules for every code:
 
 - One code per person by DM, never the whole list in public.
 - Never say "leave a 5-star review to get a code". Say "if you find it useful, tell a friend who is learning Japanese".
-- Record the hand-out in `marketing/promo-codes/tracking.csv` (code, date, recipient, channel, notes).
+- Record the hand-out in `marketing/reddit-bot/ledger.csv` (username, code, source, request text and url, timestamps, status).
 - Codes are scheduled in Play Console from 31 December 2026 to 28 February 2027, so hand them out inside that window.
 
-Automation: `tool/promo_codes.py` tracks the CSV and `tracking.csv`, assigns one code per person, writes private-message drafts to `outbox/`, and with Reddit API credentials checks the tracked threads in `reddit-threads.json`, sends the code by private message and posts a short public reply. Run `python tool/promo_codes.py status` or see `marketing/promo-codes/README.md`. It ignores comments about source code, GitHub or bugs, and never posts a code in public.
+Automation: `tool/reddit_bot.py` uses the logged-in Chrome session through Browser MCP (no Reddit API keys), checks chat requests, chat replies and comments on our posts, sends one code per person by chat and keeps `marketing/reddit-bot/ledger.csv`. It ignores comments about source code, GitHub, bugs or other apps, rejects "no code needed" replies, and never posts a code in public. Run `python tool/reddit_bot.py --status` or see `marketing/promo-codes/README.md`. Scheduled task "LinguaTomo Reddit Code Bot" runs `--send` every 10 minutes.
 
-Time: ongoing, 15 minutes a day (less once `python tool/promo_codes.py watch` is running).
+Time: ongoing, 15 minutes a day for replies to tester follow-ups.
 
 ---
 

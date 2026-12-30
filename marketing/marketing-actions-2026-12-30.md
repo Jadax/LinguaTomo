@@ -160,15 +160,16 @@ Not uploaded today. The upload script `D:\Dev\Monetization Project\youtube_api.p
   - r/SideProject: https://www.reddit.com/r/SideProject/comments/1yx7gyi/linguatomo_a_warm_offline_japanese_learning_app/ now says: "I also have some free lifetime Plus codes for people who want to test it and share honest feedback. If you would like one, just comment or send me a DM. No review or post needed."
   - r/IMadeThis: https://www.reddit.com/r/IMadeThis/comments/1yx7h85/i_made_a_free_adfree_japanese_learning_app_with_a/ now says: "I have some free lifetime Plus codes for people who want to test it out. Comment or DM me and I will send one. No review or post needed, just honest feedback if you have any." Also added the missing web link.
 - **Replied to the tester** (u/AnoncracyHQ) under the r/IMadeThis comment. The reply admits the mistake, explains the three ように lessons are now labelled (so that / in order to, like / as, in a way that), says the formation tables and examples are fixed and a test now guards them, and offers a free lifetime code by DM for testing with no review needed.
-- **Promo code automation added**: `tool/promo_codes.py` (stdlib only).
-  - `status` shows 50 total, 0 assigned, 50 left.
-  - `assign --recipient u/name` picks the next unused code, records it in `tracking.csv`, writes a short private message to `outbox/` and prints it. One code per person; running it again for the same person refuses a second code.
-  - `add-thread --url` adds Reddit threads to `marketing/promo-codes/reddit-threads.json` (the two launch posts are already there).
-  - `process` reads tracked threads through the Reddit API, spots clear code requests, sends the code by private message, then posts a short public reply saying a message was sent. `watch --interval 180` keeps checking.
-  - Without Reddit credentials, `process --input comments.json` still works on a saved comment list and writes drafts to `outbox/`.
-  - Tested on a 7-comment sample: 2 real requests got codes, 1 repeat request from the same person was skipped, and 4 non-requests (source-code question, own comment, AutoModerator, bug report) were ignored. A second run assigned 0 new codes. The real `tracking.csv` was not touched; it still has 0 issued.
-  - Live automatic sending needs Reddit API credentials (`REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, `REDDIT_USERNAME`, `REDDIT_PASSWORD`) from a free script app at reddit.com/prefs/apps. Setup steps are in `marketing/promo-codes/README.md`.
-  - Outbox and tracking files are gitignored because the repo is public. Codes are scheduled in Play Console from 31 Dec 2026 10:51 to 28 Feb 2027 00:00.
+- **Promo code automation switched to the Browser MCP bot** used for SnapSquish and Silvae: `tool/reddit_bot.py` + `tool/bmcp_cli.mjs` + `marketing/reddit-bot/gather.js` and `send.js`.
+  - Uses the logged-in Reddit session in Chrome, so no Reddit API keys or passwords are stored.
+  - `python tool/reddit_bot.py --status` shows 50 total, 0 delivered, 50 left.
+  - `--send` checks chat requests, chat replies and comments on LinguaTomo posts (auto-found from u/jadax/submitted.json plus `watchlist.json`), sends one unused code per Reddit username by chat and logs it in `marketing/reddit-bot/ledger.csv`.
+  - Caps: 5 per run, 10 per day, 6 seconds between sends. One code per person. Codes masked in `bot.log`. Follow-ups from testers are logged for manual reply.
+  - Shared-account safety: a DM only counts as a LinguaTomo request when it mentions LinguaTomo or Japanese learning; "no code needed" replies and messages about Silvae or SnapSquish are ignored (tested with sample messages).
+  - Baseline saved with `--init` (12 existing chat requests and 1 existing comment ignored, watching the two launch posts). Scheduled task **LinguaTomo Reddit Code Bot** runs `--send` every 10 minutes; first run confirmed working.
+  - The earlier draft API script `promo_codes.py` and its tracking files were removed so there is only one ledger per app. Code CSV, ledger, state and log are gitignored.
+  - Codes are scheduled in Play Console from 31 Dec 2026 10:51 to 28 Feb 2027 00:00. The chat template tells testers to try again tomorrow if Play says the code is not active yet.
+- **Tester follow-up**: u/AnoncracyHQ sent a chat message saying they would ignore the two codes (one SnapSquish code misrouted by the shared-account bot, one Silvae code). Replied in chat with the grammar fix commit link (github.com/Jadax/LinguaTomo/commit/081d5a1), the three lesson labels, and that 1.20.2 is in review on Play. No further codes sent. The misroute and fix are logged in the central feedback log at `C:\Users\Tushant\Documents\Astraiva\feedback-log.md`.
 - **Copy pack updated**: sections 4.1 to 4.5 now include the code offer and testing wording; new section 12 has ready lines for posts, replies, the DM, follow-ups, early requests and review offers; new section 13 lists human voice rules and words to avoid. `launch-kit.md` and `hidden-gems-mass-reach-2026-12-30.md` carry the same offer and automation notes.
 - **New doc**: `marketing/how-products-start-2026-12-30.md` looks at how top products actually got their first users and what to do next for LinguaTomo.
 - **Test count in copy**: updated to 81 automated tests; fixed copy-pack source label to public.
@@ -182,8 +183,8 @@ Not uploaded today. The upload script `D:\Dev\Monetization Project\youtube_api.p
 
 - Confirm Play release 48 (1.20.2) goes live and that the store listing changes from earlier (short description, new screenshots, feature graphic) show on the public Play page.
 - Reply to comments on both Reddit posts; check they stay live after a few hours.
-- Set up the Reddit API credentials for `tool/promo_codes.py` so `process` or `watch` can read replies and send codes without manual steps. Until then, hand out codes with `assign` and reply by hand.
-- Up to 50 testers can be offered lifetime codes; codes work from 31 December 2026 to 28 February 2027. Keep each hand-out in `tracking.csv` (private).
+- Check `tool/reddit_bot.py --status` and `marketing/reddit-bot/bot.log` daily for follow-ups and failed sends. Reply by hand to tester follow-ups and log anything they report in `C:\Users\Tushant\Documents\Astraiva\feedback-log.md`.
+- Up to 50 testers can be offered lifetime codes; codes work from 31 December 2026 to 28 February 2027. Hand-outs are tracked automatically in `marketing/reddit-bot/ledger.csv` (private).
 - Re-auth YouTube and upload the 20 second demo Short; add it to Play, Product Hunt and the site.
 - Submit 4 to 6 more free directories and log them here.
 - Schedule the Product Hunt launch when the demo Short is live and a warm audience is ready.

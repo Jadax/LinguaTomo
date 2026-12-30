@@ -48,11 +48,12 @@ app.*.map.json
 *.jks
 *.keystore
 
-# Promo codes are private and must never be published in a public repo
+# Promo codes and hand-out tracking are private and must never be published in a public repo
 marketing/promo-codes/*.csv
-marketing/promo-codes/tracking.csv
-marketing/promo-codes/outbox/
-marketing/promo-codes/reddit-state.json
+marketing/reddit-bot/ledger.csv
+marketing/reddit-bot/state.json
+marketing/reddit-bot/bot.log
+marketing/reddit-bot/*.lock
 
 # Private local configuration and design references
 .env
