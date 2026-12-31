@@ -25,6 +25,8 @@ Additional LinguaTomo listings to check each run (shared Astraiva accounts, see 
 - AppSwap: https://appswap.net/dashboard (requests, chats, feedback).
 - TestMyBuild: https://testmybuild.app/apps/0138a52e-7117-4f06-8d47-4198c9ae0696 (draft; finish and submit once 10 credits are earned by testing).
 
+Community-first approach on Reddit and forums: lead with context (what you are building and the problem it solves), not "looking for testers"; let people opt in. Ask for one focused thing, keep the test window short, then ship a fix and tell testers what changed. Watch r/AndroidAppTesters, r/TestersCommunity, r/AndroidClosedTesting, Get12Testers and Tester Streak for useful threads, but do not post LinguaTomo there: those are closed-test swaps and LinguaTomo is already live. See `marketing/tester-outreach-tracker-2026-12-31.md` for the single tracker of threads, feedback, fixes and codes.
+
 Tester and reader feedback is the priority. Log it, fix what is real, then check related screens, copy, tests, pricing and store facts for knock-on effects before calling it done.
 
 ## Weekly store and pricing check (Mondays)

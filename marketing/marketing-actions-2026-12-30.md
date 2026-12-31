@@ -358,6 +358,20 @@ First IndieAppCircle test feedback arrived from Amy. She could not open the app 
 - **Play**: release 50 (1.20.4) is now live in Production, 178 countries. Promo codes are Live, 0/50 redeemed.
 - **Other tester platforms**: AppTesters account now Shrimp level, 6 credits, 1 test given, 0 pending reviews, enforcing company profile name Astraiva; LinguaTomo live at #2 of 7, no feedback yet. BetaLoop, Makers Wall and TestMyBuild have no new replies; AppSwap merged as above.
 
+## Outreach tracker and more community sources (31 December)
+
+- Added `marketing/tester-outreach-tracker-2026-12-31.md` as the single tracker for every platform, thread, comment, feedback item, fix and code status.
+- Checked the extra community and testing links:
+  - Get12Testers (http://get12testers.com): closed-test credit exchange with 14-day cycles. Listing costs 60 credits, earned by testing 3 apps through their cycle. Closed-test only.
+  - Tester Streak (https://tester-streak.vercel.app): closed-test swaps, streaks, 14-day calculator and guides. Closed-test only.
+  - r/AndroidAppTesters: give-and-take 12-tester closed-test swaps. Rules require testing others, official store links only, no spam, quality feedback. Not a fit for a live app promo.
+  - r/TestersCommunity: closed-test posts with flairs; rules require genuine feedback, screenshot proof and no self-promo. Not a fit for a live app promo.
+  - r/AndroidClosedTesting: closed-test swaps and 12-tester requests. Skip for live LinguaTomo.
+  - r/TestMyApp: already posted and checked; no new comments.
+- None of the closed-test places got an account or post. They are watch only in the twice-daily check for a future closed feature beta. Updated `marketing/tester-communities-2026-12-30.md`, `marketing/comms-runbook.md` and the comms automation prompt (new item 10; next run 1 Jan 10:00 SAST).
+- Community posting approach recorded: lead with context and the problem, not "looking for testers"; ask for one focused thing; keep the window short; let people opt in; fix and reply with what changed. Voice rules stay in force: casual, warm, short, no em dashes, no AI filler.
+- Codes: 50 lifetime codes, 0 sent, 0 redeemed. Play promotion Live, window 31 Dec 2026 to 28 Feb 2027. Reddit code bot now runs every 10 minutes (fixed 31 Dec, last run 18:01).
+
 ## Still pending
 
 - Makers Wall: test one project (about 20 min) to open LinguaTomo to testers; TestMyBuild: earn 10 credits by testing and finish the LinguaTomo draft. AppSwap LinguaTomo is live in the company account queue #3 and Silvae #2; check for reviewer feedback in the AppSwap dashboard/chats.

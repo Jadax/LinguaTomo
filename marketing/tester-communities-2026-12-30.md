@@ -44,6 +44,9 @@ All three point to `docs/TESTER-GUIDE.md` and offer lifetime test codes by comme
 - **Skip for LinguaTomo (policy or platform fit)**: TesterSwap, OnTopRank and RankTopApp (store review exchanges, review trading risk), Raizy (iOS only), and the closed-test-only groups (CrossIndie, TesterTribe, TesterFriends, SwapTest, SwapTesters, AppSwap.co, TestTrack, BetaLobby). Keep the closed-test groups only for a future closed feature beta.
 - **Launch, directory and community spots to work through next** from `jansytzeh/awesome-free-app-launch-places` (checked by hand November 2026): Uneed, Fazier, PeerPush, SideProjectors, Launching Next, TinyLaunch, Firsto, Twelve Tools, What Launched Today, 10words, Dodo Payments Index, Launch Igniter, Startup Fame, Startup Stash, AlternativeTo, SaaSHub, Crozdesk, G2, Trustpilot, Samsung Galaxy Store, itch.io, Hacker News Show HN, DEV, Hashnode. GitHub: `ad-o-matic/indie-app-directory` (submit via issue template, sister subs r/IndieAppSwap and r/IndieAppSynergy), plus our repo topics `testers-wanted`, `beta-testers` and `app-testing`.
 
+- **Checked 31 Dec, closed-test only (watch, do not post live app)**: Get12Testers (http://get12testers.com, 14-day closed-test exchange, test 3 apps to earn 60 credits for a listing), Tester Streak (https://tester-streak.vercel.app, closed-test swaps and streak tools), r/AndroidAppTesters (give-and-take 12-tester swaps; wants official store links and quality feedback), r/TestersCommunity (screenshot proof, flairs, no self-promo) and r/AndroidClosedTesting (closed-test swaps). Keep these only for a future closed feature beta.
+- **Single tracker**: every thread, listing, feedback item, fix and code is in `marketing/tester-outreach-tracker-2026-12-31.md`.
+
 ## Reddit (active in 2026)
 
 | Subreddit | Size / activity | Best for | Notes |
