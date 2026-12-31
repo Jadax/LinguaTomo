@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/local_store.dart';
@@ -16,11 +17,11 @@ extension WordGrowthStageX on WordGrowthStage {
     WordGrowthStage.bloom => 'Bloom',
   };
 
-  String get emoji => switch (this) {
-    WordGrowthStage.seed => '🌱',
-    WordGrowthStage.sprout => '🌿',
-    WordGrowthStage.bud => '🌸',
-    WordGrowthStage.bloom => '🌺',
+  IconData get icon => switch (this) {
+    WordGrowthStage.seed => Icons.circle_outlined,
+    WordGrowthStage.sprout => Icons.eco_rounded,
+    WordGrowthStage.bud => Icons.spa_rounded,
+    WordGrowthStage.bloom => Icons.local_florist_rounded,
   };
 }
 

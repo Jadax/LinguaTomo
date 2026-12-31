@@ -48,8 +48,13 @@ parity even though Apple signing and device distribution require Xcode on macOS.
 
 ## Release verification
 
+Version 1.20.3, build 49 (31 December 2026) removed emoji glyphs from the
+presentation layer in favour of Material icons and added an automated guard
+(`test/emoji_policy_test.dart`). Local analysis is clean, all 82 automated
+tests pass, and the Android 16 (API 36) integration smoke test passes.
+
 Version 1.20.2, build 48 passed local analysis and all 81 automated tests. The
-grammar corpus audit and regression guards added in this release:
+grammar corpus audit and regression guards added in that release:
 
 - No duplicate lesson titles inside any JLPT level (the N3 ～ように triple is now
   labelled so that / in order to, like / as, and in a way that).

@@ -70,12 +70,12 @@ class DashboardView extends ConsumerWidget {
     );
     final placedIds = ref.watch(nestDisplayProvider);
     final wordProgress = ref.watch(wordProgressProvider);
-    final placedItems = <String>[
+    final placedItems = <IconData>[
       for (final id in placedIds)
         if (id.startsWith('mission:'))
           ...missions
               .where((mission) => 'mission:${mission.id}' == id)
-              .map((mission) => mission.rewardEmoji)
+              .map((_) => Icons.workspace_premium_rounded)
         else if (id.startsWith('achievement:'))
           ...achievements
               .where(
@@ -83,7 +83,7 @@ class DashboardView extends ConsumerWidget {
                     'achievement:${item.id}' == id &&
                     unlockedNestAchievementIds.contains(item.id),
               )
-              .map((item) => item.emoji),
+              .map((_) => Icons.emoji_events_rounded),
     ];
     return ResponsiveContent(
       child: Column(
@@ -161,11 +161,11 @@ class DashboardView extends ConsumerWidget {
                 spacing: 12,
                 children: [
                   const Text(
-                    '💌 10 words to unlock postcards',
+                    '10 words to unlock postcards',
                     style: TextStyle(fontSize: 12, color: AppColors.muted),
                   ),
                   Text(
-                    '📖 20 for stories',
+                    '20 for stories',
                     style: TextStyle(
                       fontSize: 12,
                       color: AppColors.muted.withValues(alpha: .7),
@@ -339,7 +339,11 @@ class _NextCanDoCard extends ConsumerWidget {
           padding: const EdgeInsets.all(14),
           child: Row(
             children: [
-              const Text('🎯', style: TextStyle(fontSize: 24)),
+              const Icon(
+                Icons.flag_rounded,
+                color: Color(0xFF2E7D32),
+                size: 24,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -396,7 +400,7 @@ class _ConversationCard extends StatelessWidget {
       builder: (ctx) => AlertDialog(
         title: Row(
           children: [
-            Text(pair.emoji, style: const TextStyle(fontSize: 24)),
+            const Icon(Icons.forum_rounded, size: 24, color: Color(0xFF7B1FA2)),
             const SizedBox(width: 8),
             const Text('Daily conversation'),
           ],
@@ -486,7 +490,11 @@ class _ConversationCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const Text('💬', style: TextStyle(fontSize: 18)),
+                  const Icon(
+                    Icons.forum_rounded,
+                    size: 18,
+                    color: Color(0xFF7B1FA2),
+                  ),
                   const SizedBox(width: 8),
                   const Expanded(
                     child: Text(
@@ -700,7 +708,7 @@ class _NestRoom extends StatefulWidget {
   });
   final LearnerProgress progress;
   final NestEnvironment environment;
-  final List<String> achievementItems;
+  final List<IconData> achievementItems;
   final bool reduceMotion;
   final bool reactionsUnlocked;
   final VoidCallback onTap;
@@ -866,9 +874,10 @@ class _NestRoomState extends State<_NestRoom> {
                     ),
                     child: Padding(
                       padding: const EdgeInsets.all(4),
-                      child: Text(
+                      child: Icon(
                         widget.achievementItems[index],
-                        style: const TextStyle(fontSize: 20),
+                        size: 18,
+                        color: AppColors.persimmon,
                       ),
                     ),
                   ),
@@ -966,9 +975,10 @@ class _TrophyShelf extends StatelessWidget {
                 separatorBuilder: (_, _) => const SizedBox(width: 6),
                 itemBuilder: (context, index) {
                   if (index < unlocked.length) {
-                    return Text(
-                      unlocked[index].emoji,
-                      style: const TextStyle(fontSize: 22),
+                    return const Icon(
+                      Icons.emoji_events_rounded,
+                      size: 22,
+                      color: AppColors.persimmon,
                     );
                   }
                   return Icon(
@@ -1007,7 +1017,11 @@ class _NextAchievementCard extends ConsumerWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         child: Row(
           children: [
-            Text(next.emoji, style: const TextStyle(fontSize: 26)),
+            const Icon(
+              Icons.emoji_events_rounded,
+              size: 26,
+              color: AppColors.matcha,
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -1069,9 +1083,20 @@ class _WeeklyChallengeCard extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  Text(
-                    '${challenge.challengeType.emoji} Weekly Challenge',
-                    style: const TextStyle(fontWeight: FontWeight.w900),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        challenge.challengeType.icon,
+                        size: 18,
+                        color: AppColors.persimmon,
+                      ),
+                      const SizedBox(width: 6),
+                      const Text(
+                        'Weekly Challenge',
+                        style: TextStyle(fontWeight: FontWeight.w900),
+                      ),
+                    ],
                   ),
                   const Spacer(),
                   if (challenge.completed)
@@ -1190,9 +1215,12 @@ class _SeasonalEventCardState extends ConsumerState<_SeasonalEventCard> {
         padding: const EdgeInsets.all(15),
         child: Row(
           children: [
-            Text(
-              festival?.emoji ?? story.emoji,
-              style: const TextStyle(fontSize: 38),
+            Icon(
+              festival == null
+                  ? Icons.auto_stories_rounded
+                  : Icons.festival_rounded,
+              size: 38,
+              color: AppColors.persimmon,
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -1278,20 +1306,10 @@ class _ContinueLearningCard extends ConsumerWidget {
                         ),
                       ),
                       Center(
-                        child: Text(
-                          wordProgress.currentTier == DifficultyTier.starter
-                              ? '📖'
-                              : wordProgress.currentTier ==
-                                    DifficultyTier.elementary
-                              ? '📚'
-                              : wordProgress.currentTier ==
-                                    DifficultyTier.intermediate
-                              ? '🎓'
-                              : wordProgress.currentTier ==
-                                    DifficultyTier.advanced
-                              ? '🌟'
-                              : '🏆',
-                          style: const TextStyle(fontSize: 24),
+                        child: Icon(
+                          wordProgress.currentTier.icon,
+                          size: 24,
+                          color: AppColors.persimmon,
                         ),
                       ),
                     ],
@@ -1479,7 +1497,7 @@ class _ContinueLearningCard extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             child: Row(
               children: [
-                Text(cat.emoji, style: const TextStyle(fontSize: 26)),
+                Icon(cat.icon, size: 26, color: colour),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
@@ -1722,7 +1740,7 @@ class _WordGardenSummary extends StatelessWidget {
               children: [
                 for (final stage in WordGrowthStage.values)
                   _GrowthPill(
-                    emoji: stage.emoji,
+                    icon: stage.icon,
                     label: stage.label,
                     count: counts[stage] ?? 0,
                   ),
@@ -1782,8 +1800,18 @@ class _WordReviewSummary extends ConsumerWidget {
           children: [
             Row(
               children: [
+                Icon(
+                  needsReview > 5
+                      ? Icons.menu_book_rounded
+                      : Icons.auto_awesome_rounded,
+                  size: 18,
+                  color: needsReview > 5
+                      ? AppColors.persimmon
+                      : AppColors.matcha,
+                ),
+                const SizedBox(width: 6),
                 Text(
-                  needsReview > 5 ? '📖 Review needed' : '✨ Word mastery',
+                  needsReview > 5 ? 'Review needed' : 'Word mastery',
                   style: const TextStyle(fontWeight: FontWeight.w900),
                 ),
                 const Spacer(),
@@ -1802,28 +1830,28 @@ class _WordReviewSummary extends ConsumerWidget {
             Row(
               children: [
                 _MiniPill(
-                  emoji: '🌱',
+                  icon: Icons.circle_outlined,
                   count: seedCount,
                   label: 'New',
                   color: AppColors.muted,
                 ),
                 const SizedBox(width: 10),
                 _MiniPill(
-                  emoji: '🌿',
+                  icon: Icons.eco_rounded,
                   count: sproutCount,
                   label: 'Learning',
                   color: AppColors.persimmon,
                 ),
                 const SizedBox(width: 10),
                 _MiniPill(
-                  emoji: '🌸',
+                  icon: Icons.spa_rounded,
                   count: budCount,
                   label: 'Growing',
                   color: AppColors.teal,
                 ),
                 const SizedBox(width: 10),
                 _MiniPill(
-                  emoji: '🌺',
+                  icon: Icons.local_florist_rounded,
                   count: bloomCount,
                   label: 'Mastered',
                   color: AppColors.matcha,
@@ -1866,12 +1894,12 @@ class _WordReviewSummary extends ConsumerWidget {
 
 class _MiniPill extends StatelessWidget {
   const _MiniPill({
-    required this.emoji,
+    required this.icon,
     required this.count,
     required this.label,
     required this.color,
   });
-  final String emoji;
+  final IconData icon;
   final int count;
   final String label;
   final Color color;
@@ -1881,7 +1909,7 @@ class _MiniPill extends StatelessWidget {
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(emoji, style: const TextStyle(fontSize: 16)),
+        Icon(icon, size: 16, color: color),
         const SizedBox(height: 2),
         Text(
           '$count',
@@ -1898,11 +1926,11 @@ class _MiniPill extends StatelessWidget {
 
 class _GrowthPill extends StatelessWidget {
   const _GrowthPill({
-    required this.emoji,
+    required this.icon,
     required this.label,
     required this.count,
   });
-  final String emoji;
+  final IconData icon;
   final String label;
   final int count;
 
@@ -1910,7 +1938,7 @@ class _GrowthPill extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Text(emoji, style: const TextStyle(fontSize: 24)),
+      Icon(icon, size: 24, color: AppColors.persimmon),
       const SizedBox(height: 4),
       Text('$count', style: const TextStyle(fontWeight: FontWeight.w900)),
       Text(label, style: const TextStyle(fontSize: 11, color: AppColors.muted)),
@@ -1997,12 +2025,12 @@ class _SeasonalCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final season = ref.watch(seasonalProgressProvider);
-    final seasonEmoji = switch (season.seasonName) {
-      'Winter' => '❄️',
-      'Spring' => '🌸',
-      'Summer' => '☀️',
-      'Autumn' => '🍂',
-      _ => '🌱',
+    final seasonIcon = switch (season.seasonName) {
+      'Winter' => Icons.ac_unit_rounded,
+      'Spring' => Icons.local_florist_rounded,
+      'Summer' => Icons.wb_sunny_rounded,
+      'Autumn' => Icons.eco_rounded,
+      _ => Icons.eco_rounded,
     };
     return Card(
       margin: EdgeInsets.zero,
@@ -2013,8 +2041,10 @@ class _SeasonalCard extends ConsumerWidget {
           children: [
             Row(
               children: [
+                Icon(seasonIcon, size: 18, color: AppColors.persimmon),
+                const SizedBox(width: 6),
                 Text(
-                  '$seasonEmoji ${season.seasonName} — ${season.monthName}',
+                  '${season.seasonName} — ${season.monthName}',
                   style: const TextStyle(fontWeight: FontWeight.w900),
                 ),
                 const Spacer(),
@@ -2042,7 +2072,7 @@ class _SeasonalCard extends ConsumerWidget {
             Text(
               season.completedSeason
                   ? 'Season complete! You earned your badge.'
-                  : '${season.lessonsCompleted}/${season.targetLessons} active days — $seasonEmoji keep going!',
+                  : '${season.lessonsCompleted}/${season.targetLessons} active days. Keep going!',
               style: const TextStyle(fontSize: 12),
             ),
             if (season.activeFestivals.isNotEmpty) ...[
@@ -2053,7 +2083,11 @@ class _SeasonalCard extends ConsumerWidget {
                 children: [
                   for (final festival in season.activeFestivals.take(3))
                     Chip(
-                      avatar: Text(festival.emoji),
+                      avatar: const Icon(
+                        Icons.festival_rounded,
+                        size: 16,
+                        color: AppColors.matcha,
+                      ),
                       label: Text(
                         festival.englishName,
                         style: const TextStyle(fontSize: 11),

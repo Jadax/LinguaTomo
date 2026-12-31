@@ -24,12 +24,12 @@ class CollectionView extends ConsumerWidget {
     final unlockedCount = achievements
         .where((item) => item.unlocked(snapshot))
         .length;
-    final placeableItems = <({String id, String emoji, String label})>[
+    final placeableItems = <({String id, IconData icon, String label})>[
       for (final mission in missions)
         if (progress.unlockedRewards.contains(mission.reward))
           (
             id: 'mission:${mission.id}',
-            emoji: mission.rewardEmoji,
+            icon: Icons.workspace_premium_rounded,
             label: mission.reward,
           ),
       for (final achievement in achievements)
@@ -37,7 +37,7 @@ class CollectionView extends ConsumerWidget {
             achievement.unlocked(snapshot))
           (
             id: 'achievement:${achievement.id}',
-            emoji: achievement.emoji,
+            icon: Icons.emoji_events_rounded,
             label: achievement.reward,
           ),
     ];
@@ -142,7 +142,11 @@ class CollectionView extends ConsumerWidget {
                   for (final item in placeableItems)
                     FilterChip(
                       selected: placedIds.contains(item.id),
-                      avatar: Text(item.emoji),
+                      avatar: Icon(
+                        item.icon,
+                        size: 18,
+                        color: AppColors.persimmon,
+                      ),
                       label: Text(item.label),
                       onSelected: (_) async {
                         final changed = await ref
@@ -351,9 +355,16 @@ class _AchievementCard extends StatelessWidget {
                       ),
                       child: Opacity(
                         opacity: unlocked ? 1 : .72,
-                        child: Text(
-                          hidden ? '🌙' : achievement.emoji,
-                          style: const TextStyle(fontSize: 30),
+                        child: Icon(
+                          hidden
+                              ? Icons.help_outline_rounded
+                              : unlocked
+                              ? Icons.emoji_events_rounded
+                              : Icons.emoji_events_outlined,
+                          size: 28,
+                          color: unlocked
+                              ? AppColors.persimmon
+                              : AppColors.muted,
                         ),
                       ),
                     ),
@@ -417,13 +428,16 @@ class _AchievementCard extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
+              Icon(
                 unlocked || (!hidden && fraction > 0)
-                    ? achievement.emoji
+                    ? Icons.emoji_events_rounded
                     : hidden
-                    ? '🌙'
-                    : '✨',
-                style: const TextStyle(fontSize: 52),
+                    ? Icons.help_outline_rounded
+                    : Icons.lock_outline_rounded,
+                size: 52,
+                color: unlocked || (!hidden && fraction > 0)
+                    ? AppColors.persimmon
+                    : AppColors.muted,
               ),
               const SizedBox(height: 8),
               Text(

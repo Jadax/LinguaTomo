@@ -77,14 +77,14 @@ class _WeeklyChallengeViewState extends ConsumerState<WeeklyChallengeView> {
               ..shuffle(_rng);
         return _ChallengeQuestion(
           prompt: event.japaneseName,
-          hint: '${event.emoji} Japanese festival',
+          hint: 'Japanese festival',
           correct: event.englishName,
           options: [event.englishName, ...distractors.take(3)]..shuffle(_rng),
         );
       }).toList();
     }
     // Speed answers more words against a countdown; Memory tests genuine
-    // recall with the emoji/category hint removed, matching what the two
+    // recall with the category hint removed, matching what the two
     // challenge descriptions actually promise rather than reusing the plain
     // Vocabulary Sprint format under a different name.
     final wordCount = switch (type) {
@@ -127,7 +127,7 @@ class _WeeklyChallengeViewState extends ConsumerState<WeeklyChallengeView> {
         prompt: reverse ? word.english : word.japanese,
         hint: type == ChallengeType.memory
             ? 'Recall from memory — no hints'
-            : '${word.emoji} ${word.category.label}',
+            : word.category.label,
         correct: answer,
         options: [answer, ...distractors]..shuffle(_rng),
       );
@@ -176,7 +176,8 @@ class _WeeklyChallengeViewState extends ConsumerState<WeeklyChallengeView> {
                 const LeoSprite(
                   pose: LeoPose.celebrate,
                   size: 120,
-                  semanticLabel: 'Leo celebrates your finished weekly challenge',
+                  semanticLabel:
+                      'Leo celebrates your finished weekly challenge',
                 ),
                 const SizedBox(height: 12),
                 Text(

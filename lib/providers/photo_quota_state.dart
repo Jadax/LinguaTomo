@@ -17,7 +17,9 @@ class PhotoQuotaState {
   /// Free photo checks left on [now]'s calendar day. Plus members are
   /// unlimited and handled by callers through [membershipProvider].
   int remainingFor(DateTime now) {
-    if (_dayKey(now) != dateKey) return MonetizationConfig.freePhotoChecksPerDay;
+    if (_dayKey(now) != dateKey) {
+      return MonetizationConfig.freePhotoChecksPerDay;
+    }
     final left = MonetizationConfig.freePhotoChecksPerDay - used;
     return left < 0 ? 0 : left;
   }

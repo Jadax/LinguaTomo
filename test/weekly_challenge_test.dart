@@ -46,7 +46,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a memory round shows no emoji or category hint', (
+  testWidgets('a memory round shows no category hint', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(390, 844);

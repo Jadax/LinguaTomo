@@ -129,11 +129,13 @@ class _LeaderboardViewState extends State<LeaderboardView> {
                               backgroundColor: index < 3
                                   ? AppColors.sakura
                                   : AppColors.bambooMist,
-                              child: Text(
-                                index < 3
-                                    ? ['🥇', '🥈', '🥉'][index]
-                                    : '${index + 1}',
-                              ),
+                              child: index < 3
+                                  ? const Icon(
+                                      Icons.emoji_events_rounded,
+                                      size: 20,
+                                      color: AppColors.persimmon,
+                                    )
+                                  : Text('${index + 1}'),
                             ),
                             title: Text(
                               entries[index].nickname,

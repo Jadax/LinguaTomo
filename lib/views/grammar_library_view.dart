@@ -25,9 +25,7 @@ class _GrammarLibraryViewState extends ConsumerState<GrammarLibraryView> {
     final catalogue = ref.watch(grammarCatalogueProvider);
     final garden = ref.watch(grammarGardenProvider);
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Grammar Course Atlas'),
-      ),
+      appBar: AppBar(title: const Text('Grammar Course Atlas')),
       body: catalogue.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, _) => Center(
@@ -206,7 +204,7 @@ class _GrammarRow extends StatelessWidget {
       leading: CircleAvatar(
         backgroundColor: planted ? AppColors.bambooMist : AppColors.peach,
         child: planted
-            ? const Text('🌱')
+            ? const Icon(Icons.eco_rounded, size: 20)
             : Text(
                 '${point.order}',
                 style: const TextStyle(fontWeight: FontWeight.w900),

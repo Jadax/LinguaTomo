@@ -179,7 +179,7 @@ class _ImmersiveReaderViewState extends ConsumerState<ImmersiveReaderView> {
                 children: [
                   for (final sample in _sampleTexts)
                     ActionChip(
-                      avatar: Text(_tierEmoji(sample.tier)),
+                      avatar: Icon(sample.tier.icon, size: 18),
                       label: Text(
                         sample.title,
                         style: const TextStyle(fontSize: 13),
@@ -195,9 +195,7 @@ class _ImmersiveReaderViewState extends ConsumerState<ImmersiveReaderView> {
               controller: _textController,
               maxLines: _tokens.isEmpty ? 4 : 2,
               decoration: InputDecoration(
-                hintText: _tokens.isEmpty
-                    ? 'ここに日本語を貼り付けてください…'
-                    : 'Edit text…',
+                hintText: _tokens.isEmpty ? 'ここに日本語を貼り付けてください…' : 'Edit text…',
                 suffixIcon: IconButton(
                   icon: const Icon(Icons.play_arrow_rounded),
                   tooltip: 'Read aloud',
@@ -332,8 +330,9 @@ class _ImmersiveReaderViewState extends ConsumerState<ImmersiveReaderView> {
                                       token.lookupResult!.romaji,
                                       style: TextStyle(
                                         fontSize: 10,
-                                        color: AppColors.muted
-                                            .withValues(alpha: .6),
+                                        color: AppColors.muted.withValues(
+                                          alpha: .6,
+                                        ),
                                         height: 1.2,
                                       ),
                                     ),
@@ -365,15 +364,15 @@ class _ImmersiveReaderViewState extends ConsumerState<ImmersiveReaderView> {
                   wordProgress: wordProgress,
                   onDismiss: _dismissDetail,
                   onSave: _saveWord,
-                  isSaved: _savedFromReader.contains(_selectedToken!.lookupResult?.id),
+                  isSaved: _savedFromReader.contains(
+                    _selectedToken!.lookupResult?.id,
+                  ),
                 ),
               ],
             ],
             if (_tokens.isEmpty) ...[
               const Spacer(),
-              Center(
-                child: LeoSprite(pose: LeoPose.smile, size: 120),
-              ),
+              Center(child: LeoSprite(pose: LeoPose.smile, size: 120)),
               const SizedBox(height: 12),
               Center(
                 child: Text(
@@ -401,14 +400,6 @@ class _ImmersiveReaderViewState extends ConsumerState<ImmersiveReaderView> {
         (codeUnit >= 0xF900 && codeUnit <= 0xFAFF) || // CJK Compatibility
         (codeUnit >= 0xFF01 && codeUnit <= 0xFF60); // Fullwidth forms
   }
-
-  String _tierEmoji(DifficultyTier tier) => switch (tier) {
-    DifficultyTier.starter => '🌱',
-    DifficultyTier.elementary => '🌿',
-    DifficultyTier.intermediate => '🌸',
-    DifficultyTier.advanced => '🌺',
-    DifficultyTier.expert => '🏆',
-  };
 }
 
 class _Token {
@@ -423,10 +414,10 @@ class _Token {
   final Word? lookupResult;
 
   _Token copyWith({Word? lookupResult}) => _Token(
-        text: text,
-        isJapanese: isJapanese,
-        lookupResult: lookupResult ?? this.lookupResult,
-      );
+    text: text,
+    isJapanese: isJapanese,
+    lookupResult: lookupResult ?? this.lookupResult,
+  );
 }
 
 class _WordDetailPanel extends StatelessWidget {
@@ -447,7 +438,8 @@ class _WordDetailPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final word = token.lookupResult;
-    final isKnown = word != null && wordProgress.completedWords.contains(word.id);
+    final isKnown =
+        word != null && wordProgress.completedWords.contains(word.id);
     return AnimatedSize(
       duration: const Duration(milliseconds: 250),
       curve: Curves.easeOut,
@@ -501,10 +493,7 @@ class _WordDetailPanel extends StatelessWidget {
                 const SizedBox(height: 6),
                 Text(
                   word.romaji,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    color: AppColors.muted,
-                  ),
+                  style: const TextStyle(fontSize: 16, color: AppColors.muted),
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -560,7 +549,7 @@ class _WordDetailPanel extends StatelessWidget {
                     if (isKnown) ...[
                       const SizedBox(width: 6),
                       _DetailChip(
-                        label: '${wordProgress.growthStage(word.id).emoji} ${wordProgress.growthStage(word.id).label}',
+                        label: wordProgress.growthStage(word.id).label,
                         color: AppColors.matcha,
                       ),
                     ],
@@ -582,13 +571,24 @@ class _WordDetailPanel extends StatelessWidget {
                         ),
                       ),
                     if (isSaved)
-                      Text(
-                        '✓ Saved',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.matcha,
-                        ),
+                      const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.bookmark_rounded,
+                            size: 14,
+                            color: AppColors.matcha,
+                          ),
+                          SizedBox(width: 3),
+                          Text(
+                            'Saved',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.matcha,
+                            ),
+                          ),
+                        ],
                       ),
                   ],
                 ),

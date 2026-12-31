@@ -207,7 +207,7 @@ class PassportView extends ConsumerWidget {
               ShareParams(
                 title: 'My LinguaTomo Passport',
                 text:
-                    'I have verified ${progress.verifiedCanDos} real-world Japanese Can-Dos and reached ${stage.label} (${stage.cefr}) in LinguaTomo. 🐾🇯🇵',
+                    'I have verified ${progress.verifiedCanDos} real-world Japanese Can-Dos and reached ${stage.label} (${stage.cefr}) in LinguaTomo.',
               ),
             ),
             icon: const Icon(Icons.ios_share_rounded),

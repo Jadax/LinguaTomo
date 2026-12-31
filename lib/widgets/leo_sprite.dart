@@ -97,14 +97,18 @@ class _LeoPoseArt extends StatelessWidget {
     LeoPose.butterfly => 7,
   };
 
+  IconData? get _badgeIcon => switch (pose) {
+    LeoPose.wave => Icons.auto_awesome_rounded,
+    LeoPose.stretch => Icons.swap_horiz_rounded,
+    LeoPose.love => Icons.favorite_rounded,
+    LeoPose.highFive => Icons.back_hand_rounded,
+    _ => null,
+  };
+
   String? get _badge => switch (pose) {
-    LeoPose.wave => '✦',
     LeoPose.read => 'あ',
     LeoPose.nap => 'z',
-    LeoPose.stretch => '↔',
-    LeoPose.love => '♥',
     LeoPose.curious => '?',
-    LeoPose.highFive => '✋',
     _ => null,
   };
 
@@ -131,6 +135,12 @@ class _LeoPoseArt extends StatelessWidget {
             Positioned(
               bottom: size * .11,
               child: _LeoProp(label: 'あ い', colour: const Color(0xFFD94F45)),
+            ),
+          if (_badgeIcon case final icon?)
+            Positioned(
+              right: size * .03,
+              top: size * .02,
+              child: _LeoBadge(icon: icon, pose: pose),
             ),
           if (_badge case final badge?)
             Positioned(
@@ -173,32 +183,35 @@ class _LeoSpritePainter extends CustomPainter {
 }
 
 class _LeoBadge extends StatelessWidget {
-  const _LeoBadge({required this.text, required this.pose});
-  final String text;
+  const _LeoBadge({this.text, this.icon, required this.pose});
+  final String? text;
+  final IconData? icon;
   final LeoPose pose;
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      color: pose == LeoPose.love
-          ? const Color(0xFFFFE0E4)
-          : Colors.white.withValues(alpha: .92),
-      boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 5)],
-    ),
-    child: Padding(
-      padding: const EdgeInsets.all(5),
-      child: Text(
-        text,
-        style: TextStyle(
-          color: pose == LeoPose.love
-              ? const Color(0xFFD94F45)
-              : const Color(0xFF2D3436),
-          fontWeight: FontWeight.w900,
-        ),
+  Widget build(BuildContext context) {
+    final colour = pose == LeoPose.love
+        ? const Color(0xFFD94F45)
+        : const Color(0xFF2D3436);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: pose == LeoPose.love
+            ? const Color(0xFFFFE0E4)
+            : Colors.white.withValues(alpha: .92),
+        boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 5)],
       ),
-    ),
-  );
+      child: Padding(
+        padding: const EdgeInsets.all(5),
+        child: icon != null
+            ? Icon(icon, size: 14, color: colour)
+            : Text(
+                text ?? '',
+                style: TextStyle(color: colour, fontWeight: FontWeight.w900),
+              ),
+      ),
+    );
+  }
 }
 
 class _LeoProp extends StatelessWidget {

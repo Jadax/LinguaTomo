@@ -26,7 +26,8 @@ class PostcardsView extends ConsumerWidget {
               const LeoSprite(
                 pose: LeoPose.curious,
                 size: 110,
-                semanticLabel: 'Leo waits curiously for the postcards to unlock',
+                semanticLabel:
+                    'Leo waits curiously for the postcards to unlock',
               ),
               const SizedBox(height: 16),
               Text(
@@ -58,8 +59,7 @@ class PostcardsView extends ConsumerWidget {
     final stamps = ref
         .watch(unlockedAchievementsProvider)
         .where((item) => item.rewardType == AchievementRewardType.postcardStamp)
-        .map((item) => item.emoji)
-        .toList();
+        .length;
     return Scaffold(
       appBar: AppBar(title: const Text('Living Postcards')),
       body: ResponsiveContent(
@@ -75,7 +75,11 @@ class PostcardsView extends ConsumerWidget {
               'Three words, one useful phrase, and a cultural detail. Nothing expires.',
             ),
             const SizedBox(height: 16),
-            for (var index = 0; index < wordProgress.availablePostcardCount; index++)
+            for (
+              var index = 0;
+              index < wordProgress.availablePostcardCount;
+              index++
+            )
               Padding(
                 padding: const EdgeInsets.only(bottom: 14),
                 child: _Postcard(
@@ -83,7 +87,7 @@ class PostcardsView extends ConsumerWidget {
                   completed: progress.completedPostcards.contains(
                     postcards[index].id,
                   ),
-                  stamps: stamps,
+                  stampCount: stamps,
                   onComplete: () => ref
                       .read(progressProvider.notifier)
                       .completePostcard(postcards[index].id),
@@ -97,7 +101,11 @@ class PostcardsView extends ConsumerWidget {
                   padding: const EdgeInsets.all(18),
                   child: Row(
                     children: [
-                      const Text('🔒', style: TextStyle(fontSize: 28)),
+                      const Icon(
+                        Icons.lock_outline_rounded,
+                        size: 28,
+                        color: AppColors.muted,
+                      ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
@@ -119,7 +127,11 @@ class PostcardsView extends ConsumerWidget {
                 padding: EdgeInsets.all(18),
                 child: Row(
                   children: [
-                    Text('🎁', style: TextStyle(fontSize: 34)),
+                    Icon(
+                      Icons.card_giftcard_rounded,
+                      size: 34,
+                      color: AppColors.persimmon,
+                    ),
                     SizedBox(width: 12),
                     Expanded(
                       child: Text(
@@ -141,12 +153,12 @@ class _Postcard extends StatelessWidget {
   const _Postcard({
     required this.index,
     required this.completed,
-    required this.stamps,
+    required this.stampCount,
     required this.onComplete,
   });
   final int index;
   final bool completed;
-  final List<String> stamps;
+  final int stampCount;
   final VoidCallback onComplete;
 
   @override
@@ -162,7 +174,20 @@ class _Postcard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Text(card.emoji, style: const TextStyle(fontSize: 42)),
+                Container(
+                  width: 52,
+                  height: 52,
+                  decoration: const BoxDecoration(
+                    color: AppColors.bambooMist,
+                    shape: BoxShape.circle,
+                  ),
+                  alignment: Alignment.center,
+                  child: const Icon(
+                    Icons.landscape_rounded,
+                    size: 30,
+                    color: AppColors.matcha,
+                  ),
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -185,14 +210,16 @@ class _Postcard extends StatelessWidget {
                   ),
                 ),
                 if (completed) ...[
-                  for (var stamp = 0; stamp < stamps.take(3).length; stamp++)
-                    Transform.rotate(
-                      angle: stamp.isEven ? -.18 : .14,
-                      child: Text(
-                        stamps[stamp],
-                        style: const TextStyle(fontSize: 20),
+                  for (var stamp = 0; stamp < stampCount.clamp(0, 3); stamp++)
+                    const Padding(
+                      padding: EdgeInsets.only(left: 3),
+                      child: Icon(
+                        Icons.star_rounded,
+                        color: AppColors.persimmon,
+                        size: 18,
                       ),
                     ),
+                  const SizedBox(width: 4),
                   const Icon(Icons.verified_rounded, color: AppColors.matcha),
                 ],
               ],

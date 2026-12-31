@@ -260,8 +260,10 @@ class _AccountViewState extends ConsumerState<AccountView> {
                     children: [
                       const Row(
                         children: [
-                          Icon(Icons.cloud_sync_rounded,
-                              color: AppColors.persimmon),
+                          Icon(
+                            Icons.cloud_sync_rounded,
+                            color: AppColors.persimmon,
+                          ),
                           SizedBox(width: 8),
                           Expanded(
                             child: Text(
@@ -439,7 +441,9 @@ class _AccountViewState extends ConsumerState<AccountView> {
               ),
               TextButton(
                 onPressed: _confirmDeleteCloudData,
-                style: TextButton.styleFrom(foregroundColor: AppColors.persimmon),
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.persimmon,
+                ),
                 child: const Text('Delete my cloud data'),
               ),
             ],
@@ -469,7 +473,7 @@ class _AccountViewState extends ConsumerState<AccountView> {
                       style: TextStyle(fontWeight: FontWeight.w900),
                     ),
                     SizedBox(height: 4),
-                    Text('Created with ♥ by Tushant Sharma'),
+                    Text('Created by Tushant Sharma'),
                   ],
                 ),
               ),
@@ -510,8 +514,12 @@ String _syncStatusLabel(SyncState sync) {
   if (sync.status == SyncStatus.plusRequired) {
     return 'Cloud backup & sync is paused until LinguaTomo Plus is active.';
   }
-  if (sync.status == SyncStatus.offline) return 'Offline — will back up once reconnected.';
-  if (sync.status == SyncStatus.error) return 'Last backup attempt failed. Your local progress is safe.';
+  if (sync.status == SyncStatus.offline) {
+    return 'Offline — will back up once reconnected.';
+  }
+  if (sync.status == SyncStatus.error) {
+    return 'Last backup attempt failed. Your local progress is safe.';
+  }
   if (sync.status == SyncStatus.syncing) return 'Backing up now…';
   final lastSync = sync.lastSync;
   if (lastSync == null) return 'Not backed up yet.';
@@ -553,8 +561,8 @@ class _PlusCard extends StatelessWidget {
                   child: Text(
                     isPlus
                         ? membership.lifetime
-                            ? 'LinguaTomo Plus — lifetime member'
-                            : 'LinguaTomo Plus — active member'
+                              ? 'LinguaTomo Plus — lifetime member'
+                              : 'LinguaTomo Plus — active member'
                         : 'LinguaTomo Plus',
                     style: const TextStyle(fontWeight: FontWeight.w900),
                   ),
@@ -613,9 +621,7 @@ class _SoundSettingsCardState extends State<_SoundSettingsCard> {
             'Gentle chimes for correct answers and rewards.',
           ),
           secondary: Icon(
-            _muted
-                ? Icons.volume_off_rounded
-                : Icons.volume_up_rounded,
+            _muted ? Icons.volume_off_rounded : Icons.volume_up_rounded,
             color: AppColors.persimmon,
           ),
         ),

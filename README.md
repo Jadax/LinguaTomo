@@ -60,7 +60,7 @@ Leo, a Norwegian Forest Cat, is the companion throughout the experience.
 
 ## Current release
 
-**Version 1.20.2, build 48**
+**Version 1.20.3, build 49**
 
 | Area | Available now |
 |---|---|

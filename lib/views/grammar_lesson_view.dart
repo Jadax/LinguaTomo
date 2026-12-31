@@ -61,7 +61,7 @@ class _GrammarLessonViewState extends ConsumerState<GrammarLessonView> {
                 Chip(label: Text('Lesson ${widget.point.order}')),
                 if (planted)
                   const Chip(
-                    avatar: Text('🌱'),
+                    avatar: Icon(Icons.eco_rounded, size: 18),
                     label: Text('In Memory Garden'),
                   ),
               ],
@@ -149,7 +149,7 @@ class _GrammarLessonViewState extends ConsumerState<GrammarLessonView> {
                     );
                   }
                 },
-                icon: const Text('🌱'),
+                icon: const Icon(Icons.eco_rounded),
                 label: const Text('Plant in Memory Garden'),
               )
             else

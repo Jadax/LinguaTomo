@@ -134,7 +134,9 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
     // review rep. This applies uniformly, so the dashboard's dedicated
     // "practise due words" button (which passes only already-learned words)
     // also skips the redundant re-teach step, not just interleaved words.
-    _isReviewWord = _words.map((w) => wp.completedWords.contains(w.id)).toList();
+    _isReviewWord = _words
+        .map((w) => wp.completedWords.contains(w.id))
+        .toList();
     _lessonWords = List<Word>.unmodifiable(_words);
     // Reverse quiz (English prompt → pick Japanese) for intermediate+ tiers.
     final highestTier = _words.isEmpty
@@ -292,9 +294,7 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
     // Every answer is a genuine recall event, whether the word is brand new
     // or interleaved in for review — this is what actually schedules the
     // word's next appearance, not just the growth-stage counter.
-    ref
-        .read(wordReviewProvider.notifier)
-        .rate(current.id, correct: isCorrect);
+    ref.read(wordReviewProvider.notifier).rate(current.id, correct: isCorrect);
   }
 
   /// Normalises romaji for comparison: case and stray whitespace should
@@ -407,7 +407,7 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
       AchievementBanner.showLessonComplete(
         context,
         title: perfect ? 'Perfect! +$xpEarned XP' : 'Well done! +$xpEarned XP',
-        emoji: perfect ? '\u{1F4AF}' : '\u{2B50}',
+        icon: perfect ? Icons.workspace_premium_rounded : Icons.star_rounded,
       );
       Navigator.of(context).pop(
         LessonResult(
@@ -560,7 +560,11 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(word.emoji, style: const TextStyle(fontSize: 64)),
+                    Icon(
+                      word.category.icon,
+                      color: AppColors.persimmon,
+                      size: 64,
+                    ),
                     const SizedBox(height: 4),
                     const Icon(
                       Icons.volume_up_rounded,
@@ -676,16 +680,21 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
                     : Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(
-                            word.emoji,
-                            style: const TextStyle(fontSize: 44),
-                          ),
-                          const SizedBox(height: 2),
-                          const Icon(
-                            Icons.volume_up_rounded,
+                          Icon(
+                            _answered
+                                ? word.category.icon
+                                : Icons.volume_up_rounded,
                             color: AppColors.persimmon,
-                            size: 20,
+                            size: _answered ? 40 : 44,
                           ),
+                          if (_answered) ...[
+                            const SizedBox(height: 2),
+                            const Icon(
+                              Icons.volume_up_rounded,
+                              color: AppColors.persimmon,
+                              size: 20,
+                            ),
+                          ],
                         ],
                       ),
               ),
@@ -1307,7 +1316,11 @@ class _TutorialBubble extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('🐱', style: TextStyle(fontSize: 18)),
+            const Icon(
+              Icons.pets_rounded,
+              size: 18,
+              color: AppColors.persimmon,
+            ),
             const SizedBox(width: 8),
             Flexible(
               child: Text(

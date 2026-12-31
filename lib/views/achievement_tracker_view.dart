@@ -15,9 +15,7 @@ class AchievementTrackerView extends ConsumerWidget {
     final total = achievements.length;
     final unlocked = achievements.where((a) => a.unlocked(snapshot)).length;
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Achievements · $unlocked of $total'),
-      ),
+      appBar: AppBar(title: Text('Achievements · $unlocked of $total')),
       body: Column(
         children: [
           Padding(
@@ -53,7 +51,9 @@ class AchievementTrackerView extends ConsumerWidget {
                     final a = achievements[index];
                     final earned = a.unlocked(snapshot);
                     final progress = a.progress(snapshot);
-                    final pct = a.target > 0 ? (progress / a.target).clamp(0.0, 1.0) : 0.0;
+                    final pct = a.target > 0
+                        ? (progress / a.target).clamp(0.0, 1.0)
+                        : 0.0;
                     return Opacity(
                       opacity: earned ? 1.0 : 0.45,
                       child: Card(
@@ -72,9 +72,14 @@ class AchievementTrackerView extends ConsumerWidget {
                                   shape: BoxShape.circle,
                                 ),
                                 alignment: Alignment.center,
-                                child: Text(
-                                  earned ? a.emoji : '🔒',
-                                  style: const TextStyle(fontSize: 22),
+                                child: Icon(
+                                  earned
+                                      ? Icons.emoji_events_rounded
+                                      : Icons.lock_outline_rounded,
+                                  size: 22,
+                                  color: earned
+                                      ? AppColors.persimmon
+                                      : AppColors.muted,
                                 ),
                               ),
                               const SizedBox(width: 14),
@@ -107,8 +112,8 @@ class AchievementTrackerView extends ConsumerWidget {
                                         child: LinearProgressIndicator(
                                           value: pct,
                                           minHeight: 4,
-                                          backgroundColor:
-                                              AppColors.bambooMist.withValues(alpha: .3),
+                                          backgroundColor: AppColors.bambooMist
+                                              .withValues(alpha: .3),
                                         ),
                                       ),
                                       const SizedBox(height: 2),
@@ -130,7 +135,9 @@ class AchievementTrackerView extends ConsumerWidget {
                                     vertical: 3,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: AppColors.matcha.withValues(alpha: .12),
+                                    color: AppColors.matcha.withValues(
+                                      alpha: .12,
+                                    ),
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                   child: Text(

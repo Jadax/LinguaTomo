@@ -10,7 +10,7 @@ class AchievementBanner {
     BuildContext context, {
     required String eyebrow,
     required String title,
-    required String emoji,
+    required IconData icon,
     Duration duration = const Duration(seconds: 4),
   }) {
     ScaffoldMessenger.of(context).clearSnackBars();
@@ -18,7 +18,7 @@ class AchievementBanner {
       SnackBar(
         content: Row(
           children: [
-            Text(emoji, style: const TextStyle(fontSize: 30)),
+            Icon(icon, size: 30, color: AppColors.persimmon),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
@@ -66,10 +66,10 @@ class AchievementBanner {
   static void showLessonComplete(
     BuildContext context, {
     required String title,
-    required String emoji,
+    required IconData icon,
   }) {
     HapticsService.selection();
-    show(context, eyebrow: 'Lesson complete', title: title, emoji: emoji);
+    show(context, eyebrow: 'Lesson complete', title: title, icon: icon);
   }
 
   /// A genuine achievement unlock. Every one of the app's 85 achievements
@@ -86,7 +86,7 @@ class AchievementBanner {
       context,
       eyebrow: 'Achievement unlocked!',
       title: '${achievement.title} — ${achievement.reward}',
-      emoji: achievement.emoji,
+      icon: Icons.emoji_events_rounded,
       duration: const Duration(seconds: 5),
     );
   }

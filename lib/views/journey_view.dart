@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/word_bank.dart';
@@ -14,8 +14,10 @@ class JourneyView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final wordProgress = ref.watch(wordProgressProvider);
-    final overallProgress =
-        (wordProgress.wordsLearned / wordBank.length).clamp(0.0, 1.0);
+    final overallProgress = (wordProgress.wordsLearned / wordBank.length).clamp(
+      0.0,
+      1.0,
+    );
     return Scaffold(
       appBar: AppBar(title: const Text('My Japanese Route')),
       body: ListView(
@@ -70,10 +72,7 @@ class JourneyView extends ConsumerWidget {
           for (final tier in DifficultyTier.values) ...[
             _TierHeader(tier: tier, wordProgress: wordProgress),
             const SizedBox(height: 8),
-            _SnakeTier(
-              tier: tier,
-              wordProgress: wordProgress,
-            ),
+            _SnakeTier(tier: tier, wordProgress: wordProgress),
             const SizedBox(height: 28),
           ],
         ],
@@ -98,8 +97,8 @@ class _TierHeader extends StatelessWidget {
       color: isCurrent
           ? const Color(0xFFFFF0E8)
           : isUnlocked
-              ? null
-              : Colors.grey.shade50,
+          ? null
+          : Colors.grey.shade50,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
         child: Row(
@@ -146,8 +145,11 @@ class _TierHeader extends StatelessWidget {
             if (!isUnlocked)
               const Icon(Icons.lock_rounded, color: AppColors.muted)
             else if (completed == total)
-              const Icon(Icons.check_circle_rounded,
-                  color: AppColors.matcha, size: 28)
+              const Icon(
+                Icons.check_circle_rounded,
+                color: AppColors.matcha,
+                size: 28,
+              )
             else
               Icon(
                 Icons.arrow_forward_ios_rounded,
@@ -188,7 +190,7 @@ class _SnakeTier extends StatelessWidget {
 
         return _SnakeNode(
           category: category,
-          emoji: category.emoji,
+          icon: category.icon,
           label: category.label,
           completed: completedCount,
           total: categoryWords.length,
@@ -199,13 +201,13 @@ class _SnakeTier extends StatelessWidget {
           isLast: index == categories.length - 1,
           onTap: isActive
               ? () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => WordLessonView(
-                        filterCategory: category,
-                        filterTier: tier,
-                      ),
+                  MaterialPageRoute(
+                    builder: (_) => WordLessonView(
+                      filterCategory: category,
+                      filterTier: tier,
                     ),
-                  )
+                  ),
+                )
               : null,
         );
       }),
@@ -217,7 +219,7 @@ class _SnakeTier extends StatelessWidget {
 class _SnakeNode extends StatelessWidget {
   const _SnakeNode({
     required this.category,
-    required this.emoji,
+    required this.icon,
     required this.label,
     required this.completed,
     required this.total,
@@ -230,7 +232,7 @@ class _SnakeNode extends StatelessWidget {
   });
 
   final WordCategory category;
-  final String emoji;
+  final IconData icon;
   final String label;
   final int completed;
   final int total;
@@ -306,7 +308,7 @@ class _SnakeNode extends StatelessWidget {
                   const Spacer(flex: 2),
                   // Node circle
                   _NodeCircle(
-                    emoji: emoji,
+                    icon: icon,
                     size: nodeSize,
                     color: _nodeColor,
                     isActive: isActive,
@@ -317,7 +319,7 @@ class _SnakeNode extends StatelessWidget {
                   // Node circle
                   const Spacer(flex: 3),
                   _NodeCircle(
-                    emoji: emoji,
+                    icon: icon,
                     size: nodeSize,
                     color: _nodeColor,
                     isActive: isActive,
@@ -345,17 +347,17 @@ class _SnakeNode extends StatelessWidget {
   }
 }
 
-/// The circular node with emoji.
+/// The circular category node.
 class _NodeCircle extends StatelessWidget {
   const _NodeCircle({
-    required this.emoji,
+    required this.icon,
     required this.size,
     required this.color,
     required this.isActive,
     this.onTap,
   });
 
-  final String emoji;
+  final IconData icon;
   final double size;
   final Color color;
   final bool isActive;
@@ -384,7 +386,7 @@ class _NodeCircle extends StatelessWidget {
               : null,
         ),
         alignment: Alignment.center,
-        child: Text(emoji, style: TextStyle(fontSize: size * 0.42)),
+        child: Icon(icon, size: size * 0.42, color: color),
       ),
     );
   }

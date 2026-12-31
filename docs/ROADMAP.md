@@ -4,7 +4,20 @@ Stability and pedagogical correctness outrank feature count. A feature is not
 complete until its content rights, accessibility, persistence and tests are
 defined.
 
-## Current version: 1.20.2 (build 48)
+## Current version: 1.20.3 (build 49)
+
+## 1.20.3: consistent icon language (completed)
+
+- Removed emoji glyphs from every app screen, card, reward, postcard, story,
+  category, conversation and Passport share text. Material icons now carry the
+  same meanings with one consistent look.
+- Word lesson intro and quiz use category icons and a speaker icon. Listening
+  quizzes hide the category icon until the learner answers, so the audio is
+  still the only clue.
+- Added `test/emoji_policy_test.dart` so emoji cannot return to `lib/views` or
+  `lib/widgets` unnoticed.
+- Refreshed the word quiz Play screenshot (`store/marketing/02_words.png`) to
+  match the new screens.
 
 ## 1.20.2: grammar corpus corrections (completed)
 

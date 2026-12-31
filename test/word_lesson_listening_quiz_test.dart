@@ -6,11 +6,11 @@ import 'package:linguatomo/models/app_models.dart';
 import 'package:linguatomo/providers/word_progress_state.dart';
 import 'package:linguatomo/views/word_lesson_view.dart';
 
-/// Elementary-tier lessons hide the meaning emoji so the auto-played audio
+/// Elementary-tier lessons hide the meaning glyph so the auto-played audio
 /// is the only way to identify the word - otherwise a "listening" quiz that
-/// still shows the answer's own picture never tests listening at all. This
-/// pins that the emoji glyph is absent before answering and reappears once
-/// the learner has answered (so they still see what they got right/wrong).
+/// still shows the answer's category icon never tests listening at all. This
+/// pins that the category icon is absent before answering and appears once
+/// the learner has answered (so they still see a visual cue for the word).
 void main() {
   Future<void> pumpElementaryLesson(WidgetTester tester, Word word) async {
     tester.view.physicalSize = const Size(390, 844);
@@ -39,11 +39,11 @@ void main() {
     await tester.pump(const Duration(milliseconds: 200));
   }
 
-  testWidgets('the meaning emoji is hidden before answering', (tester) async {
+  testWidgets('the category icon is hidden before answering', (tester) async {
     final word = wordBankById['e_01']!;
     await pumpElementaryLesson(tester, word);
 
-    expect(find.text(word.emoji), findsNothing);
+    expect(find.byIcon(word.category.icon), findsNothing);
     expect(find.byIcon(Icons.headphones_rounded), findsOneWidget);
     expect(
       find.text('Listen carefully, then choose the meaning!'),
@@ -51,7 +51,7 @@ void main() {
     );
   });
 
-  testWidgets('the emoji reappears after answering', (tester) async {
+  testWidgets('the category icon appears after answering', (tester) async {
     final word = wordBankById['e_01']!;
     await pumpElementaryLesson(tester, word);
 
@@ -61,7 +61,8 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 
-    expect(find.text(word.emoji), findsOneWidget);
+    expect(find.byIcon(word.category.icon), findsOneWidget);
+    expect(find.byIcon(Icons.headphones_rounded), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

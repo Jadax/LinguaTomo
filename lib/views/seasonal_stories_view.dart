@@ -5,175 +5,151 @@ import '../providers/festival_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/leo_sprite.dart';
 
-typedef SeasonalFeature = ({String emoji, String title, String description});
+typedef SeasonalFeature = ({String title, String description});
 
 class SeasonalStoriesView extends StatelessWidget {
   const SeasonalStoriesView({super.key});
 
   static const _stories = [
     (
-      '🌸',
       'Spring',
       'Hanami invitation',
       '一緒に花見をしませんか。',
       'Invite a friend gently and plan a picnic.',
     ),
     (
-      '🎏',
       'Spring',
       'Children’s Day',
       'こいのぼりが泳いでいます。',
       'Describe what you see while learning the celebration’s family context.',
     ),
     (
-      '☔',
       'Rainy season',
       'A borrowed umbrella',
       'この傘を使ってください。',
       'Offer practical help and respond politely.',
     ),
     (
-      '🎋',
       'Summer',
       'Tanabata wish',
       '願いごとを書きました。',
       'Write a wish and compare regional festival traditions.',
     ),
     (
-      '🏮',
       'Summer',
       'Obon homecoming',
       '家族とお墓参りに行きます。',
       'Talk respectfully about family remembrance.',
     ),
     (
-      '🍁',
       'Autumn',
       'Maple walk',
       '紅葉を見に行きませんか。',
       'Make a relaxed plan and discuss changing weather.',
     ),
     (
-      '🌕',
       'Autumn',
       'Moon viewing',
       '月がきれいに見えます。',
       'Describe appearance and share an observation.',
     ),
     (
-      '🎍',
       'Winter',
       'New Year visit',
       '今年もよろしくお願いします。',
       'Use a seasonal greeting with the right relationship and setting.',
     ),
     (
-      '❄️',
       'Winter',
       'Snow country journey',
       '電車が遅れているそうです。',
       'Report travel information and adjust a plan.',
     ),
     (
-      '🫘',
       'Winter',
       'Setsubun beans',
       '福は内、鬼は外。',
       'Follow a cultural instruction, then compare how households mark Setsubun.',
     ),
     (
-      '🎎',
       'Spring',
       'Hinamatsuri display',
       '人形がきれいに飾ってあります。',
       'Describe a prepared display and ask respectfully about a family custom.',
     ),
     (
-      '🎓',
       'Spring',
       'Graduation morning',
       '卒業しても、連絡してください。',
       'Share a warm wish and practise ても for a change in circumstances.',
     ),
     (
-      '🌱',
       'Spring',
       'First tea harvest',
       '新茶を飲んだことがありますか。',
       'Ask about experience and learn why harvest timing affects tea.',
     ),
     (
-      '🌿',
       'Summer',
       'A cool bamboo path',
       '風が通るので、涼しく感じます。',
       'Give a reason and describe a physical impression without exaggeration.',
     ),
     (
-      '🎐',
       'Summer',
       'Wind-chime afternoon',
       '風鈴の音を聞くと、涼しい気がします。',
       'Connect a sound with a feeling and notice a seasonal design tradition.',
     ),
     (
-      '🎆',
       'Summer',
       'Fireworks meeting point',
       '駅が混む前に会いましょう。',
       'Arrange a safe meeting place and use 前に to sequence a plan.',
     ),
     (
-      '🧊',
       'Summer',
       'Kakigoori choice',
       'どの味にしようか迷っています。',
       'Compare flavours and express that you are undecided.',
     ),
     (
-      '🎑',
       'Autumn',
       'Dumplings for the moon',
       '月が出るまでに準備しておきます。',
       'Prepare in advance and distinguish まで from までに.',
     ),
     (
-      '🍠',
       'Autumn',
       'Roasted sweet potato',
       '寒くなると、焼き芋が食べたくなります。',
       'Describe a seasonal trigger and a changing desire.',
     ),
     (
-      '📚',
       'Autumn',
       'A long reading evening',
       '読み終わったら、感想を聞かせてください。',
       'Sequence actions and invite someone to share a response.',
     ),
     (
-      '🏃',
       'Autumn',
       'Sports day relay',
       '転ばないように気をつけて。',
       'Give caring advice using ように without sounding commanding.',
     ),
     (
-      '🍲',
       'Winter',
       'Hot-pot gathering',
       '野菜が煮えたら、食べられます。',
       'Recognise when food is ready and practise a conditional sequence.',
     ),
     (
-      '🔔',
       'Winter',
       'Temple bell at year end',
       '静かに順番を待ちましょう。',
       'Follow shared-space etiquette and make a gentle group suggestion.',
     ),
     (
-      '🧣',
       'Winter',
       'A forgotten scarf',
       '忘れ物として届いていませんか。',
@@ -202,10 +178,10 @@ class SeasonalStoriesView extends StatelessWidget {
   static SeasonalFeature featured() {
     final month = japanToday().month;
     final story = _stories.firstWhere(
-      (item) => _featuredMonth(item.$3) == month,
+      (item) => _featuredMonth(item.$2) == month,
       orElse: () => _stories.first,
     );
-    return (emoji: story.$1, title: story.$3, description: story.$5);
+    return (title: story.$2, description: story.$4);
   }
 
   @override
@@ -216,8 +192,8 @@ class SeasonalStoriesView extends StatelessWidget {
         .toList();
     final ordered = [..._stories]
       ..sort((a, b) {
-        final aCurrent = _featuredMonth(a.$3) == month ? 0 : 1;
-        final bCurrent = _featuredMonth(b.$3) == month ? 0 : 1;
+        final aCurrent = _featuredMonth(a.$2) == month ? 0 : 1;
+        final bCurrent = _featuredMonth(b.$2) == month ? 0 : 1;
         return aCurrent.compareTo(bCurrent);
       });
     return Scaffold(
@@ -257,22 +233,25 @@ class SeasonalStoriesView extends StatelessWidget {
               Card(
                 margin: const EdgeInsets.only(bottom: 10),
                 child: ExpansionTile(
-                  leading: Text(story.$1, style: const TextStyle(fontSize: 30)),
+                  leading: const Icon(
+                    Icons.auto_stories_rounded,
+                    color: AppColors.persimmon,
+                  ),
                   title: Text(
-                    story.$3,
+                    story.$2,
                     style: const TextStyle(fontWeight: FontWeight.w900),
                   ),
                   subtitle: Text(
-                    _featuredMonth(story.$3) == month
-                        ? 'Now in Japan · ${story.$2}'
-                        : story.$2,
+                    _featuredMonth(story.$2) == month
+                        ? 'Now in Japan · ${story.$1}'
+                        : story.$1,
                   ),
                   childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                   children: [
                     Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        story.$4,
+                        story.$3,
                         style: const TextStyle(
                           fontSize: 21,
                           fontWeight: FontWeight.w800,
@@ -282,7 +261,7 @@ class SeasonalStoriesView extends StatelessWidget {
                     const SizedBox(height: 5),
                     Align(
                       alignment: Alignment.centerLeft,
-                      child: Text(story.$5),
+                      child: Text(story.$4),
                     ),
                     const SizedBox(height: 10),
                     const Align(
@@ -335,7 +314,10 @@ class _FestivalTimeline extends StatelessWidget {
           Card(
             margin: const EdgeInsets.only(bottom: 8),
             child: ExpansionTile(
-              leading: Text(event.emoji, style: const TextStyle(fontSize: 27)),
+              leading: const Icon(
+                Icons.festival_rounded,
+                color: AppColors.matcha,
+              ),
               title: Text(
                 event.englishName,
                 style: const TextStyle(fontWeight: FontWeight.w900),
@@ -376,9 +358,10 @@ class _FestivalTimeline extends StatelessWidget {
                 itemBuilder: (context, index) {
                   final event = festivalCalendar[index];
                   return ListTile(
-                    leading: Text(
-                      event.emoji,
-                      style: const TextStyle(fontSize: 25),
+                    leading: const Icon(
+                      Icons.festival_rounded,
+                      size: 24,
+                      color: AppColors.matcha,
                     ),
                     title: Text(
                       event.englishName,

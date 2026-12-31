@@ -26,25 +26,19 @@ extension WordCategoryX on WordCategory {
     WordCategory.animals => 'Animals & Pets',
   };
 
-  String get emoji => switch (this) {
-    WordCategory.greetings => '👋',
-    WordCategory.home => '🏠',
-    WordCategory.people => '👨‍👩‍👧',
-    WordCategory.food => '🍜',
-    WordCategory.activities => '⚽',
-    WordCategory.places => '✈️',
-    WordCategory.nature => '🌍',
-    WordCategory.animals => '🐱',
+  IconData get icon => switch (this) {
+    WordCategory.greetings => Icons.waving_hand_rounded,
+    WordCategory.home => Icons.home_rounded,
+    WordCategory.people => Icons.family_restroom_rounded,
+    WordCategory.food => Icons.restaurant_rounded,
+    WordCategory.activities => Icons.sports_soccer_rounded,
+    WordCategory.places => Icons.flight_takeoff_rounded,
+    WordCategory.nature => Icons.public_rounded,
+    WordCategory.animals => Icons.pets_rounded,
   };
 }
 
-enum DifficultyTier {
-  starter,
-  elementary,
-  intermediate,
-  advanced,
-  expert,
-}
+enum DifficultyTier { starter, elementary, intermediate, advanced, expert }
 
 extension DifficultyTierX on DifficultyTier {
   String get label => switch (this) {
@@ -56,7 +50,8 @@ extension DifficultyTierX on DifficultyTier {
   };
 
   String get description => switch (this) {
-    DifficultyTier.starter => 'Your first words — greetings, home, food and animals',
+    DifficultyTier.starter =>
+      'Your first words — greetings, home, food and animals',
     DifficultyTier.elementary =>
       'Everyday life — family, places, activities and nature',
     DifficultyTier.intermediate =>
@@ -65,6 +60,14 @@ extension DifficultyTierX on DifficultyTier {
       'Complex topics — abstract ideas and detailed expression',
     DifficultyTier.expert =>
       'Nuanced language — formal registers and specialist vocabulary',
+  };
+
+  IconData get icon => switch (this) {
+    DifficultyTier.starter => Icons.menu_book_rounded,
+    DifficultyTier.elementary => Icons.auto_stories_rounded,
+    DifficultyTier.intermediate => Icons.school_rounded,
+    DifficultyTier.advanced => Icons.workspace_premium_rounded,
+    DifficultyTier.expert => Icons.emoji_events_rounded,
   };
 
   int get wordCount => switch (this) {

@@ -416,7 +416,10 @@ class _CharacterDetails extends ConsumerWidget {
             if (isKanji) ...[
               const SizedBox(height: 12),
               if (planted)
-                const Chip(avatar: Text('🌱'), label: Text('In Memory Garden'))
+                const Chip(
+                  avatar: Icon(Icons.eco_rounded, size: 18),
+                  label: Text('In Memory Garden'),
+                )
               else
                 FilledButton.icon(
                   onPressed: () async {
@@ -433,7 +436,7 @@ class _CharacterDetails extends ConsumerWidget {
                       );
                     }
                   },
-                  icon: const Text('🌱'),
+                  icon: const Icon(Icons.eco_rounded),
                   label: const Text('Plant in Memory Garden'),
                 ),
             ],

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/local_store.dart';
@@ -28,11 +29,11 @@ extension ChallengeTypeX on ChallengeType {
       'Test your knowledge of Japanese customs and traditions.',
   };
 
-  String get emoji => switch (this) {
-    ChallengeType.vocabulary => '📝',
-    ChallengeType.speed => '⚡',
-    ChallengeType.memory => '🧠',
-    ChallengeType.culture => '🎌',
+  IconData get icon => switch (this) {
+    ChallengeType.vocabulary => Icons.edit_note_rounded,
+    ChallengeType.speed => Icons.bolt_rounded,
+    ChallengeType.memory => Icons.psychology_rounded,
+    ChallengeType.culture => Icons.festival_rounded,
   };
 }
 
@@ -120,7 +121,10 @@ class WeeklyChallengeNotifier extends Notifier<WeeklyChallenge> {
 
   int _storedInt(dynamic value) => value is num ? value.toInt() : 0;
 
-  List<Word> generateChallengeWords(WordProgress wordProgress, {int count = 10}) {
+  List<Word> generateChallengeWords(
+    WordProgress wordProgress, {
+    int count = 10,
+  }) {
     final rng = math.Random();
     final available = wordBank
         .where((w) => wordProgress.completedWords.contains(w.id))
