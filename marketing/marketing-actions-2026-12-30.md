@@ -348,13 +348,23 @@ First IndieAppCircle test feedback arrived from Amy. She could not open the app 
   - TestMyBuild: account created (handle astraiva), LinguaTomo draft saved: https://testmybuild.app/apps/0138a52e-7117-4f06-8d47-4198c9ae0696. Listing needs 10 credits earned by testing apps; paid skip not used.
   - Also reviewed and catalogued: TestTheBuild, TesterBuddy, TestSwap.dev, tswap.app, OnOut, AndroidTester.io, the free launch/directory list from `jansytzeh/awesome-free-app-launch-places`, `ad-o-matic/indie-app-directory`, r/IndieAppSwap and r/IndieAppSynergy. Skipped review-swap sites (TesterSwap, OnTopRank, RankTopApp), iOS-only Raizy, and closed-test-only groups for this live app.
 
+## 18:00 comms check (31 December)
+
+- **Reddit**: all five posts unchanged, only the existing r/IMadeThis tester thread and the r/betatests AutoModerator comment. No new code asks. **Reddit code bot schedule fixed**: the Windows task had only two daily triggers (08:50 and 18:50), so it had not run since 09:52. Re-created "LinguaTomo Reddit Code Bot" as a 10 minute repeating task and confirmed a run at 18:01 wrote to the log. 50 codes left, 0 sent. The Silvae and SnapSquish code bot tasks still show the same twice-daily triggers and should be fixed in their own chats.
+- **IndieAppCircle**: no pending tests; 82 credits, 10 pending. QuietCabinStudio LinguaTomo feedback already approved and replied to. Posted a follow-up reply now that 1.20.4 is live: Continue learning at the top of the Nest, speaker bounce and more room around the first-lesson tip.
+- **Anoncracy**: 0 comments, notifications are upvotes only.
+- **Gmail (App/LinguaTomo)**: only platform notifications (Makers Wall on hold, AppTesters live, AppSwap live). AppSwap support moved LinguaTomo to the company email account after the personal-email signup issue: dashboard now shows astraiva.apps@gmail.com (Rustic Gecko 2719), LinguaTomo in queue #3, Silvae in queue #2, balance 0. The GitHub-linked Shy Sparrow 7860 account is scheduled for deletion; no more AppSwap mail should go to the personal address.
+- **GitHub**: 0 open issues. **Play reviews**: 0.
+- **Play**: release 50 (1.20.4) is now live in Production, 178 countries. Promo codes are Live, 0/50 redeemed.
+- **Other tester platforms**: AppTesters account now Shrimp level, 6 credits, 1 test given, 0 pending reviews, enforcing company profile name Astraiva; LinguaTomo live at #2 of 7, no feedback yet. BetaLoop, Makers Wall and TestMyBuild have no new replies; AppSwap merged as above.
+
 ## Still pending
 
-- Makers Wall: test one project (about 20 min) to open LinguaTomo to testers; AppSwap: wait for review and then a test match; TestMyBuild: earn 10 credits by testing and finish the LinguaTomo draft.
+- Makers Wall: test one project (about 20 min) to open LinguaTomo to testers; TestMyBuild: earn 10 credits by testing and finish the LinguaTomo draft. AppSwap LinguaTomo is live in the company account queue #3 and Silvae #2; check for reviewer feedback in the AppSwap dashboard/chats.
 - Try TestTheBuild, TesterBuddy, TestSwap.dev and tswap.app next; work through the free launch directories and submit to `ad-o-matic/indie-app-directory`.
 - Reply to comments on both Reddit posts and the Anoncracy thread; check they stay live.
-- After release 49 (1.20.3) is live, add the GitHub release and swap the 02_words phone screenshot in Play Console (new asset dated 31 Dec is in the asset library).
-- Check the App Store / Play review result for 1.20.3 and the description change.
+- Releases 1.20.3 and 1.20.4 are live in Production (release 50). Add a GitHub release for 1.20.4 and swap the 02_words phone screenshot in Play Console (new asset dated 31 Dec is in the asset library).
+- Check the Play full description change status.
 - Check `tool/reddit_bot.py --status` and `marketing/reddit-bot/bot.log` daily for follow-ups and failed sends. Reply by hand to tester follow-ups and log anything they report in `C:\Users\Tushant\Documents\Astraiva\feedback-log.md`.
 - Up to 50 testers can be offered lifetime codes; codes work from 31 December 2026 to 28 February 2027. Hand-outs are tracked automatically in `marketing/reddit-bot/ledger.csv` (private).
 - Re-auth YouTube and upload `marketing/demo/kana_ki_16s.mp4` plus a demo Short; add links to Play, Product Hunt and the site.
