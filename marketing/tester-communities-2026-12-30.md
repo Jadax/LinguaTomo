@@ -19,6 +19,29 @@ All three point to `docs/TESTER-GUIDE.md` and offer lifetime test codes by comme
 - Credits come from testing other indie apps on the site and from the IndieAppCircle badge in the astraiva.app LinguaTomo footer. Keep 10 credits or more so the listing does not pause.
 - Listing discoverability is filled (8 of 8): features, use cases, alternatives and FAQs show on the public page for search and AI answers.
 
+## More tester platforms found 31 December 2026 (Google, GitHub, awesome list)
+
+- **AppTesters.io** (same shared account as SnapSquish): https://app.apptesters.io/apps/23-linguatomo
+  - Free credit exchange, 5 credits per test, 5 min, Web + Android, Education. Live and taking tests at #2 of 7 (feed page 1, top 29%). 31 testers on the platform. 5 welcome credits shared across the account, so testing an app there is needed to fund more tests.
+- **Makers Wall**: https://makerswall.io/projects/dd8672b7-a6a5-4ca0-9016-92ebd496264a
+  - Free written-report exchange, 20 credits per report, 7-day window, Web + Android, tags: bug hunting, UI/UX, onboarding, general feedback. Project is on the wall on hold until we test one project (about 20 min). The first test pays 40 credits (first-tester bonus) and opens LinguaTomo at the top of Open for 3 days if the report is sent within 24 hours.
+- **AppSwap**: https://appswap.net/request/queued?id=71
+  - Free peer testing with private structured reports and no store reviews. Web request costs 1 credit; the 1 welcome credit was used. Request is under review before entering the tester queue.
+- **TestMyBuild**: https://testmybuild.app/apps/0138a52e-7117-4f06-8d47-4198c9ae0696
+  - Free credit exchange plus a team first test. 206 apps, 2,190 members. Account created (handle astraiva, Google sign-in). LinguaTomo draft created; listing costs 10 credits, earned by testing other apps or paid. Paid skip declined.
+- **TestTheBuild**: https://testthebuild.com
+  - Free to start, private task-based reports for live iOS/Android apps, credits. Next to join after the above.
+- **TesterBuddy**: https://www.testerbuddy.app
+  - Free tester community with karma for Android, iOS and web betas. Check whether live apps are accepted before joining.
+- **TestSwap**: https://testswap.dev and **tswap**: https://testswap.app
+  - Free credit exchanges for web/Android/iOS; both need an X login. Reviews stay on their own sites, no store review asks.
+- **OnOut**: https://onout.org/vibers/community.html
+  - Early peer testing pool for web and mobile web; invite via message, 20 bonus credits. Watch.
+- **AndroidTester.io**: https://www.androidtester.io/board
+  - Free board centred on Play closed testing and opt-in rosters. Lower fit for an already-live app; optional.
+- **Skip for LinguaTomo (policy or platform fit)**: TesterSwap, OnTopRank and RankTopApp (store review exchanges, review trading risk), Raizy (iOS only), and the closed-test-only groups (CrossIndie, TesterTribe, TesterFriends, SwapTest, SwapTesters, AppSwap.co, TestTrack, BetaLobby). Keep the closed-test groups only for a future closed feature beta.
+- **Launch, directory and community spots to work through next** from `jansytzeh/awesome-free-app-launch-places` (checked by hand November 2026): Uneed, Fazier, PeerPush, SideProjectors, Launching Next, TinyLaunch, Firsto, Twelve Tools, What Launched Today, 10words, Dodo Payments Index, Launch Igniter, Startup Fame, Startup Stash, AlternativeTo, SaaSHub, Crozdesk, G2, Trustpilot, Samsung Galaxy Store, itch.io, Hacker News Show HN, DEV, Hashnode. GitHub: `ad-o-matic/indie-app-directory` (submit via issue template, sister subs r/IndieAppSwap and r/IndieAppSynergy), plus our repo topics `testers-wanted`, `beta-testers` and `app-testing`.
+
 ## Reddit (active in 2026)
 
 | Subreddit | Size / activity | Best for | Notes |

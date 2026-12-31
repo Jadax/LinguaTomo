@@ -328,8 +328,29 @@ First IndieAppCircle test feedback arrived from Amy. She could not open the app 
 - **Site pricing wording**: base prices before tax, Google Play shows the local price including applicable tax, in the table and FAQ; updated astraiva.app/apps/linguatomo.html (site commit `29e8527`) and `tool/build_site_pages.py`.
 - **Comms log**: EOSEN reply and Amy IndieAppCircle reply added to `C:\Users\Tushant\Documents\Astraiva\comms-log.csv`.
 
+## IndieAppCircle check, QuietCabinStudio feedback and 1.20.4 (31 December)
+
+- **IndieAppCircle status**:
+  - LinguaTomo: #112 of 466 (feed page 6, top 25%), 9 members saw it in 30 days, 3 page visits, 2 tests, 2 approved. First test from Amy (listing link/emoji feedback) and second from QuietCabinStudio (layout and feel feedback).
+  - Shared account: 82 credits, 10 pending, 4 tests given (2 approved, 2 awaiting owner approval, 0 rejected). Tests given: Postfolio, Random Archive, MercyDeck and the IndieAppCircle onboarding test. Credits are healthy (enough for 16 tests at 5), so no urgent need to test more; testing one occasionally keeps the exchange fair.
+  - QuietCabinStudio's LinguaTomo feedback: liked the feel; asked for the Continue learning button without scrolling, more space between "Tap the speaker to hear it" and "Got it", a tap animation on the speaker and optional cozy animations. It was approved and replied to on the shared account (the first reply was accidentally written for Silvae and corrected by the Silvae chat).
+- **Fixes shipped in 1.20.4+50** (submitted to Play Production, full rollout, in review; web deployed as `2ff1f17`; source commit `d5a1ec7`):
+  - Continue learning card moved directly under the daily goal, above the Nest artwork, so the main action is on the first screen.
+  - Press bounce added to the big speaker circle on word intro and quiz.
+  - Fixed 24px gap after the first-lesson speaker tip before Got it.
+  - New widget test `test/dashboard_primary_action_test.dart` keeps Continue learning on the first screen at 390x844. 83 tests pass, analyzer clean, `tool/verify.ps1` passed.
+  - Release notes: "Continue learning now sits at the top of the Nest so you can start your next lesson without scrolling. The speaker button bounces when tapped, and the first-lesson tip has more breathing room."
+- **More tester platforms found and used** (details in `marketing/tester-communities-2026-12-30.md`):
+  - AppTesters.io: LinguaTomo listed under the same account: https://app.apptesters.io/apps/23-linguatomo, live and taking tests at #2 of 7 (feed page 1, top 29%), 5 credits per test, Web + Android, Education. SnapSquish stays #3.
+  - Makers Wall: published https://makerswall.io/projects/dd8672b7-a6a5-4ca0-9016-92ebd496264a, on hold until we send one test report (about 20 min); first test pays 40 credits and opens LinguaTomo at the top for 3 days.
+  - AppSwap: LinguaTomo request under review (Web), id 71: https://appswap.net/request/queued?id=71. 1 welcome credit used; email to astraiva.apps@gmail.com when approved.
+  - TestMyBuild: account created (handle astraiva), LinguaTomo draft saved: https://testmybuild.app/apps/0138a52e-7117-4f06-8d47-4198c9ae0696. Listing needs 10 credits earned by testing apps; paid skip not used.
+  - Also reviewed and catalogued: TestTheBuild, TesterBuddy, TestSwap.dev, tswap.app, OnOut, AndroidTester.io, the free launch/directory list from `jansytzeh/awesome-free-app-launch-places`, `ad-o-matic/indie-app-directory`, r/IndieAppSwap and r/IndieAppSynergy. Skipped review-swap sites (TesterSwap, OnTopRank, RankTopApp), iOS-only Raizy, and closed-test-only groups for this live app.
+
 ## Still pending
 
+- Makers Wall: test one project (about 20 min) to open LinguaTomo to testers; AppSwap: wait for review and then a test match; TestMyBuild: earn 10 credits by testing and finish the LinguaTomo draft.
+- Try TestTheBuild, TesterBuddy, TestSwap.dev and tswap.app next; work through the free launch directories and submit to `ad-o-matic/indie-app-directory`.
 - Reply to comments on both Reddit posts and the Anoncracy thread; check they stay live.
 - After release 49 (1.20.3) is live, add the GitHub release and swap the 02_words phone screenshot in Play Console (new asset dated 31 Dec is in the asset library).
 - Check the App Store / Play review result for 1.20.3 and the description change.
