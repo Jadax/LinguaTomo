@@ -48,10 +48,17 @@ parity even though Apple signing and device distribution require Xcode on macOS.
 
 ## Release verification
 
+Version 1.20.4, build 50 (31 December 2026) moves the Continue learning card to
+the top of the Nest so it is visible on the first screen without scrolling,
+adds breathing room between the first-lesson tip and Got it, and gives the big
+speaker circle a short press bounce. A widget test pins the first-screen
+Continue button (`test/dashboard_primary_action_test.dart`). Local analysis is
+clean and all 83 automated tests pass.
+
 Version 1.20.3, build 49 (31 December 2026) removed emoji glyphs from the
 presentation layer in favour of Material icons and added an automated guard
-(`test/emoji_policy_test.dart`). Local analysis is clean, all 82 automated
-tests pass, and the Android 16 (API 36) integration smoke test passes.
+(`test/emoji_policy_test.dart`). Local analysis was clean, all 82 automated
+tests passed, and the Android 16 (API 36) integration smoke test passed.
 
 Version 1.20.2, build 48 passed local analysis and all 81 automated tests. The
 grammar corpus audit and regression guards added in that release:

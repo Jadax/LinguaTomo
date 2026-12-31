@@ -123,7 +123,9 @@ class DashboardView extends ConsumerWidget {
           ),
           const SizedBox(height: 14),
           _DailyXpGoal(wordProgress: wordProgress),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
+          _ContinueLearningCard(wordProgress: wordProgress),
+          const SizedBox(height: 12),
           _NestRoom(
             progress: progress,
             environment: environment,
@@ -140,8 +142,6 @@ class DashboardView extends ConsumerWidget {
           _TrophyShelf(unlocked: unlockedTrophies, total: trophies.length),
           const SizedBox(height: 10),
           const _NextAchievementCard(),
-          const SizedBox(height: 14),
-          _ContinueLearningCard(wordProgress: wordProgress),
           const SizedBox(height: 12),
           if (wordProgress.wordsLearned > 0) ...[
             _WordGardenSummary(wordProgress: wordProgress),

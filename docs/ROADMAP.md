@@ -4,7 +4,16 @@ Stability and pedagogical correctness outrank feature count. A feature is not
 complete until its content rights, accessibility, persistence and tests are
 defined.
 
-## Current version: 1.20.3 (build 49)
+## Current version: 1.20.4 (build 50)
+
+## 1.20.4: first-screen Continue and audio feedback (completed)
+
+- Moved Continue learning directly under the daily goal so the main action is
+  visible without scrolling past the Nest artwork (tester feedback from
+  QuietCabinStudio on IndieAppCircle).
+- Added a press bounce to the big speaker circle on the word intro and quiz.
+- Added breathing room between the first-lesson tip and the Got it button.
+- Added a 390x844 widget test that keeps Continue learning on the first screen.
 
 ## 1.20.3: consistent icon language (completed)
 

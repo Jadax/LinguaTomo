@@ -548,7 +548,7 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
         children: [
           const Spacer(flex: 2),
           Center(
-            child: GestureDetector(
+            child: _SoundTap(
               onTap: () => _speech.speakJapanese(word.japanese),
               child: Container(
                 width: 160,
@@ -626,6 +626,7 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
           if (_isFirstLesson) ...[
             const SizedBox(height: 16),
             _TutorialBubble(text: 'Tap the speaker to hear it!'),
+            const SizedBox(height: 24),
           ],
           const Spacer(flex: 3),
           Padding(
@@ -660,7 +661,7 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
         children: [
           const SizedBox(height: 20),
           Center(
-            child: GestureDetector(
+            child: _SoundTap(
               onTap: () => _speech.speakJapanese(word.japanese),
               child: Container(
                 width: 120,
@@ -1420,4 +1421,42 @@ class _ContextSentence extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Gives the big speaker circle a small press bounce so taps feel responsive.
+class _SoundTap extends StatefulWidget {
+  const _SoundTap({required this.onTap, required this.child});
+  final VoidCallback onTap;
+  final Widget child;
+
+  @override
+  State<_SoundTap> createState() => _SoundTapState();
+}
+
+class _SoundTapState extends State<_SoundTap>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 180),
+    lowerBound: 0.88,
+    upperBound: 1.0,
+    value: 1.0,
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _handleTap() {
+    _controller.forward(from: 0.88);
+    widget.onTap();
+  }
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: _handleTap,
+    child: ScaleTransition(scale: _controller, child: widget.child),
+  );
 }
