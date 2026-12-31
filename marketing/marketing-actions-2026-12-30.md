@@ -287,9 +287,31 @@ Not uploaded today. The upload script `D:\Dev\Monetization Project\youtube_api.p
 - Filled the IndieAppCircle discoverability page to 8 of 8: Education + Freemium, three key features, two use cases, alternatives (Duolingo, Anki, WaniKani), three FAQs (who it is for, account needed, data safety) and a 356-character summary for AI assistants. Links are rejected in FAQ answers, and auto-answered questions (Is LinguaTomo free?) cannot be added; those were left to the automatic answers.
 - This listing is now a tester channel alongside the Reddit tester posts and direct codes. Testing other IndieAppCircle apps is what funds the credits that keep the listing live, so keep the balance at 10 credits or more.
 
+## IndieAppCircle tester feedback: web link and emoji cleanup (31 December)
+
+First IndieAppCircle test feedback arrived from Amy. She could not open the app because the listing only linked Google Play and no web link, found the course path unclear and said emoji throughout the app made it feel lower quality. Actions:
+
+- **Listing fixed on IndieAppCircle**:
+  - App link is now https://astraiva.app/apps/linguatomo.html so the Visit button opens a page with both "Get it on Google Play" and "Try the web app" (https://jadax.github.io/LinguaTomo-Web/). Google Play testers are one tap away and web testers can open the app without installing.
+  - Description rewritten with the course path (start with hiragana and katakana, then 1,575 words, 241 curated kanji and 828 grammar points from N5 to N1) and the source (grammar library adapted from the open Hanabira collection, CC BY-SA, credited in the app).
+  - Testing instructions updated with both links. The description URLs show as plain text on the public page, so the Visit button is the reliable route.
+- **Tester response**: approved and paid 5 credits, replied on the feedback page with the web link, the course summary and what changed. Grew the shared account to Verified Tester (balance after approving was 85 credits).
+- **App 1.20.3+49 (submitted to Play Production, full rollout, in review)**: removed emoji glyphs from every view and widget and replaced them with Material icons:
+  - word categories, difficulty tiers, growth stages, weekly challenges, achievements, trophies, missions, postcards, seasonal stories, festival calendar, conversations, Memory Garden chips, rank markers, Nest memories and Leo pose badges
+  - word lesson intro uses the category icon; the quiz uses a speaker icon and reveals the category icon only after answering (listening mode still hides it until the answer)
+  - Passport share text and account credit line no longer include symbols
+  - small UI fixes: curly-brace lint in account and photo quota
+  - tests: updated the listening quiz test, added `test/emoji_policy_test.dart` so emoji cannot return to `lib/views` or `lib/widgets` unnoticed (82 tests total, all pass, analyzer clean, Android 16 smoke flow passes)
+  - refreshed `store/screens/quiz.png` and `store/marketing/02_words.png` from the debug build; the new 02 screenshot is uploaded to the Play asset library (31 Dec) and still needs selecting in the phone screenshots list on the next listing edit.
+- **Web app deployed**: rebuilt with `tool/verify.ps1` and pushed `Jadax/LinguaTomo-Web` commit `359955d` (deploy of source `dcbc6ce`).
+- **Play submission**: release notes "<en-GB>Lessons, rewards, postcards, stories and the Passport now use simple consistent icons instead of emoji. Your progress and lessons are unchanged.</en-GB>" submitted with release 49 (1.20.3); quick checks were running at submission.
+- **Cause and guard**: the listing was checked only from the owner side, not opened as a web visitor clicking Visit; the visual pass checked tests and copy but not glyph quality. Before calling a tester listing ready: open it logged out or in a fresh tab, click Visit on desktop and phone widths, and scan screenshots for emoji.
+
 ## Still pending
 
 - Reply to comments on both Reddit posts and the Anoncracy thread; check they stay live.
+- After release 49 (1.20.3) is live, add the GitHub release and swap the 02_words phone screenshot in Play Console (new asset dated 31 Dec is in the asset library).
+- Check the App Store / Play review result for 1.20.3 and the description change.
 - Check `tool/reddit_bot.py --status` and `marketing/reddit-bot/bot.log` daily for follow-ups and failed sends. Reply by hand to tester follow-ups and log anything they report in `C:\Users\Tushant\Documents\Astraiva\feedback-log.md`.
 - Up to 50 testers can be offered lifetime codes; codes work from 31 December 2026 to 28 February 2027. Hand-outs are tracked automatically in `marketing/reddit-bot/ledger.csv` (private).
 - Re-auth YouTube and upload `marketing/demo/kana_ki_16s.mp4` plus a demo Short; add links to Play, Product Hunt and the site.
