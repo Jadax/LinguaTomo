@@ -342,6 +342,7 @@ First IndieAppCircle test feedback arrived from Amy. She could not open the app 
   - Release notes: "Continue learning now sits at the top of the Nest so you can start your next lesson without scrolling. The speaker button bounces when tapped, and the first-lesson tip has more breathing room."
 - **More tester platforms found and used** (details in `marketing/tester-communities-2026-12-30.md`):
   - AppTesters.io: LinguaTomo listed under the same account: https://app.apptesters.io/apps/23-linguatomo, live and taking tests at #2 of 7 (feed page 1, top 29%), 5 credits per test, Web + Android, Education. SnapSquish stays #3.
+  - BetaLoop: LinguaTomo launched on the same account: https://www.betaloop.app/products/c2bd97c8-81d0-496e-a61e-8474dc99a224, live, Web, Education, 5 testers wanted. Tagline, What to try and About verified on the public page.
   - Makers Wall: published https://makerswall.io/projects/dd8672b7-a6a5-4ca0-9016-92ebd496264a, on hold until we send one test report (about 20 min); first test pays 40 credits and opens LinguaTomo at the top for 3 days.
   - AppSwap: LinguaTomo request under review (Web), id 71: https://appswap.net/request/queued?id=71. 1 welcome credit used; email to astraiva.apps@gmail.com when approved.
   - TestMyBuild: account created (handle astraiva), LinguaTomo draft saved: https://testmybuild.app/apps/0138a52e-7117-4f06-8d47-4198c9ae0696. Listing needs 10 credits earned by testing apps; paid skip not used.

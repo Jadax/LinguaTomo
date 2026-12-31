@@ -17,6 +17,14 @@
 | Play promo codes | https://play.google.com/console/u/6/developers/7858612360490046837/app/4972316353536891816/promotions | 50 lifetime codes for `linguatomo_plus_lifetime`, window 31 Dec 2026 09:00 (was 10:51) to 28 Feb 2027, redeemed count (0/50 at start). Codes activate on the schedule set in Play Console |
 | EOSEN | https://eosen.vercel.app/creation/creation-d7b7b5b7-1c68-4aad-b21a-d18db3f063dd | Replies, comments or invites |
 
+Additional LinguaTomo listings to check each run (shared Astraiva accounts, see `Documents/Astraiva/accounts.md`):
+
+- AppTesters.io: https://app.apptesters.io/my-apps and https://app.apptesters.io/apps/23-linguatomo (Feedback received, Chat, tests given).
+- BetaLoop: https://www.betaloop.app/products/c2bd97c8-81d0-496e-a61e-8474dc99a224 and the account inbox/feedback.
+- Makers Wall: https://makerswall.io/projects/dd8672b7-a6a5-4ca0-9016-92ebd496264a (reports, testers, My tests).
+- AppSwap: https://appswap.net/dashboard (requests, chats, feedback).
+- TestMyBuild: https://testmybuild.app/apps/0138a52e-7117-4f06-8d47-4198c9ae0696 (draft; finish and submit once 10 credits are earned by testing).
+
 Tester and reader feedback is the priority. Log it, fix what is real, then check related screens, copy, tests, pricing and store facts for knock-on effects before calling it done.
 
 ## Weekly store and pricing check (Mondays)

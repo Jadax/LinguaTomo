@@ -23,6 +23,8 @@ All three point to `docs/TESTER-GUIDE.md` and offer lifetime test codes by comme
 
 - **AppTesters.io** (same shared account as SnapSquish): https://app.apptesters.io/apps/23-linguatomo
   - Free credit exchange, 5 credits per test, 5 min, Web + Android, Education. Live and taking tests at #2 of 7 (feed page 1, top 29%). 31 testers on the platform. 5 welcome credits shared across the account, so testing an app there is needed to fund more tests.
+- **BetaLoop** (same shared account as SnapSquish): https://www.betaloop.app/products/c2bd97c8-81d0-496e-a61e-8474dc99a224
+  - Free testing exchange, launched live 31 Dec 2026: Web, Education, 5 testers wanted, 0/5 testers. A test sends three short answers and a screenshot; private. Free launch slot used; test one app while waiting to fill seats.
 - **Makers Wall**: https://makerswall.io/projects/dd8672b7-a6a5-4ca0-9016-92ebd496264a
   - Free written-report exchange, 20 credits per report, 7-day window, Web + Android, tags: bug hunting, UI/UX, onboarding, general feedback. Project is on the wall on hold until we test one project (about 20 min). The first test pays 40 credits (first-tester bonus) and opens LinguaTomo at the top of Open for 3 days if the report is sent within 24 hours.
 - **AppSwap**: https://appswap.net/request/queued?id=71
