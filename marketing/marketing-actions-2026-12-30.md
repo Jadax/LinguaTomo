@@ -318,7 +318,7 @@ First IndieAppCircle test feedback arrived from Amy. She could not open the app 
   - Anoncracy: 0 comments, 0 messages; notifications are upvotes only.
   - Gmail: replied to Taeheon (EOSEN) thanking him; publishing was smooth and I'll share the kana trainer once it has its own page.
   - GitHub: 0 open issues. Play reviews: 0.
-  - Promo codes: 0/50 redeemed. Promotion still shows Scheduled after moving the start to 09:00 SAST; the original start was 10:51 SAST, so activation is expected then. Bot templates updated from "try again tomorrow, the batch opens on 31 Dec" to "wait a little and try again, the batch opens on 31 Dec", and `marketing/promo-codes/README.md` now gives the 10:51 SAST activation time.
+  - Promo codes: **Live** at 17:17 SAST on 31 Dec, 0/50 redeemed, window 31 Dec to 28 Feb 2027. Bot templates updated from "try again tomorrow, the batch opens on 31 Dec" to "wait a little and try again, the batch opens on 31 Dec", and `marketing/promo-codes/README.md` gives the 10:51 SAST activation time.
 - **Release 49 (1.20.3) is live**: Play production shows Active latest release 49 (1.20.3), 178 countries/regions. Play also notified "App update published".
 - **Pricing verified in Play Console**:
   - Subscription `linguatomo_plus`: base plans `monthly` and `yearly` are Active in 175 countries each; offer `free-trial` is Active in 175 countries, new customers only, never had this subscription, 7-day free trial phase, no end date.
@@ -334,7 +334,7 @@ First IndieAppCircle test feedback arrived from Amy. She could not open the app 
   - LinguaTomo: #112 of 466 (feed page 6, top 25%), 9 members saw it in 30 days, 3 page visits, 2 tests, 2 approved. First test from Amy (listing link/emoji feedback) and second from QuietCabinStudio (layout and feel feedback).
   - Shared account: 82 credits, 10 pending, 4 tests given (2 approved, 2 awaiting owner approval, 0 rejected). Tests given: Postfolio, Random Archive, MercyDeck and the IndieAppCircle onboarding test. Credits are healthy (enough for 16 tests at 5), so no urgent need to test more; testing one occasionally keeps the exchange fair.
   - QuietCabinStudio's LinguaTomo feedback: liked the feel; asked for the Continue learning button without scrolling, more space between "Tap the speaker to hear it" and "Got it", a tap animation on the speaker and optional cozy animations. It was approved and replied to on the shared account (the first reply was accidentally written for Silvae and corrected by the Silvae chat).
-- **Fixes shipped in 1.20.4+50** (submitted to Play Production, full rollout, in review; web deployed as `2ff1f17`; source commit `d5a1ec7`):
+- **Fixes shipped in 1.20.4+50** (submitted to Play Production, full rollout, in review at 17:17 SAST; web deployed as `2ff1f17`; source commit `d5a1ec7`):
   - Continue learning card moved directly under the daily goal, above the Nest artwork, so the main action is on the first screen.
   - Press bounce added to the big speaker circle on word intro and quiz.
   - Fixed 24px gap after the first-lesson speaker tip before Got it.
