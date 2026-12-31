@@ -13,7 +13,7 @@ The batch file, the ledger and the bot state are private and ignored by git. Nev
 - Offer them in plain words where the community allows it: "I have some free lifetime Plus codes for people who want to test it and share honest feedback. Comment or send me a DM. No review or post needed."
 - One code per person. Send by Reddit chat or DM, never in a public comment.
 - Codes are for testing. Never ask for a review, rating, upvote or post, and never trade a code for one.
-- Codes start working on 31 December 2026. If someone redeems earlier, Play may say it is not valid yet; ask them to try again tomorrow.
+- Codes start working on 31 December 2026 at 10:51 SAST. If someone redeems earlier, Play says it is not valid yet; ask them to wait a little and try again after 10:51 SAST. Play Console showed the promotion as Scheduled at 10:00 SAST.
 - The Reddit account `u/jadax` is shared by three apps. A DM only counts as a LinguaTomo request when it mentions LinguaTomo or Japanese learning (hiragana, katakana, kanji, JLPT, kana, grammar, lessons, vocabulary, Snap & Grade). "No code needed" replies and messages about Silvae or SnapSquish are ignored.
 
 ## Reddit bot: `tool/reddit_bot.py`

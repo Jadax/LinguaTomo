@@ -319,7 +319,7 @@ def comment_dm(username: str, subreddit: str, code: str) -> str:
         f"redeem it at play.google.com/redeem (or Play Store > profile pic > Payments & subscriptions > Redeem code). "
         f"just use the Google account you have on Play. it turns on unlimited Snap & Grade photo checks and cloud backup.\n\n"
         f"it's a test code, so no review needed. if something breaks or feels off, reply here and tell me. "
-        f"if Play says it isn't active yet, try again tomorrow, the batch opens on 31 Dec."
+        f"if Play says it isn't active yet, wait a little and try again, the batch opens on 31 Dec."
     )
 
 
@@ -330,7 +330,7 @@ def request_reply(username: str, code: str) -> str:
         f"redeem at play.google.com/redeem (or Play Store > profile pic > Payments & subscriptions > Redeem code). "
         f"use the Google account you have on Play. it turns on unlimited Snap & Grade photo checks and cloud backup.\n\n"
         f"it's for testing, so no review needed. if anything breaks or feels weird, just reply here and tell me what happened. "
-        f"if Play says it isn't active yet, try again tomorrow, the batch opens on 31 Dec."
+        f"if Play says it isn't active yet, wait a little and try again, the batch opens on 31 Dec."
     )
 
 

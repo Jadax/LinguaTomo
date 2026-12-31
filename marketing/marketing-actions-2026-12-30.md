@@ -307,6 +307,27 @@ First IndieAppCircle test feedback arrived from Amy. She could not open the app 
 - **Play submission**: release notes "<en-GB>Lessons, rewards, postcards, stories and the Passport now use simple consistent icons instead of emoji. Your progress and lessons are unchanged.</en-GB>" submitted with release 49 (1.20.3); quick checks were running at submission.
 - **Cause and guard**: the listing was checked only from the owner side, not opened as a web visitor clicking Visit; the visual pass checked tests and copy but not glyph quality. Before calling a tester listing ready: open it logged out or in a fresh tab, click Visit on desktop and phone widths, and scan screenshots for emoji.
 
+## Comms automation, pricing check and 31 Dec morning sweep
+
+- **Automation updated**: "LinguaTomo comms check (10:00 and 18:00)" (id `aut_2c8319feb001h3uTpdXi0ejn0M`) now runs twice daily at 10:00 and 18:00 Africa/Johannesburg (cron `0 10,18 * * *`). The prompt lists every channel: five Reddit posts, Reddit bot/chat/ledger, IndieAppCircle feedback and listing comments, Anoncracy post/messages/inbox, Gmail label and inbox, GitHub issues, Play reviews and promo codes, and EOSEN. It requires voice rules, feedback logging, fixes with knock-on checks, repo commits and no public codes. Runbook updated (`marketing/comms-runbook.md`).
+- **Play email notifications on**: enabled for astraiva.apps@gmail.com on Testing feedback and all App reviews (1 to 5 stars and updated reviews). They were all off before.
+- **Morning sweep 31 Dec**:
+  - Reddit posts (r/SideProject, r/IMadeThis, r/TestMyApp, r/betatests, r/alphaandbetausers): no new comments, questions or code asks. r/betatests has only the AutoModerator comment; r/IMadeThis has the previous tester thread and reply.
+  - Reddit bot: 50 codes, 0 sent, 0 new requests. Task running every 10 minutes, last run 09:52.
+  - IndieAppCircle: LinguaTomo feedback from Amy already approved and replied; no new feedback, comments or feature requests. Shared balance 92 credits, 10 pending.
+  - Anoncracy: 0 comments, 0 messages; notifications are upvotes only.
+  - Gmail: replied to Taeheon (EOSEN) thanking him; publishing was smooth and I'll share the kana trainer once it has its own page.
+  - GitHub: 0 open issues. Play reviews: 0.
+  - Promo codes: 0/50 redeemed. Promotion still shows Scheduled after moving the start to 09:00 SAST; the original start was 10:51 SAST, so activation is expected then. Bot templates updated from "try again tomorrow, the batch opens on 31 Dec" to "wait a little and try again, the batch opens on 31 Dec", and `marketing/promo-codes/README.md` now gives the 10:51 SAST activation time.
+- **Release 49 (1.20.3) is live**: Play production shows Active latest release 49 (1.20.3), 178 countries/regions. Play also notified "App update published".
+- **Pricing verified in Play Console**:
+  - Subscription `linguatomo_plus`: base plans `monthly` and `yearly` are Active in 175 countries each; offer `free-trial` is Active in 175 countries, new customers only, never had this subscription, 7-day free trial phase, no end date.
+  - One-time product `linguatomo_plus_lifetime`: purchase option `lifetime` is Active (Buy) in 174 countries/regions.
+  - Local prices match the planned base prices before tax: France EUR 4.79/month (20% VAT), EUR 29.99/year, EUR 59.99 lifetime; US USD 4.29, 26.99, 54.99; UK GBP 3.99, 24.99, 49.99; South Africa ZAR 86.99, 539.99, 1,099.99. These equal EUR 3.99 / 24.99 / 49.99 before local tax, which Google Play shows tax-inclusive at checkout.
+  - Product IDs in `lib/config/monetization_config.dart` match Play (`linguatomo_plus`, `monthly`, `yearly`, `free-trial`, `linguatomo_plus_lifetime`). The Plus page reads prices from the store and shows no hardcoded numbers.
+- **Site pricing wording**: base prices before tax, Google Play shows the local price including applicable tax, in the table and FAQ; updated astraiva.app/apps/linguatomo.html (site commit `29e8527`) and `tool/build_site_pages.py`.
+- **Comms log**: EOSEN reply and Amy IndieAppCircle reply added to `C:\Users\Tushant\Documents\Astraiva\comms-log.csv`.
+
 ## Still pending
 
 - Reply to comments on both Reddit posts and the Anoncracy thread; check they stay live.

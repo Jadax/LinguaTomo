@@ -2,18 +2,28 @@
 
 **Purpose:** keep replies to testers, readers and communities warm, short and human. No em dashes. No AI filler words. No over-explaining. Say what is fixed and what is next. Never ask for reviews or ratings in exchange for a code.
 
-## Where to check (daily, 10 minutes)
+## Where to check (twice a day, 10:00 and 18:00 SAST, about 10 minutes)
 
 | Channel | Where | What to look for |
 |---|---|---|
-| Reddit posts | https://www.reddit.com/r/SideProject/comments/1yx7gyi/linguatomo_a_warm_offline_japanese_learning_app/ and https://www.reddit.com/r/IMadeThis/comments/1yx7h85/i_made_a_free_adfree_japanese_learning_app_with_a/ | New comments, questions, bug reports, code asks |
-| Reddit chat | `python tool/reddit_bot.py --status` and `marketing/reddit-bot/bot.log` (tail) | Follow-ups logged as "Follow-up (no auto reply)" and chat messages left for manual review |
-| Anoncracy | https://anoncracy.com/a/indiedev/comments/fw/three_lessons_in_linguatomo_which_one_would_you_review_first and https://anoncracy.com/messages and the notification bell | Replies to the post, new DMs, upvotes (no reply needed for upvotes) |
-| Gmail | https://mail.google.com/mail/u/6/#inbox, label `App/LinguaTomo` on astraiva.apps@gmail.com | Tester emails, platform invites, contact form messages about LinguaTomo |
+| Reddit launch posts | https://www.reddit.com/r/SideProject/comments/1yx7gyi/linguatomo_a_warm_offline_japanese_learning_app/ and https://www.reddit.com/r/IMadeThis/comments/1yx7h85/i_made_a_free_adfree_japanese_learning_app_with_a/ | New comments, questions, bug reports, code asks |
+| Reddit tester posts | https://www.reddit.com/r/TestMyApp/comments/1yxhvzm/looking_for_testers_linguatomo_japanese_learning/ , https://www.reddit.com/r/betatests/comments/1yxhx4h/testers_wanted_linguatomo_a_calm_japanese/ and https://www.reddit.com/r/alphaandbetausers/comments/1yxhxw1/android_beta_linguatomo_a_calm_japanese_learning/ | Tester questions, feedback, code asks (old.reddit works well) |
+| Reddit chat and codes | `python tool/reddit_bot.py --status`, `--dry-run` and `marketing/reddit-bot/bot.log` + `ledger.csv` (tail) | Codes sent, follow-ups, messages left for manual review. The bot sends one code per person by chat; never post a code in public |
+| IndieAppCircle | https://www.indieappcircle.com (Feedback received, LinguaTomo listing comments), listing https://www.indieappcircle.com/apps/j57582aqfqxnx7pr530qrqfp2x8n2m14 | New tester feedback, comments, replies. Approve genuine LinguaTomo feedback only when the shared credit balance keeps a 10 credit buffer (see `accounts.md` in Documents/Astraiva) |
+| Anoncracy | https://anoncracy.com/a/indiedev/comments/fw/three_lessons_in_linguatomo_which_one_would_you_review_first , https://anoncracy.com/messages and https://anoncracy.com/inbox | Replies to the post, new DMs, upvotes (no reply needed for upvotes) |
+| Gmail | https://mail.google.com/mail/u/6/ label `App/LinguaTomo` and new inbox threads mentioning LinguaTomo, on astraiva.apps@gmail.com | Tester emails, platform invites, contact form messages, Play review and testing feedback notifications (now emailed) |
 | GitHub | https://github.com/Jadax/LinguaTomo/issues | Bug reports and grammar corrections |
 | Google Play reviews | https://play.google.com/console/u/6/developers/7858612360490046837/app/4972316353536891816/user-feedback/reviews | New ratings and written reviews |
+| Play promo codes | https://play.google.com/console/u/6/developers/7858612360490046837/app/4972316353536891816/promotions | 50 lifetime codes for `linguatomo_plus_lifetime`, window 31 Dec 2026 09:00 (was 10:51) to 28 Feb 2027, redeemed count (0/50 at start). Codes activate on the schedule set in Play Console |
+| EOSEN | https://eosen.vercel.app/creation/creation-d7b7b5b7-1c68-4aad-b21a-d18db3f063dd | Replies, comments or invites |
 
-Also check the EOSEN listing comments or messages if they appear: https://eosen.vercel.app/creation/creation-d7b7b5b7-1c68-4aad-b21a-d18db3f063dd
+Tester and reader feedback is the priority. Log it, fix what is real, then check related screens, copy, tests, pricing and store facts for knock-on effects before calling it done.
+
+## Weekly store and pricing check (Mondays)
+
+- Play Console products: `linguatomo_plus` has active base plans `monthly`, `yearly` and active offer `free-trial` (7 days) on yearly; `linguatomo_plus_lifetime` is active. Prices in Play Console should match the site (EUR 3.99 monthly, EUR 24.99 yearly, EUR 49.99 lifetime; Play shows local tax-inclusive prices).
+- Confirm the site table and FAQ on astraiva.app/apps/linguatomo.html still match, and that the app Plus page loads store prices from Google Play rather than hardcoded numbers.
+- Check the Play release status and promo code redemptions.
 
 ## Voice rules
 
@@ -51,4 +61,6 @@ Also check the EOSEN listing comments or messages if they appear: https://eosen.
 
 ## Automation
 
-An OpenCode automation named "LinguaTomo daily comms check" runs this sweep every morning at 10:00 Africa/Johannesburg. It only reads and replies to real people; it does not send codes (the Reddit bot does that).
+- An OpenCode automation named "LinguaTomo comms check (10:00 and 18:00)" runs this sweep twice a day at 10:00 and 18:00 Africa/Johannesburg. It reads the channels above, replies to real people, logs feedback and conversations, and commits any repo doc or fix changes. It does not send promo codes; the Reddit bot delivers one code per person by chat.
+- The Windows task "LinguaTomo Reddit Code Bot" runs `tool/reddit_bot.py --send` every 10 minutes so a code ask gets a quick reply. It keeps its own ledger and state in `marketing/reddit-bot/` (private).
+- Google Play email notifications are on for Testing feedback and all App reviews (1 to 5 star and updated reviews) to astraiva.apps@gmail.com.

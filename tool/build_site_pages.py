@@ -260,7 +260,7 @@ def build_product() -> None:
     desc = "LinguaTomo is a warm, offline-first Japanese learning app with 1,500+ words, hiragana, katakana and kanji writing practice, 828 grammar points and FSRS spaced repetition. Free core course, no ads, no tracking; optional Plus."
     faqs = [
         ("Is LinguaTomo free?", "Yes. The full core course is free: 1,575 words across five tiers, hiragana, katakana, 241 curated kanji, 828 grammar points, writing studio, spaced repetition, lessons, weekly challenges, achievements, the Nest, postcards and seasonal stories. There are no ads and no tracking SDKs. Optional LinguaTomo Plus adds unlimited Snap &amp; Grade photo checks, cloud backup and sync, and a supporter badge. Free learners get 3 photo checks a day."),
-        ("What does LinguaTomo Plus cost?", "Plus is available as a yearly plan at EUR 24.99 with a 7-day free trial for new customers, a monthly plan at EUR 3.99, or a one-time lifetime purchase at EUR 49.99. Google Play shows the exact price in your local currency. You can cancel a subscription any time in Google Play."),
+        ("What does LinguaTomo Plus cost?", "Plus is available as a yearly plan at EUR 24.99 with a 7-day free trial for new customers, a monthly plan at EUR 3.99, or a one-time lifetime purchase at EUR 49.99. These are base prices before tax. Google Play shows the exact price in your local currency, including applicable tax, before you confirm. You can cancel a subscription any time in Google Play."),
         ("Does LinguaTomo work offline?", "Yes. The whole core course, including lessons, writing practice and spaced repetition, runs on your device without an internet connection. Only the optional account and playback of text-to-speech voices that are not installed on the device need the network, and Plus cloud sync needs the internet when it runs."),
         ("Does LinguaTomo use native-speaker audio?", "Not yet. Pronunciation uses your device's Japanese text-to-speech voice, which varies by phone and browser. Native-speaker recordings are planned. Every word also shows romaji and a context sentence, so a silent voice never blocks a lesson."),
         ("Is my learning data private?", "Yes. Progress lives on your device. There are no advertising or analytics SDKs. An account is optional, used only for Plus backup and sync. Deleting your cloud data is available in the app under Account &amp; Sync."),
@@ -388,7 +388,7 @@ def build_product() -> None:
               <tr><td>Snap &amp; Grade photo handwriting check</td><td>3 a day</td><td>Unlimited</td></tr>
               <tr><td>Cloud backup and sync across devices (optional account)</td><td>No</td><td>Yes</td></tr>
               <tr><td>Plus supporter badge on your Passport</td><td>No</td><td>Yes</td></tr>
-              <tr><td>Price</td><td>EUR 0</td><td>EUR 24.99 a year with a 7-day free trial for new customers, EUR 3.99 a month, or EUR 49.99 once. Local price in Google Play.</td></tr>
+              <tr><td>Price</td><td>EUR 0</td><td>EUR 24.99 a year with a 7-day free trial for new customers, EUR 3.99 a month, or EUR 49.99 once. Base prices before tax; Google Play shows your local price including applicable tax before you pay.</td></tr>
             </tbody>
           </table>
           <p>
