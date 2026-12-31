@@ -33,6 +33,10 @@ Tester and reader feedback is the priority. Log it, fix what is real, then check
 - Confirm the site table and FAQ on astraiva.app/apps/linguatomo.html still match, and that the app Plus page loads store prices from Google Play rather than hardcoded numbers.
 - Check the Play release status and promo code redemptions.
 
+## Account rule
+
+Always use the company email astraiva.apps@gmail.com and the company profile on every platform, signup, reply and browser session. Never use sharma.tushant@gmail.com or the personal Gmail. Before submitting a form or OAuth consent, check which Google account is selected in the account chooser. Avoid "Continue with GitHub" for new company signups unless the GitHub account primary email is a company address; it pulled the personal email into AppSwap (now being merged into the company account by support).
+
 ## Voice rules
 
 - Write like a real person typing on their phone. Warm, calm, cheerful.
