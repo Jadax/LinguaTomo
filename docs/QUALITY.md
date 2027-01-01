@@ -48,6 +48,22 @@ parity even though Apple signing and device distribution require Xcode on macOS.
 
 ## Release verification
 
+Version 1.20.6, build 52 (1 January 2027) adds the guided Japan Exam Path,
+speaking practice and research-based beginner updates:
+
+- 7-checkpoint Exam Path with stored goal, kana quiz passes, speaking practice
+  count, writing characters count and best Starter word check score.
+- Dashboard Exam Path card, Learning Hub link and full path view with goal
+  guide, official source links and simple weekly rhythm.
+- Conversation practice view for listen, repeat out loud, self-check; Daily
+  Conversation can also record speaking practice with one 5 XP daily bonus.
+- Passport uses completed Can-Dos only for displayed study stage; placed-out
+  missions do not count as evidence.
+- Can-Do mission translation hidden until checked, plus Hear the phrase audio.
+- Comfort mode turns off the Speed Round countdown.
+- Added `docs/LEARNING_METHOD.md` with exam and learning-science sources.
+- 94 automated tests pass, analyzer clean, `tool/verify.ps1` passed.
+
 Version 1.20.5, build 51 (1 January 2027) fixes the word lesson, daily goal
 and grammar search issues reported by the AppTesters.io web tester:
 

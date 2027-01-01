@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/app_models.dart';
 import '../providers/app_state.dart';
+import '../services/speech_service.dart';
 import '../theme/app_theme.dart';
 
 /// A short, forgiving practice for one real-world Can-Do mission.
@@ -76,15 +77,31 @@ class _CanDoMissionViewState extends ConsumerState<CanDoMissionView> {
                         textAlign: TextAlign.center,
                         style: const TextStyle(color: AppColors.muted),
                       ),
-                      const SizedBox(height: 8),
-                      Text(mission.translation, textAlign: TextAlign.center),
+                      const SizedBox(height: 10),
+                      OutlinedButton.icon(
+                        onPressed: () =>
+                            SpeechService().speakJapanese(mission.phrase),
+                        icon: const Icon(Icons.volume_up_rounded, size: 18),
+                        label: const Text('Hear the phrase'),
+                      ),
+                      // Keep the translation hidden until the learner has
+                      // answered. Showing it above the options gave the answer
+                      // away and turned the mission into a reading copy task.
+                      if (_checked || _complete) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          mission.translation,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                      ],
                     ],
                   ),
                 ),
               ),
               const SizedBox(height: 18),
               const Text(
-                'Choose the best meaning:',
+                'Read it aloud once, then choose the best meaning:',
                 style: TextStyle(fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 8),

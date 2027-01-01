@@ -412,8 +412,7 @@ class LearnerProgress {
     _ => 'Grand Master',
   };
 
-  ProficiencyStage get stage {
-    final count = {...completedMissions, ...placedOutMissions}.length;
+  ProficiencyStage _stageFor(int count) {
     if (count >= 18) return ProficiencyStage.professional;
     if (count >= 14) return ProficiencyStage.connected;
     if (count >= 10) return ProficiencyStage.independent;
@@ -421,6 +420,15 @@ class LearnerProgress {
     if (count >= 2) return ProficiencyStage.firstEncounters;
     return ProficiencyStage.kittenSteps;
   }
+
+  /// Content scope: includes missions placed out at onboarding so a learner
+  /// who starts at a higher tier still gets matching writing and photo targets.
+  ProficiencyStage get stage =>
+      _stageFor({...completedMissions, ...placedOutMissions}.length);
+
+  /// Evidence for the Passport: placed-out missions unlock content but are not
+  /// proof of ability, so they must never lift a displayed study stage.
+  ProficiencyStage get evidenceStage => _stageFor(completedMissions.length);
 }
 
 @immutable

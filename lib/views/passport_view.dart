@@ -27,7 +27,7 @@ class PassportView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(progressProvider);
-    final stage = progress.stage;
+    final stage = progress.evidenceStage;
     final isPlus = ref.watch(membershipProvider).isPlus;
     final unlocked = ref.watch(unlockedAchievementsProvider);
     final styles = unlocked
@@ -157,9 +157,9 @@ class PassportView extends ConsumerWidget {
             children: [
               Expanded(
                 child: _LevelCard(
-                  label: 'JLPT readiness',
+                  label: 'JLPT study target',
                   value: stage.jlpt,
-                  note: 'Knowledge, reading, listening',
+                  note: 'Completed Can-Dos only',
                 ),
               ),
               const SizedBox(width: 9),
@@ -167,7 +167,7 @@ class PassportView extends ConsumerWidget {
                 child: _LevelCard(
                   label: 'CEFR / JF',
                   value: stage.cefr,
-                  note: 'Can-Do performance',
+                  note: 'Evidence-based reference',
                 ),
               ),
               const SizedBox(width: 9),
@@ -175,7 +175,7 @@ class PassportView extends ConsumerWidget {
                 child: _LevelCard(
                   label: 'ILR-oriented',
                   value: stage.ilr,
-                  note: 'Separate functional target',
+                  note: 'Functional target',
                 ),
               ),
             ],
@@ -233,7 +233,7 @@ class PassportView extends ConsumerWidget {
                   SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'JLPT, CEFR, and ILR measure different abilities. These labels are learning targets, not official certificates. Speaking and writing evidence remain separate from JLPT readiness.',
+                      'JLPT, CEFR and ILR measure different abilities. Study targets here come only from completed Can-Dos, not placed-out missions or an official exam. Placed-out missions unlock content but never count as evidence. Speaking and writing stay separate from JLPT readiness.',
                     ),
                   ),
                 ],

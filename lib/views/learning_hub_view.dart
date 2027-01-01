@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/curriculum_data.dart';
@@ -8,6 +8,7 @@ import '../providers/app_state.dart';
 import '../providers/grammar_state.dart';
 import '../providers/word_progress_state.dart';
 import '../theme/app_theme.dart';
+import 'exam_path_view.dart';
 import 'grammar_library_view.dart';
 import 'journey_view.dart';
 import 'kana_grid_view.dart';
@@ -66,7 +67,10 @@ class LearningHubView extends ConsumerWidget {
                   ),
                   const SizedBox(height: 9),
                   LinearProgressIndicator(
-                    value: (wordProgress.wordsLearned / wordBank.length).clamp(0.0, 1.0),
+                    value: (wordProgress.wordsLearned / wordBank.length).clamp(
+                      0.0,
+                      1.0,
+                    ),
                     minHeight: 10,
                   ),
                   const SizedBox(height: 9),
@@ -76,9 +80,7 @@ class LearningHubView extends ConsumerWidget {
                   const SizedBox(height: 12),
                   FilledButton(
                     onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const WordLessonView(),
-                      ),
+                      MaterialPageRoute(builder: (_) => const WordLessonView()),
                     ),
                     child: const Row(
                       mainAxisSize: MainAxisSize.min,
@@ -95,6 +97,15 @@ class LearningHubView extends ConsumerWidget {
           ),
           const SizedBox(height: 14),
           _LearningTile(
+            icon: Icons.flag_rounded,
+            colour: AppColors.bambooMist,
+            title: 'Japan Exam Path',
+            subtitle: 'From zero to your first exam, one clear step at a time',
+            onTap: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const ExamPathView())),
+          ),
+          _LearningTile(
             icon: Icons.auto_stories_rounded,
             colour: const Color(0xFFE8F0FE),
             title: 'Immersive reader',
@@ -108,18 +119,18 @@ class LearningHubView extends ConsumerWidget {
             colour: AppColors.sakura,
             title: 'See my complete route',
             subtitle: 'Word tiers and Can-Do missions',
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const JourneyView()),
-            ),
+            onTap: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const JourneyView())),
           ),
           _LearningTile(
             icon: Icons.map_rounded,
             colour: const Color(0xFFE3F2FD),
             title: 'CEFR / JLPT levels explained',
             subtitle: 'What each level covers in your journey',
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const CefrGuideView()),
-            ),
+            onTap: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const CefrGuideView())),
           ),
           _LearningTile(
             icon: Icons.emoji_events_rounded,
@@ -127,8 +138,7 @@ class LearningHubView extends ConsumerWidget {
             title: 'Achievement tracker',
             subtitle: 'See your progress and collect rewards',
             onTap: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                  builder: (_) => const AchievementTrackerView()),
+              MaterialPageRoute(builder: (_) => const AchievementTrackerView()),
             ),
           ),
           _LearningTile(
@@ -182,7 +192,8 @@ class LearningHubView extends ConsumerWidget {
             onTap: wordProgress.wordsLearned >= 20
                 ? () => Navigator.of(context).push(
                     MaterialPageRoute(
-                        builder: (_) => const SeasonalStoriesView()),
+                      builder: (_) => const SeasonalStoriesView(),
+                    ),
                   )
                 : null,
           ),

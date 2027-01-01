@@ -60,12 +60,14 @@ Leo, a Norwegian Forest Cat, is the companion throughout the experience.
 
 ## Current release
 
-**Version 1.20.5, build 51**
+**Version 1.20.6, build 52**
 
 | Area | Available now |
 |---|---|
+| Exam path | 7-checkpoint Japan Exam Path from zero: hiragana, katakana, first 20 words, 5 grammar ideas, speaking, writing and a 10-word check. Goal options for JLPT N5, JLPT N4 and JFT-Basic with honest exam and work notes |
+| Speaking | Listen-and-repeat conversation practice with self-check and a small daily XP bonus; JLPT speaking limits are explained in the app |
 | Vocabulary | 1,575 words across Starter to Expert, 8 themed categories per tier, 10+ CEFR/JLPT data files |
-| Progression | 5 difficulty tiers, XP levels with titles (Explorer → Grand Master), streaks |
+| Progression | 5 difficulty tiers, XP levels with titles (Explorer → Grand Master), streaks, evidence-only Passport stage |
 | Word growth | 4-stage growth system: Seed → Sprout → Bud → Bloom (tracked per word) |
 | Leo mood | Personality system: excited, proud, sleepy, curious, encouraging, playful, cozy |
 | Seasonal | Monthly season progress with active festival chips and badge target |
@@ -85,7 +87,9 @@ Leo, a Norwegian Forest Cat, is the companion throughout the experience.
 The application does not yet contain native-speaker recordings, complete
 systematic kanji coverage, graded readers, speech recognition or full mock
 examinations. Achievement sound effects need `.mp3` assets. These are tracked
-in [the roadmap](docs/ROADMAP.md).
+in [the roadmap](docs/ROADMAP.md). The learning method and exam pathway
+research behind the beginner route is summarised in
+[Learning method](docs/LEARNING_METHOD.md).
 
 ## Monetisation and sustainability
 

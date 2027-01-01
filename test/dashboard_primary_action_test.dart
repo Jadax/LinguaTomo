@@ -35,5 +35,6 @@ void main() {
     final rect = tester.getRect(button);
     expect(rect.top, greaterThanOrEqualTo(0));
     expect(rect.bottom, lessThanOrEqualTo(844));
+    expect(find.text('JAPAN EXAM PATH'), findsOneWidget);
   });
 }

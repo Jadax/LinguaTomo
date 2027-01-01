@@ -16,8 +16,19 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
+    var completedCalls = 0;
+    var completedCorrect = -1;
     await tester.pumpWidget(
-      const MaterialApp(home: KanaQuizView(set: CharacterSet.hiragana)),
+      MaterialApp(
+        home: KanaQuizView(
+          set: CharacterSet.hiragana,
+          onCompleted: (correct, total) {
+            completedCalls++;
+            completedCorrect = correct;
+            expect(total, 10);
+          },
+        ),
+      ),
     );
     await tester.pump();
 
@@ -37,6 +48,8 @@ void main() {
 
     expect(find.text('Done'), findsOneWidget);
     expect(find.textContaining('of 10 correct'), findsOneWidget);
+    expect(completedCalls, 1);
+    expect(completedCorrect, inInclusiveRange(0, 10));
     expect(tester.takeException(), isNull);
   });
 

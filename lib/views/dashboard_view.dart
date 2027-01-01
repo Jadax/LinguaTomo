@@ -12,6 +12,7 @@ import '../data/conversation_data.dart';
 import '../models/app_models.dart';
 import '../providers/achievement_state.dart';
 import '../providers/app_state.dart';
+import '../providers/exam_path_state.dart';
 import '../providers/festival_state.dart';
 import '../providers/review_state.dart';
 import '../providers/grammar_state.dart';
@@ -28,6 +29,7 @@ import '../widgets/leo_sprite.dart';
 import '../widgets/nest_ambience.dart';
 import 'collection_view.dart';
 import 'can_do_mission_view.dart';
+import 'exam_path_view.dart';
 import 'postcards_view.dart';
 import 'review_view.dart';
 import 'seasonal_stories_view.dart';
@@ -125,6 +127,8 @@ class DashboardView extends ConsumerWidget {
           _DailyXpGoal(xpToday: progress.xpToday),
           const SizedBox(height: 12),
           _ContinueLearningCard(wordProgress: wordProgress),
+          const SizedBox(height: 12),
+          const ExamPathCard(),
           const SizedBox(height: 12),
           _NestRoom(
             progress: progress,
@@ -390,11 +394,15 @@ class _NextCanDoCard extends ConsumerWidget {
   }
 }
 
-class _ConversationCard extends StatelessWidget {
+class _ConversationCard extends ConsumerWidget {
   const _ConversationCard({required this.wordProgress});
   final WordProgress wordProgress;
 
-  void _showConversation(BuildContext context, ConversationPair pair) {
+  void _showConversation(
+    BuildContext context,
+    WidgetRef ref,
+    ConversationPair pair,
+  ) {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -454,6 +462,30 @@ class _ConversationCard extends StatelessWidget {
                     icon: const Icon(Icons.volume_up_rounded, size: 18),
                     label: const Text('Hear answer'),
                   ),
+                  FilledButton.icon(
+                    onPressed: () async {
+                      final firstToday = await ref
+                          .read(examPathProvider.notifier)
+                          .recordSpeakingPractice();
+                      if (firstToday) {
+                        await ref.read(progressProvider.notifier).addXp(5);
+                      }
+                      if (ctx.mounted) Navigator.pop(ctx);
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              firstToday
+                                  ? 'Speaking practice saved. +5 XP'
+                                  : 'Speaking practice saved.',
+                            ),
+                          ),
+                        );
+                      }
+                    },
+                    icon: const Icon(Icons.record_voice_over_rounded, size: 18),
+                    label: const Text('I said it out loud'),
+                  ),
                 ],
               ),
             ],
@@ -470,7 +502,7 @@ class _ConversationCard extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final tier = wordProgress.currentTier;
     final available = conversationPairs
         .where((c) => c.tier.index <= tier.index)
@@ -482,7 +514,7 @@ class _ConversationCard extends StatelessWidget {
       margin: EdgeInsets.zero,
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
-        onTap: () => _showConversation(context, pair),
+        onTap: () => _showConversation(context, ref, pair),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(

@@ -4,7 +4,26 @@ Stability and pedagogical correctness outrank feature count. A feature is not
 complete until its content rights, accessibility, persistence and tests are
 defined.
 
-## Current version: 1.20.5 (build 51)
+## Current version: 1.20.6 (build 52)
+
+## 1.20.6: guided Japan Exam Path, speaking and evidence fixes (completed)
+
+- Added the 7-checkpoint Japan Exam Path from zero with goal choices for JLPT
+  N5, JLPT N4 and JFT-Basic, official exam links and honest work-in-Japan
+  notes. The dashboard shows the next checkpoint and the Learning Hub links to
+  the full path.
+- Added listen-and-repeat speaking practice with a self-check and one small
+  daily XP bonus, available from the Exam Path and the Daily Conversation card.
+- Kana quiz passes now save locally and count towards the Exam Path; a first
+  8/10 pass awards 10 XP. The Starter word check saves the best score out of 10.
+- Passport now uses only completed Can-Dos as evidence. Placed-out missions
+  still unlock matching content but no longer lift the displayed study stage.
+- Can-Do missions hide the translation until the learner answers and add a
+  Hear the phrase button, so the meaning check no longer gives itself away.
+- Comfort mode removes the Speed Round countdown in the Weekly Challenge.
+- Added the research summary in `docs/LEARNING_METHOD.md` and tests for the
+  exam path, speaking practice, kana callback, Can-Do answer hiding and Comfort
+  mode timer.
 
 ## 1.20.5: lesson retry, real daily goal and grammar search clarity (completed)
 

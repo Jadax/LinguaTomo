@@ -274,7 +274,7 @@ def build_product() -> None:
             "@id": "https://astraiva.app/apps/linguatomo.html#software",
             "name": "LinguaTomo",
             "url": "https://astraiva.app/apps/linguatomo.html",
-            "softwareVersion": "1.20.4",
+            "softwareVersion": "1.20.6",
             "applicationCategory": "EducationalApplication",
             "operatingSystem": "Android, Web",
             "description": "A warm, offline-first Japanese learning app with 1,575 words, kana and kanji writing practice, 828 grammar points from N5 to N1 and FSRS spaced repetition. Free core course with no ads, optional Plus.",
@@ -292,6 +292,7 @@ def build_product() -> None:
                 "828 grammar points from N5 to N1 with examples",
                 "FSRS spaced repetition with 90% desired retention",
                 "Listen-first quizzes with device Japanese text-to-speech and typed romaji recall",
+                "Japan Exam Path with 7 checkpoints from zero and speaking practice",
                 "Snap & Grade photo handwriting check on Android (3 free a day, unlimited with Plus)",
                 "Immersive reader for pasting Japanese text",
                 "Weekly challenges, 85 achievements, the Nest, postcards and seasonal stories",
@@ -353,6 +354,8 @@ def build_product() -> None:
 
           <h2>What you can learn</h2>
           <div class="lt-grid">
+            <div class="lt-card"><h3>Japan Exam Path</h3><p>A 7-checkpoint route from zero: hiragana, katakana, first 20 words, first grammar ideas, speaking out loud, writing and a 10-word check. Honest notes on JLPT N5, JLPT N4 and JFT-Basic for work in Japan later.</p></div>
+            <div class="lt-card"><h3>Speaking practice</h3><p>Listen to a short exchange, repeat it out loud and self-check. Speaking is not tested by the JLPT, so it sits beside exam preparation for real conversation.</p></div>
             <div class="lt-card"><h3>1,575 words, 5 tiers</h3><p>Starter to Expert, organised across 8 everyday themes, with context sentences for beginner words and a lesson path that builds up gently.</p></div>
             <div class="lt-card"><h3>Hiragana, katakana, kanji</h3><p>46 hiragana and 46 katakana, plus 241 curated kanji (N5, N4 and N3 core sets) with readings, meanings and example words.</p></div>
             <div class="lt-card"><h3>828 grammar points</h3><p>Clear N5 to N1 explanations with example sentences, backed by an attributed open grammar corpus.</p></div>
@@ -373,7 +376,7 @@ def build_product() -> None:
 
           <h2>How a day with LinguaTomo looks</h2>
           <ol class="lt-steps">
-            <li><strong>Start with a five-word lesson.</strong> Leo introduces each word with a picture, reading and context sentence, then quizzes you with a listen-first question.</li>
+            <li><strong>Follow the Japan Exam Path or start with a five-word lesson.</strong> The path shows one next checkpoint, and Leo introduces each word with a picture, reading and context sentence before a listen-first question.</li>
             <li><strong>Practise writing.</strong> Spend two minutes in the writing studio: trace a kana, copy it faintly, then write it from memory. Or write on paper and use Snap &amp; Grade to check recognition and balance.</li>
             <li><strong>Let spaced repetition do the remembering.</strong> Words, grammar and kanji return through the Memory Garden exactly when you are about to forget them.</li>
             <li><strong>Come back tomorrow.</strong> Keep a gentle streak, earn a postcard, read a seasonal story, or try the weekly challenge. There are no timers in Comfort mode and no penalty for a missed day.</li>
@@ -399,7 +402,7 @@ def build_product() -> None:
           <h2>What is not in LinguaTomo yet</h2>
           <ul>
             <li>Audio uses your device's Japanese text-to-speech voice. Native-speaker recordings are not included yet and voice quality varies by device.</li>
-            <li>There is no speech recognition or conversation practice yet.</li>
+            <li>There is no speech recognition or live conversation partner yet. Speaking practice is listen-and-repeat with self-check, not pronunciation scoring.</li>
             <li>There are no full JLPT mock exams or graded readers yet.</li>
             <li>The kanji sets are curated N5, N4 and N3 cores, not the complete Joyo list.</li>
             <li>Occasional photo handwriting checks only run in the Android and iOS apps, not in the browser.</li>

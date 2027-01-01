@@ -32,6 +32,7 @@ class _WeeklyChallengeViewState extends ConsumerState<WeeklyChallengeView> {
   Timer? _speedTimer;
   int _secondsLeft = 60;
   bool _timedOut = false;
+  bool _untimedComfort = false;
 
   @override
   void initState() {
@@ -39,7 +40,10 @@ class _WeeklyChallengeViewState extends ConsumerState<WeeklyChallengeView> {
     final challenge = ref.read(weeklyChallengeProvider);
     final progress = ref.read(wordProgressProvider);
     _questions = _buildQuestions(challenge.challengeType, progress);
-    if (challenge.challengeType == ChallengeType.speed) {
+    _untimedComfort =
+        challenge.challengeType == ChallengeType.speed &&
+        ref.read(experienceProvider) == ExperienceMode.comfort;
+    if (challenge.challengeType == ChallengeType.speed && !_untimedComfort) {
       _speedTimer = Timer.periodic(const Duration(seconds: 1), (_) {
         if (!mounted) return;
         if (_secondsLeft <= 1) {
@@ -230,10 +234,13 @@ class _WeeklyChallengeViewState extends ConsumerState<WeeklyChallengeView> {
               const SizedBox(height: 4),
               Text(
                 challenge.challengeType == ChallengeType.speed
-                    ? 'Quick thinking wins — answer as many as you can.'
+                    ? (_untimedComfort
+                          ? 'Comfort mode is on. Take your time, there is no countdown.'
+                          : 'Quick thinking wins. Answer as many as you can.')
                     : 'A gentle weekly check-in using what you have been learning.',
               ),
-              if (challenge.challengeType == ChallengeType.speed) ...[
+              if (challenge.challengeType == ChallengeType.speed &&
+                  !_untimedComfort) ...[
                 const SizedBox(height: 10),
                 Align(
                   alignment: Alignment.centerLeft,

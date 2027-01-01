@@ -71,6 +71,11 @@ void main() {
         container.read(progressProvider).placedOutMissions,
         missions.map((mission) => mission.id).toSet(),
       );
+      expect(container.read(progressProvider).completedMissions, isEmpty);
+      expect(
+        container.read(progressProvider).evidenceStage,
+        ProficiencyStage.kittenSteps,
+      );
       expect(container.read(nextMissionProvider), isNull);
 
       container.dispose();

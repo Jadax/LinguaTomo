@@ -37,6 +37,15 @@ Foundation’s Irodori materials while preserving the character foundation that
 independent reading requires. Advanced learners can place out rather than being
 forced through kana drills.
 
+From version 1.20.6 a guided **Japan Exam Path** sits beside the wider
+curriculum: hiragana check, katakana check, first 20 words, first 5 grammar
+ideas, one out-loud conversation practice, 10 written characters and a 10-word
+practice check. Progress is derived from real activity and stored locally. The
+path also explains honestly that JLPT does not test speaking or writing, that
+JFT-Basic is a daily-life test used on some work routes, and that work routes
+need age 18 or older. See [Learning method](LEARNING_METHOD.md) for the
+evidence and sources behind this design.
+
 Current bundled scale:
 
 - 18 assessed situational Can-Do missions

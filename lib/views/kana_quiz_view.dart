@@ -17,9 +17,12 @@ import '../widgets/leo_sprite.dart';
 /// drill is enough here: the kana sets are small and closed, so what they
 /// need is repeated retrieval practice, not a long-term FSRS schedule.
 class KanaQuizView extends StatefulWidget {
-  const KanaQuizView({required this.set, super.key});
+  const KanaQuizView({required this.set, super.key, this.onCompleted});
 
   final CharacterSet set;
+
+  /// Called once when the final question is answered, with the raw score.
+  final void Function(int correct, int total)? onCompleted;
 
   @override
   State<KanaQuizView> createState() => _KanaQuizViewState();
@@ -79,6 +82,7 @@ class _KanaQuizViewState extends State<KanaQuizView> {
         _selected = null;
       });
     } else {
+      widget.onCompleted?.call(_correct, _questions.length);
       setState(() => _index = _questions.length);
     }
   }
@@ -146,7 +150,8 @@ class _KanaQuizViewState extends State<KanaQuizView> {
                     text: question.options[i],
                     selected: _selected == i,
                     correct:
-                        _answered && question.options[i] == question.entry.reading,
+                        _answered &&
+                        question.options[i] == question.entry.reading,
                     wrong:
                         _answered &&
                         _selected == i &&
@@ -162,9 +167,7 @@ class _KanaQuizViewState extends State<KanaQuizView> {
                   child: FilledButton(
                     onPressed: _next,
                     child: Text(
-                      _index < _questions.length - 1
-                          ? 'Next'
-                          : 'See results',
+                      _index < _questions.length - 1 ? 'Next' : 'See results',
                       style: const TextStyle(fontWeight: FontWeight.w800),
                     ),
                   ),
@@ -289,8 +292,10 @@ class _KanaOption extends StatelessWidget {
                 ),
               ),
             ),
-            if (correct) const Icon(Icons.check_circle_rounded, color: AppColors.matcha),
-            if (wrong) const Icon(Icons.cancel_rounded, color: AppColors.persimmon),
+            if (correct)
+              const Icon(Icons.check_circle_rounded, color: AppColors.matcha),
+            if (wrong)
+              const Icon(Icons.cancel_rounded, color: AppColors.persimmon),
           ],
         ),
       ),

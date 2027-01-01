@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/character_data.dart';
 import '../models/character_entry.dart';
+import '../providers/app_state.dart';
+import '../providers/exam_path_state.dart';
 import '../providers/kanji_garden_state.dart';
 import '../services/sound_service.dart';
 import '../services/speech_service.dart';
@@ -167,11 +169,26 @@ class _KanaGridViewState extends ConsumerState<KanaGridView> {
                   filter.set == CharacterSet.katakana) ...[
                 const SizedBox(height: 10),
                 OutlinedButton.icon(
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => KanaQuizView(set: filter.set),
-                    ),
-                  ),
+                  onPressed: () {
+                    final set = filter.set;
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => KanaQuizView(
+                          set: set,
+                          onCompleted: (correct, total) async {
+                            final newlyPassed = await ref
+                                .read(examPathProvider.notifier)
+                                .recordKanaResult(set, correct, total);
+                            if (newlyPassed) {
+                              await ref
+                                  .read(progressProvider.notifier)
+                                  .addXp(10);
+                            }
+                          },
+                        ),
+                      ),
+                    );
+                  },
                   icon: const Icon(Icons.quiz_rounded),
                   label: Text(
                     'Quiz me on ${filter.set == CharacterSet.hiragana ? 'Hiragana' : 'Katakana'}',
