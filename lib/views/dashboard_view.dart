@@ -122,7 +122,7 @@ class DashboardView extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 14),
-          _DailyXpGoal(wordProgress: wordProgress),
+          _DailyXpGoal(xpToday: progress.xpToday),
           const SizedBox(height: 12),
           _ContinueLearningCard(wordProgress: wordProgress),
           const SizedBox(height: 12),
@@ -1947,25 +1947,17 @@ class _GrowthPill extends StatelessWidget {
 }
 
 /// Daily XP goal tracker — motivates consistent practice.
-/// Shows progress toward a soft daily target based on word activity.
+/// Shows real XP earned on the current local day from every source.
 class _DailyXpGoal extends StatelessWidget {
-  const _DailyXpGoal({required this.wordProgress});
-  final WordProgress wordProgress;
+  const _DailyXpGoal({required this.xpToday});
+  final int xpToday;
 
   static const _dailyGoal = 50;
 
   @override
   Widget build(BuildContext context) {
-    final today = dateKey(DateTime.now());
-    final isTodayActive = wordProgress.wordActivityDates.contains(today);
-    final lessonsToday = wordProgress.wordLessonHistory
-        .where((entry) => entry.split(',').isNotEmpty)
-        .length;
-    // Rough estimate: 5 words per lesson × 10 XP per word = ~50 per lesson.
-    final estimatedTodayXp = isTodayActive
-        ? (lessonsToday * 50).clamp(0, _dailyGoal)
-        : 0;
-    final progress = (estimatedTodayXp / _dailyGoal).clamp(0.0, 1.0);
+    final earned = xpToday.clamp(0, _dailyGoal);
+    final progress = (earned / _dailyGoal).clamp(0.0, 1.0);
     return Card(
       margin: EdgeInsets.zero,
       child: Padding(
@@ -2005,7 +1997,7 @@ class _DailyXpGoal extends StatelessWidget {
             ),
             const SizedBox(width: 10),
             Text(
-              '$estimatedTodayXp/$_dailyGoal',
+              '$earned/$_dailyGoal',
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w800,

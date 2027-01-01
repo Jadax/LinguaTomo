@@ -4,7 +4,22 @@ Stability and pedagogical correctness outrank feature count. A feature is not
 complete until its content rights, accessibility, persistence and tests are
 defined.
 
-## Current version: 1.20.4 (build 50)
+## Current version: 1.20.5 (build 51)
+
+## 1.20.5: lesson retry, real daily goal and grammar search clarity (completed)
+
+- Added a persistent bottom action bar for Next word and See results so the
+  button is never clipped on short desktop or landscape viewports.
+- Added Retry missed word(s) to passed results with missed answers, and aligned
+  the results XP breakdown with the XP actually awarded, including streak
+  bonuses.
+- Daily goal now tracks real XP earned today across lessons, missions,
+  postcards and weekly challenges, resetting on a new local day.
+- Grammar search level tabs show per-level match counts when filtering, and
+  matched rows show a snippet when the query only matched hidden text.
+- Added widget and unit tests for lesson retry and 1280x720 layout, the daily
+  goal, and grammar search counts and snippets (88 tests total).
+- Reported by Châu Công Phan (chaucong0) via AppTesters.io feedback #45.
 
 ## 1.20.4: first-screen Continue and audio feedback (completed)
 

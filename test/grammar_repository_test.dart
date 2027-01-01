@@ -56,47 +56,80 @@ void main() {
     }
   });
 
-  test('formation tables never use nonstandard na-adjective or noun endings',
-      () async {
-    final catalogue = await const GrammarRepository().load();
+  test(
+    'formation tables never use nonstandard na-adjective or noun endings',
+    () async {
+      final catalogue = await const GrammarRepository().load();
 
-    // These endings were present in the imported Hanabira corpus. Keep them
-    // out so errors such as "な-Adjective + だように" cannot return.
-    const banned = [
-      'だように',
-      'だおかげで',
-      'だかわりに',
-      'だかなあ',
-      'だかもしれない',
-      'だらしい',
-      'だわけではない',
-      'だわりには',
-      'だに決まっている',
-      'だとおり',
-      'だからには',
-      'だ ばかり',
-      'だばかり',
-      'だにしても',
-      'だといったらない',
-    ];
+      // These endings were present in the imported Hanabira corpus. Keep them
+      // out so errors such as "な-Adjective + だように" cannot return.
+      const banned = [
+        'だように',
+        'だおかげで',
+        'だかわりに',
+        'だかなあ',
+        'だかもしれない',
+        'だらしい',
+        'だわけではない',
+        'だわりには',
+        'だに決まっている',
+        'だとおり',
+        'だからには',
+        'だ ばかり',
+        'だばかり',
+        'だにしても',
+        'だといったらない',
+      ];
 
-    for (final point in catalogue.points) {
-      final text = [
-        point.formation,
-        ...point.examples.map((example) => example.japanese),
-      ].join(' ');
-      for (final pattern in banned) {
-        expect(
-          text.contains(pattern),
-          isFalse,
-          reason: '${point.id} (${point.title}) contains "$pattern"',
-        );
+      for (final point in catalogue.points) {
+        final text = [
+          point.formation,
+          ...point.examples.map((example) => example.japanese),
+        ].join(' ');
+        for (final pattern in banned) {
+          expect(
+            text.contains(pattern),
+            isFalse,
+            reason: '${point.id} (${point.title}) contains "$pattern"',
+          );
+        }
       }
-    }
-  });
+    },
+  );
 
-  test('the three N3 ように lessons are labelled and formed correctly',
-      () async {
+  test(
+    'search matches explain why a lesson matched and level counts help',
+    () async {
+      final catalogue = await const GrammarRepository().load();
+      final n4Matches = catalogue.points
+          .where(
+            (point) => point.level == 'N4' && point.searchText.contains('ように'),
+          )
+          .toList();
+      final n5Matches = catalogue.points
+          .where(
+            (point) => point.level == 'N5' && point.searchText.contains('ように'),
+          )
+          .toList();
+
+      expect(n4Matches, hasLength(8));
+      expect(n5Matches, isNotEmpty);
+      for (final point in [...n5Matches, ...n4Matches]) {
+        final visible =
+            point.title.toLowerCase().contains('ように') ||
+            point.summary.toLowerCase().contains('ように');
+        if (!visible) {
+          expect(
+            point.matchSnippet('ように'),
+            isNotNull,
+            reason: '${point.title} matched only hidden text without a snippet',
+          );
+        }
+      }
+    },
+  );
+
+  test('the three N3 ように lessons are labelled and formed correctly', () async {
     final catalogue = await const GrammarRepository().load();
     final youni = catalogue.points
         .where((point) => point.level == 'N3' && point.title.contains('ように'))
@@ -111,10 +144,7 @@ void main() {
     expect(youni[0].formation, contains('な-Adjective + に + なる + ように'));
     expect(youni[1].formation, contains('な-Adjective + な + ように'));
     expect(youni[2].formation, contains('な-Adjective + な + ように'));
-    expect(
-      youni.every((point) => point.formation.contains('だように')),
-      isFalse,
-    );
+    expect(youni.every((point) => point.formation.contains('だように')), isFalse);
     expect(
       youni.every((point) => point.formation.contains('な-Adjective + に,')),
       isFalse,

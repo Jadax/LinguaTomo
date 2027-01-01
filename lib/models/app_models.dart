@@ -294,6 +294,8 @@ class LearnerProgress {
     this.skillEvidence = const {},
     this.activityDates = const {},
     this.xp = 0,
+    this.dailyXp = 0,
+    this.dailyXpDate = '',
     this.streakFreezes = 2,
     this.frozenDates = const {},
     this.streakFreezeWatermark = 0,
@@ -306,6 +308,13 @@ class LearnerProgress {
   final Map<SkillArea, int> skillEvidence;
   final Set<String> activityDates;
   final int xp;
+
+  /// XP earned on [dailyXpDate], reset the first time XP is added on a new
+  /// local day. The dashboard goal must show real XP, not an estimate from
+  /// lesson history (which counted older lessons and over-reported a 40 XP
+  /// first lesson as 50/50).
+  final int dailyXp;
+  final String dailyXpDate;
   final int streakFreezes;
 
   /// Calendar days a streak freeze bridged instead of real activity — see
@@ -327,6 +336,8 @@ class LearnerProgress {
     Map<SkillArea, int>? skillEvidence,
     Set<String>? activityDates,
     int? xp,
+    int? dailyXp,
+    String? dailyXpDate,
     int? streakFreezes,
     Set<String>? frozenDates,
     int? streakFreezeWatermark,
@@ -338,6 +349,8 @@ class LearnerProgress {
     skillEvidence: skillEvidence ?? this.skillEvidence,
     activityDates: activityDates ?? this.activityDates,
     xp: xp ?? this.xp,
+    dailyXp: dailyXp ?? this.dailyXp,
+    dailyXpDate: dailyXpDate ?? this.dailyXpDate,
     streakFreezes: streakFreezes ?? this.streakFreezes,
     frozenDates: frozenDates ?? this.frozenDates,
     streakFreezeWatermark: streakFreezeWatermark ?? this.streakFreezeWatermark,
@@ -356,6 +369,8 @@ class LearnerProgress {
           mapEquals(skillEvidence, other.skillEvidence) &&
           setEquals(activityDates, other.activityDates) &&
           xp == other.xp &&
+          dailyXp == other.dailyXp &&
+          dailyXpDate == other.dailyXpDate &&
           streakFreezes == other.streakFreezes &&
           setEquals(frozenDates, other.frozenDates) &&
           streakFreezeWatermark == other.streakFreezeWatermark;
@@ -369,12 +384,17 @@ class LearnerProgress {
     skillEvidence.length,
     activityDates.length,
     xp,
+    dailyXp,
+    dailyXpDate,
     streakFreezes,
     frozenDates.length,
     streakFreezeWatermark,
   );
 
   int get verifiedCanDos => completedMissions.length;
+
+  /// XP earned today only. A stored value from an earlier day reads as 0.
+  int get xpToday => dailyXpDate == dateKey(DateTime.now()) ? dailyXp : 0;
 
   /// A day a streak freeze bridged counts the same as a day of real
   /// practice for the visible streak count — that is the entire point of

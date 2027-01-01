@@ -130,7 +130,10 @@ class LearnerProfileNotifier extends Notifier<LearnerProfile> {
 
   Future<void> chooseStart(JourneyStart start) async {
     state = LearnerProfile(start: start, onboardingComplete: true);
-    await localStore?.put(_key, {'start': start.name, 'onboardingComplete': true});
+    await localStore?.put(_key, {
+      'start': start.name,
+      'onboardingComplete': true,
+    });
   }
 
   Future<void> reset() async {
@@ -173,6 +176,8 @@ class ProgressNotifier extends Notifier<LearnerProgress> {
       skillEvidence: skills,
       activityDates: _stringSet(raw['activityDates']),
       xp: _storedInt(raw['xp'], 0),
+      dailyXp: _storedInt(raw['dailyXp'], 0),
+      dailyXpDate: '${raw['dailyXpDate'] ?? ''}',
       streakFreezes: _storedInt(raw['streakFreezes'], 2),
       frozenDates: _stringSet(raw['frozenDates']),
       streakFreezeWatermark: _storedInt(raw['streakFreezeWatermark'], 0),
@@ -227,37 +232,49 @@ class ProgressNotifier extends Notifier<LearnerProgress> {
     await _persist();
   }
 
+  int _dailyXpBefore(String today) =>
+      state.dailyXpDate == today ? state.dailyXp : 0;
+
   Future<void> completeMission(Mission mission) async {
     if (state.completedMissions.contains(mission.id)) return;
     final evidence = {...state.skillEvidence};
     for (final skill in mission.skills) {
       evidence[skill] = (evidence[skill] ?? 0) + 1;
     }
+    final today = dateKey(DateTime.now());
     state = state.copyWith(
       completedMissions: {...state.completedMissions, mission.id},
       unlockedRewards: {...state.unlockedRewards, mission.reward},
       skillEvidence: evidence,
-      activityDates: {...state.activityDates, dateKey(DateTime.now())},
+      activityDates: {...state.activityDates, today},
       xp: state.xp + mission.xp,
+      dailyXp: _dailyXpBefore(today) + mission.xp,
+      dailyXpDate: today,
     );
     await _persist();
   }
 
   Future<void> completePostcard(String id) async {
     if (state.completedPostcards.contains(id)) return;
+    final today = dateKey(DateTime.now());
     state = state.copyWith(
       completedPostcards: {...state.completedPostcards, id},
-      activityDates: {...state.activityDates, dateKey(DateTime.now())},
+      activityDates: {...state.activityDates, today},
       xp: state.xp + 10,
+      dailyXp: _dailyXpBefore(today) + 10,
+      dailyXpDate: today,
     );
     await _persist();
   }
 
   Future<void> addXp(int amount) async {
     if (amount <= 0) return;
+    final today = dateKey(DateTime.now());
     state = state.copyWith(
-      activityDates: {...state.activityDates, dateKey(DateTime.now())},
+      activityDates: {...state.activityDates, today},
       xp: state.xp + amount,
+      dailyXp: _dailyXpBefore(today) + amount,
+      dailyXpDate: today,
     );
     await _persist();
   }
@@ -274,6 +291,8 @@ class ProgressNotifier extends Notifier<LearnerProgress> {
       },
       'activityDates': state.activityDates.toList(),
       'xp': state.xp,
+      'dailyXp': state.dailyXp,
+      'dailyXpDate': state.dailyXpDate,
       'streakFreezes': state.streakFreezes,
       'frozenDates': state.frozenDates.toList(),
       'streakFreezeWatermark': state.streakFreezeWatermark,
@@ -408,7 +427,8 @@ class HandwritingHistoryNotifier extends Notifier<List<HandwritingRecord>> {
 
 /// Local Hive uses camelCase keys; the cloud snapshot uses snake_case. One
 /// reader handles both so the two shapes can never drift apart.
-HandwritingRecord handwritingFromMap(Map<dynamic, dynamic> item, {
+HandwritingRecord handwritingFromMap(
+  Map<dynamic, dynamic> item, {
   bool cloudKeys = false,
 }) => HandwritingRecord(
   character: '${item['character'] ?? ''}',
@@ -418,7 +438,8 @@ HandwritingRecord handwritingFromMap(Map<dynamic, dynamic> item, {
   createdAt:
       DateTime.tryParse('${item[cloudKeys ? 'created_at' : 'createdAt']}') ??
       DateTime.now(),
-  evidenceMode: '${item[cloudKeys ? 'evidence_mode' : 'evidenceMode'] ?? 'photo'}',
+  evidenceMode:
+      '${item[cloudKeys ? 'evidence_mode' : 'evidenceMode'] ?? 'photo'}',
 );
 
 Map<String, dynamic> handwritingToMap(HandwritingRecord record) => {

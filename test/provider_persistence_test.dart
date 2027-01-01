@@ -7,6 +7,7 @@ import 'package:hive/hive.dart';
 import 'package:linguatomo/config/storage_keys.dart';
 import 'package:linguatomo/data/curriculum_data.dart';
 import 'package:linguatomo/data/word_bank.dart';
+import 'package:linguatomo/models/app_models.dart';
 import 'package:linguatomo/providers/app_state.dart';
 import 'package:linguatomo/providers/review_state.dart';
 import 'package:linguatomo/providers/weekly_challenge_state.dart';
@@ -167,6 +168,36 @@ void main() {
     expect(restored.completed, isTrue);
     expect(restored.streakWeeks, 1);
     expect(restored.bestScore, 90);
+    container.dispose();
+  });
+
+  test('daily goal XP tracks real XP and resets on a new local day', () async {
+    final today = dateKey(DateTime.now());
+    var container = ProviderContainer();
+    final notifier = container.read(progressProvider.notifier);
+
+    await notifier.addXp(40);
+    expect(container.read(progressProvider).xpToday, 40);
+    expect(container.read(progressProvider).xp, 40);
+    await notifier.addXp(10);
+    expect(container.read(progressProvider).xpToday, 50);
+    container.dispose();
+
+    container = ProviderContainer();
+    expect(container.read(progressProvider).xpToday, 50);
+    container.dispose();
+
+    final stored = Map<String, dynamic>.from(
+      userBox.get('learner_progress_v2') as Map,
+    )..['dailyXpDate'] = '2000-01-01';
+    await userBox.put('learner_progress_v2', stored);
+    container = ProviderContainer();
+    expect(container.read(progressProvider).xpToday, 0);
+
+    await container.read(progressProvider.notifier).addXp(10);
+    expect(container.read(progressProvider).xpToday, 10);
+    expect(container.read(progressProvider).xp, 60);
+    expect(container.read(progressProvider).dailyXpDate, today);
     container.dispose();
   });
 

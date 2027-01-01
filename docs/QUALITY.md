@@ -48,6 +48,24 @@ parity even though Apple signing and device distribution require Xcode on macOS.
 
 ## Release verification
 
+Version 1.20.5, build 51 (1 January 2027) fixes the word lesson, daily goal
+and grammar search issues reported by the AppTesters.io web tester:
+
+- Next word and See results now sit in a persistent bottom bar so short desktop
+  viewports never clip the main action (`test/word_lesson_results_retry_test.dart`
+  at 1280x720).
+- A passed lesson with missed words offers Retry missed word(s) beside Continue,
+  and the results XP line matches the XP actually awarded, including streak
+  bonuses.
+- The daily goal counts real XP earned today from lessons, missions, postcards
+  and challenges instead of estimating 50 XP per lesson from all-time history.
+- Grammar search level tabs show match counts and rows show a Match snippet
+  when the query matched hidden explanation or example text.
+- Fixed a short-viewport overflow in the word intro caused by intrinsic height
+  measuring wrapped text at an unconstrained width.
+
+Local analysis is clean and all 88 automated tests pass.
+
 Version 1.20.4, build 50 (31 December 2026) moves the Continue learning card to
 the top of the Nest so it is visible on the first screen without scrolling,
 adds breathing room between the first-lesson tip and Got it, and gives the big

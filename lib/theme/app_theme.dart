@@ -64,10 +64,7 @@ abstract final class AppTheme {
           bodyLarge: const TextStyle(height: 1.45),
           bodyMedium: const TextStyle(height: 1.4),
         )
-        .apply(
-          bodyColor: AppColors.charcoal,
-          displayColor: AppColors.charcoal,
-        );
+        .apply(bodyColor: AppColors.charcoal, displayColor: AppColors.charcoal);
 
     return base.copyWith(
       textTheme: textTheme,
@@ -196,28 +193,42 @@ class ResponsiveContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final content = Align(
-      alignment: Alignment.topCenter,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 600),
-        child: Padding(
-          padding: padding ?? const EdgeInsets.fromLTRB(16, 12, 16, 24),
-          child: child,
-        ),
-      ),
-    );
-    if (!fillHeight) {
-      return SingleChildScrollView(child: content);
-    }
+    final inset = padding ?? const EdgeInsets.fromLTRB(16, 12, 16, 24);
     return LayoutBuilder(
-      builder: (context, viewport) => SingleChildScrollView(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            minHeight: viewport.maxHeight.isFinite ? viewport.maxHeight : 0,
+      builder: (context, viewport) {
+        // Apply the 600px reading width outside the scroll view so intrinsic
+        // height is measured at the width the text actually wraps at. Putting
+        // a maxWidth box inside IntrinsicHeight made short desktop viewports
+        // under-measure wrapped text and overflow by a line (seen on the word
+        // intro at 1280x720).
+        final width = viewport.maxWidth < 600 ? viewport.maxWidth : 600.0;
+        if (!fillHeight) {
+          return SingleChildScrollView(
+            child: Center(
+              child: SizedBox(
+                width: width,
+                child: Padding(padding: inset, child: child),
+              ),
+            ),
+          );
+        }
+        final minHeight = viewport.maxHeight.isFinite
+            ? viewport.maxHeight
+            : 0.0;
+        return Center(
+          child: SizedBox(
+            width: width,
+            child: SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: minHeight),
+                child: IntrinsicHeight(
+                  child: Padding(padding: inset, child: child),
+                ),
+              ),
+            ),
           ),
-          child: IntrinsicHeight(child: content),
-        ),
-      ),
+        );
+      },
     );
   }
 }

@@ -47,15 +47,24 @@ class _GrammarLibraryViewState extends ConsumerState<GrammarLibraryView> {
           ),
         ),
         data: (value) {
+          bool matchesFilters(GrammarPoint point) {
+            if (_bookmarksOnly && !garden.bookmarks.contains(point.id)) {
+              return false;
+            }
+            return _query.isEmpty || point.searchText.contains(_query);
+          }
+
           final filtered = value.points
-              .where((point) {
-                if (point.level != _level) return false;
-                if (_bookmarksOnly && !garden.bookmarks.contains(point.id)) {
-                  return false;
-                }
-                return _query.isEmpty || point.searchText.contains(_query);
-              })
+              .where((point) => point.level == _level && matchesFilters(point))
               .toList(growable: false);
+          final filtering = _query.isNotEmpty || _bookmarksOnly;
+          int levelCount(String level) => filtering
+              ? value.points
+                    .where(
+                      (point) => point.level == level && matchesFilters(point),
+                    )
+                    .length
+              : value.countFor(level);
           return ResponsiveContent(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -113,7 +122,7 @@ class _GrammarLibraryViewState extends ConsumerState<GrammarLibraryView> {
                       for (final level in GrammarRepository.levels)
                         ButtonSegment(
                           value: level,
-                          label: Text('$level (${value.countFor(level)})'),
+                          label: Text('$level (${levelCount(level)})'),
                         ),
                     ],
                     selected: {_level},
@@ -125,7 +134,7 @@ class _GrammarLibraryViewState extends ConsumerState<GrammarLibraryView> {
                 _LevelGuide(level: _level),
                 const SizedBox(height: 12),
                 Text(
-                  '${filtered.length} lessons',
+                  '${filtered.length} ${filtered.length == 1 ? 'lesson' : 'lessons'}',
                   style: const TextStyle(
                     color: AppColors.muted,
                     fontWeight: FontWeight.w800,
@@ -145,6 +154,7 @@ class _GrammarLibraryViewState extends ConsumerState<GrammarLibraryView> {
                   for (final point in filtered)
                     _GrammarRow(
                       point: point,
+                      query: _query,
                       planted: garden.isPlanted(point.id),
                       bookmarked: garden.bookmarks.contains(point.id),
                       onBookmark: () => ref
@@ -186,51 +196,70 @@ class _LevelGuide extends StatelessWidget {
 class _GrammarRow extends StatelessWidget {
   const _GrammarRow({
     required this.point,
+    required this.query,
     required this.planted,
     required this.bookmarked,
     required this.onBookmark,
   });
 
   final GrammarPoint point;
+  final String query;
   final bool planted;
   final bool bookmarked;
   final VoidCallback onBookmark;
 
   @override
-  Widget build(BuildContext context) => Card(
-    margin: const EdgeInsets.only(bottom: 8),
-    child: ListTile(
-      contentPadding: const EdgeInsets.fromLTRB(15, 8, 7, 8),
-      leading: CircleAvatar(
-        backgroundColor: planted ? AppColors.bambooMist : AppColors.peach,
-        child: planted
-            ? const Icon(Icons.eco_rounded, size: 20)
-            : Text(
-                '${point.order}',
-                style: const TextStyle(fontWeight: FontWeight.w900),
+  Widget build(BuildContext context) {
+    final snippet = point.matchSnippet(query);
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: ListTile(
+        contentPadding: const EdgeInsets.fromLTRB(15, 8, 7, 8),
+        leading: CircleAvatar(
+          backgroundColor: planted ? AppColors.bambooMist : AppColors.peach,
+          child: planted
+              ? const Icon(Icons.eco_rounded, size: 20)
+              : Text(
+                  '${point.order}',
+                  style: const TextStyle(fontWeight: FontWeight.w900),
+                ),
+        ),
+        title: Text(
+          point.title,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(fontWeight: FontWeight.w800),
+        ),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(point.summary, maxLines: 2, overflow: TextOverflow.ellipsis),
+            if (snippet != null) ...[
+              const SizedBox(height: 3),
+              Text(
+                'Match: $snippet',
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.persimmon,
+                ),
               ),
-      ),
-      title: Text(
-        point.title,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-        style: const TextStyle(fontWeight: FontWeight.w800),
-      ),
-      subtitle: Text(
-        point.summary,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-      ),
-      trailing: IconButton(
-        tooltip: bookmarked ? 'Remove bookmark' : 'Bookmark lesson',
-        onPressed: onBookmark,
-        icon: Icon(
-          bookmarked ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+            ],
+          ],
+        ),
+        trailing: IconButton(
+          tooltip: bookmarked ? 'Remove bookmark' : 'Bookmark lesson',
+          onPressed: onBookmark,
+          icon: Icon(
+            bookmarked ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+          ),
+        ),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => GrammarLessonView(point: point)),
         ),
       ),
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => GrammarLessonView(point: point)),
-      ),
-    ),
-  );
+    );
+  }
 }

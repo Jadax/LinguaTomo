@@ -90,6 +90,14 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
           _words.length,
           (i) => _isReviewWord[i] ? 1 : 2,
         ).reduce((a, b) => a + b);
+  int get _missedCount {
+    var missed = 0;
+    for (var i = 0; i < _words.length && i < _answerResults.length; i++) {
+      if (!_answerResults[i]) missed++;
+    }
+    return missed;
+  }
+
   int get _currentStep {
     var steps = 0;
     for (var i = 0; i < _currentIndex && i < _isReviewWord.length; i++) {
@@ -396,11 +404,13 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
           correctWordIds: correctIds.toList(),
         );
     // XP: 10 per correct + 15 bonus for perfect + streak bonus.
-    var xpEarned = totalCorrect * 10;
     final perfect = totalWords > 0 && totalCorrect == totalWords;
-    if (perfect) xpEarned += 15;
     final streak = ref.read(wordProgressProvider).wordStreak;
-    if (streak >= 3) xpEarned += streak * 2;
+    final xpEarned = _lessonXp(
+      correct: totalCorrect,
+      total: totalWords,
+      streak: streak,
+    );
     ref.read(progressProvider.notifier).addXp(xpEarned);
     if (perfect) SoundService().playLessonComplete();
     if (mounted) {
@@ -447,8 +457,37 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
         ),
       ),
       body: _phase == _LessonPhase.introduce ? _buildIntroduce() : _buildQuiz(),
+      bottomNavigationBar: _phase == _LessonPhase.quiz && _answered
+          ? _buildNextButtonBar()
+          : null,
     );
   }
+
+  /// Keeps the primary lesson action visible on short desktop and landscape
+  /// viewports instead of letting it sit partly clipped below the fold.
+  Widget _buildNextButtonBar() => SafeArea(
+    top: false,
+    child: Align(
+      alignment: Alignment.bottomCenter,
+      heightFactor: 1,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 600),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+          child: FilledButton(
+            onPressed: _nextWord,
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(52),
+            ),
+            child: Text(
+              _currentIndex < _words.length - 1 ? 'Next word' : 'See results',
+              style: const TextStyle(fontWeight: FontWeight.w800),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 
   // ── INTRO PHASE ──────────────────────────────────────────────────
   // Friendly start screen before the lesson begins.
@@ -799,19 +838,6 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
                 ],
               ),
             ),
-          if (_answered)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 24),
-              child: FilledButton(
-                onPressed: _nextWord,
-                child: Text(
-                  _currentIndex < _words.length - 1
-                      ? 'Next word'
-                      : 'See results',
-                  style: const TextStyle(fontWeight: FontWeight.w800),
-                ),
-              ),
-            ),
         ],
       ),
     );
@@ -911,19 +937,6 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
                     ),
                   ),
                 ],
-              ),
-            ),
-          if (_answered)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 24),
-              child: FilledButton(
-                onPressed: _nextWord,
-                child: Text(
-                  _currentIndex < _words.length - 1
-                      ? 'Next word'
-                      : 'See results',
-                  style: const TextStyle(fontWeight: FontWeight.w800),
-                ),
               ),
             ),
         ],
@@ -1077,19 +1090,6 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
                 ],
               ),
             ),
-          if (_answered)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 24),
-              child: FilledButton(
-                onPressed: _nextWord,
-                child: Text(
-                  _currentIndex < _words.length - 1
-                      ? 'Next word'
-                      : 'See results',
-                  style: const TextStyle(fontWeight: FontWeight.w800),
-                ),
-              ),
-            ),
         ],
       ),
     );
@@ -1110,12 +1110,27 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
     // hand this view as few as one due word — must still be passable on a
     // perfect score rather than requiring more correct answers than exist.
     final passed = _isRetry || _correctCount >= math.min(3, _words.length);
-    final failedWords = <Word>[];
-    if (!passed) {
-      for (var i = 0; i < _words.length; i++) {
-        if (!_answerResults[i]) failedWords.add(_words[i]);
-      }
+    final missedCount = _missedCount;
+    // Mirror what `_finish` will award, including a streak bonus unlocked by
+    // today's lesson, so the results line and the XP added on the dashboard
+    // always agree.
+    final predictedStreak = consecutiveDayStreak({
+      ...ref.read(wordProgressProvider).wordActivityDates,
+      dateKey(DateTime.now()),
+    });
+    final xpPreview = _lessonXp(
+      correct: displayCorrect,
+      total: displayTotal,
+      streak: predictedStreak,
+    );
+    final xpParts = <String>['$displayCorrect × 10 XP'];
+    if (displayTotal > 0 && displayCorrect == displayTotal) {
+      xpParts.add('15 perfect');
     }
+    if (predictedStreak >= 3) {
+      xpParts.add('${predictedStreak * 2} streak bonus');
+    }
+    final xpLine = '${xpParts.join(' + ')} = $xpPreview XP';
     return Scaffold(
       body: SafeArea(
         child: ResponsiveContent(
@@ -1166,9 +1181,7 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  displayCorrect == displayTotal && displayTotal > 0
-                      ? '$displayCorrect × 10 XP + 15 perfect = ${displayCorrect * 10 + 15} XP'
-                      : '$displayCorrect × 10 XP = ${displayCorrect * 10} XP',
+                  xpLine,
                   style: const TextStyle(
                     fontWeight: FontWeight.w800,
                     color: AppColors.persimmon,
@@ -1197,6 +1210,25 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
                   ),
                 ),
               ] else ...[
+                if (missedCount > 0) ...[
+                  OutlinedButton.icon(
+                    onPressed: _retryFailed,
+                    icon: const Icon(Icons.replay_rounded),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(52),
+                    ),
+                    label: Text(
+                      missedCount == 1
+                          ? 'Retry 1 missed word'
+                          : 'Retry $missedCount missed words',
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                ],
                 FilledButton(
                   onPressed: _finish,
                   style: FilledButton.styleFrom(
@@ -1287,6 +1319,15 @@ class _AnswerOption extends StatelessWidget {
   }
 }
 
+/// Lesson XP: 10 per correct answer, 15 for a perfect lesson, and a small
+/// streak bonus from a three-day streak onward.
+int _lessonXp({required int correct, required int total, required int streak}) {
+  var xp = correct * 10;
+  if (total > 0 && correct == total) xp += 15;
+  if (streak >= 3) xp += streak * 2;
+  return xp;
+}
+
 class LessonResult {
   const LessonResult({
     required this.totalWords,
@@ -1307,7 +1348,6 @@ class _TutorialBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Container(
-        constraints: const BoxConstraints(maxWidth: 280),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
           color: const Color(0xFFFFF7E8),

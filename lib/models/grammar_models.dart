@@ -42,6 +42,26 @@ class GrammarPoint {
     formation,
     ...examples.expand((item) => [item.japanese, item.romaji, item.english]),
   ].join(' ').toLowerCase();
+
+  /// When a search match lives outside the title and summary shown on the
+  /// atlas row, returns the line that explains the match so a result never
+  /// looks unrelated to the query.
+  String? matchSnippet(String query) {
+    final needle = query.trim().toLowerCase();
+    if (needle.isEmpty) return null;
+    bool has(String value) => value.toLowerCase().contains(needle);
+    if (has(title) || has(summary)) return null;
+    if (has(explanation)) return explanation;
+    if (has(formation)) return formation;
+    for (final example in examples) {
+      if (has(example.japanese) ||
+          has(example.romaji) ||
+          has(example.english)) {
+        return '${example.japanese}: ${example.english}';
+      }
+    }
+    return null;
+  }
 }
 
 @immutable
