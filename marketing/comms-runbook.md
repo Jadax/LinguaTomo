@@ -19,7 +19,7 @@
 
 Additional LinguaTomo listings to check each run (shared Astraiva accounts, see `Documents/Astraiva/accounts.md`):
 
-- AppTesters.io: https://app.apptesters.io/my-apps and https://app.apptesters.io/apps/23-linguatomo (Feedback received, Chat, tests given).
+- AppTesters.io: https://app.apptesters.io/my-apps and https://app.apptesters.io/apps/23-linguatomo (Feedback received, Chat, tests given). Keep at least 5 credits so the LinguaTomo listing stays unpaused; approving a tester costs 5 credits and balances under 5 pause it. Earn credits by testing a short web app in the feed and submit specific feedback.
 - BetaLoop: https://www.betaloop.app/products/c2bd97c8-81d0-496e-a61e-8474dc99a224 and the account inbox/feedback.
 - Makers Wall: https://makerswall.io/projects/dd8672b7-a6a5-4ca0-9016-92ebd496264a (reports, testers, My tests).
 - AppSwap: https://appswap.net/dashboard (requests, chats, feedback).
