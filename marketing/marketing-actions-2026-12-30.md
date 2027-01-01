@@ -372,9 +372,17 @@ First IndieAppCircle test feedback arrived from Amy. She could not open the app 
 - Community posting approach recorded: lead with context and the problem, not "looking for testers"; ask for one focused thing; keep the window short; let people opt in; fix and reply with what changed. Voice rules stay in force: casual, warm, short, no em dashes, no AI filler.
 - Codes: 50 lifetime codes, 0 sent, 0 redeemed. Play promotion Live, window 31 Dec 2026 to 28 Feb 2027. Reddit code bot now runs every 10 minutes (fixed 31 Dec, last run 18:01).
 
+## 1 January 2027: Makers Wall opened
+
+- Tested Topmate / WINIST for Ram Chouhan on Makers Wall using the company Astraiva account and astraiva.apps@gmail.com. The app is at https://topmate.io/ram_chouhan11, free digital product "winist" accessed from Topmate; no phone number was entered.
+- Covered WINIST web: onboarding name and language, daily reward, tasks add/edit/complete/delete, money expense/income/savings and a second cash account, one goal, settings default currency (INR to EUR) and language (Spanish and back). Not covered: udhaar tracking, Snip Sprint, trophies, theme colours, audio.
+- Submitted a genuine report on 1 Jan (20 minutes spent): NIT BUG "1 goals in motion" should read "1 goal in motion"; MINOR UX deleting a task removes it immediately with no Undo or confirm. The report and score appear in the Makers Wall test history.
+- Result: LinguaTomo is now **OPEN** on Makers Wall, #2 of 24 open, boosted first in the Open section until Mon 4 Jan 5:45 AM. 40 credits earned (2 report unlocks), 0/3 testers and 0 reports so far. The old on-hold email is resolved.
+- Updated `marketing/tester-outreach-tracker-2026-12-31.md` and private `accounts.md`.
+
 ## Still pending
 
-- Makers Wall: test one project (about 20 min) to open LinguaTomo to testers; TestMyBuild: earn 10 credits by testing and finish the LinguaTomo draft. AppSwap LinguaTomo is live in the company account queue #3 and Silvae #2; check for reviewer feedback in the AppSwap dashboard/chats.
+- Makers Wall: LinguaTomo is open with 0/3 testers, boosted until 4 Jan 5:45 AM. Check My tests, Inbox and Reports for claims, the Topmate maker's rating/reply, and unlock reports when they land. TestMyBuild: earn 10 credits by testing and finish the LinguaTomo draft. AppSwap LinguaTomo is live in the company account queue #3 and Silvae #2; check for reviewer feedback in the AppSwap dashboard/chats.
 - Try TestTheBuild, TesterBuddy, TestSwap.dev and tswap.app next; work through the free launch directories and submit to `ad-o-matic/indie-app-directory`.
 - Reply to comments on both Reddit posts and the Anoncracy thread; check they stay live.
 - Releases 1.20.3 and 1.20.4 are live in Production (release 50). Add a GitHub release for 1.20.4 and swap the 02_words phone screenshot in Play Console (new asset dated 31 Dec is in the asset library).
