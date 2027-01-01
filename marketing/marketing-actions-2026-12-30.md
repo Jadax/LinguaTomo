@@ -380,6 +380,16 @@ First IndieAppCircle test feedback arrived from Amy. She could not open the app 
 - Result: LinguaTomo is now **OPEN** on Makers Wall, #2 of 24 open, boosted first in the Open section until Mon 4 Jan 5:45 AM. 40 credits earned (2 report unlocks), 0/3 testers and 0 reports so far. The old on-hold email is resolved.
 - Updated `marketing/tester-outreach-tracker-2026-12-31.md` and private `accounts.md`.
 
+## 1 January 2027, 10:00 comms check
+
+- **BetaLoop**: LinguaTomo now shows 1 of 5 testers (first tester joined since yesterday). 0 tests sent and no feedback yet. Dashboard and /reviews checked.
+- **Makers Wall**: LinguaTomo open at #3 of 24, boosted in Open until 4 Jan 5:45 AM. 0/3 testers, 0 reports, 40 credits.
+- **AppSwap**: company account Rustic Gecko 2719 has LinguaTomo queue #3 and Silvae queue #2, no reviewer feedback yet. Support replied on 31 Dec 19:08 offering to move/close; company Gmail confirmed on 1 Jan 09:03 that no move is needed and the personal-email account is already scheduled for deletion. No LinguaTomo action needed.
+- **Reddit**: all five posts have no new comments (r/betatests only AutoModerator). Reddit bot is running every 10 minutes again: brief "No browser is connected" errors from 08:30 to 09:00 cleared by 09:10. 50 codes left, 0 sent, 0 code requests. Manual-review messages at 09:10 and 09:20 were about SnapSquish, ignored for LinguaTomo.
+- **IndieAppCircle**: no pending tests; 82 credits, 10 pending. QuietCabinStudio follow-up already posted; no new comments or feedback.
+- **Gmail App/LinguaTomo**: 14 conversations, no new LinguaTomo messages beyond the AppSwap support thread and platform notices. **Anoncracy**: 0 comments, upvotes only. **GitHub**: 0 issues. **Play**: 0 reviews, promo codes Live 0/50, release 50 (1.20.4) live.
+- **Other platforms**: AppTesters still 6 credits, 1 test given, 0 pending reviews, no LinguaTomo feedback. TestMyBuild draft still 0 credits. Community watch (r/TestMyApp, r/AndroidAppTesters, r/TestersCommunity, r/AndroidClosedTesting): only closed-test swap posts, no helpful non-promo reply needed. Get12Testers and Tester Streak watch only.
+
 ## Still pending
 
 - Makers Wall: LinguaTomo is open with 0/3 testers, boosted until 4 Jan 5:45 AM. Check My tests, Inbox and Reports for claims, the Topmate maker's rating/reply, and unlock reports when they land. TestMyBuild: earn 10 credits by testing and finish the LinguaTomo draft. AppSwap LinguaTomo is live in the company account queue #3 and Silvae #2; check for reviewer feedback in the AppSwap dashboard/chats.
