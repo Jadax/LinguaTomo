@@ -25,6 +25,7 @@ void main() {
     // enters its dashboard directly instead of asking for the same level again.
     final inAppShell = find.textContaining('words learned');
     expect(inAppShell, findsAtLeastNWidgets(1));
+    expect(find.text('Learn with Leo the cat'), findsOneWidget);
     expect(find.text('Welcome to LinguaTomo'), findsNothing);
   });
 }

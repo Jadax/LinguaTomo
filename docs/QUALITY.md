@@ -48,6 +48,18 @@ parity even though Apple signing and device distribution require Xcode on macOS.
 
 ## Release verification
 
+Version 1.20.7, build 53 (2 January 2027) responds to web performance, sound
+and clarity feedback:
+
+- SpeechService caches Japanese voice setup and uses a fast tap path if the
+  browser has no voices yet; the word intro shows a clear fallback note when no
+  Japanese voice is available.
+- Nest ambience is wrapped in RepaintBoundary and uses lighter particle counts
+  on web.
+- App bar subtitle says Learn with Leo the cat so the logo is explained.
+- Comfort mode description mentions lighter animations.
+- 94 automated tests pass, analyzer clean, `tool/verify.ps1` passed.
+
 Version 1.20.6, build 52 (1 January 2027) adds the guided Japan Exam Path,
 speaking practice and research-based beginner updates:
 

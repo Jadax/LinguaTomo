@@ -4,7 +4,21 @@ Stability and pedagogical correctness outrank feature count. A feature is not
 complete until its content rights, accessibility, persistence and tests are
 defined.
 
-## Current version: 1.20.6 (build 52)
+## Current version: 1.20.7 (build 53)
+
+## 1.20.7: lighter web animations and faster speech setup (completed)
+
+- Cached the Japanese TTS voice setup after first success instead of calling
+  getVoices and setLanguage before every utterance, which made repeated speech
+  slow and clunky on slower browsers. Warm-up still polls for late voices; a
+  tap uses the fast path when no voice was found yet.
+- Added a visible note in the word intro when no browser voice is available,
+  pointing to romaji and Chrome or Edge instead of leaving silence unexplained.
+- Nest ambience now uses RepaintBoundary and fewer particles on web for smoother
+  CanvasKit rendering on privacy browsers and low-power laptops.
+- App bar subtitle now reads Learn with Leo the cat so the cat logo has clear
+  meaning. Comfort mode copy mentions lighter animations.
+- Reported by Shahid Nazeer (IndieAppCircle) and Tech Bite AI 101 (Makers Wall).
 
 ## 1.20.6: guided Japan Exam Path, speaking and evidence fixes (completed)
 

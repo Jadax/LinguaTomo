@@ -274,7 +274,7 @@ def build_product() -> None:
             "@id": "https://astraiva.app/apps/linguatomo.html#software",
             "name": "LinguaTomo",
             "url": "https://astraiva.app/apps/linguatomo.html",
-            "softwareVersion": "1.20.6",
+            "softwareVersion": "1.20.7",
             "applicationCategory": "EducationalApplication",
             "operatingSystem": "Android, Web",
             "description": "A warm, offline-first Japanese learning app with 1,575 words, kana and kanji writing practice, 828 grammar points from N5 to N1 and FSRS spaced repetition. Free core course with no ads, optional Plus.",

@@ -158,7 +158,8 @@ extension ExperienceModeX on ExperienceMode {
     ExperienceMode.visualExplorer =>
       'Large visuals, narration, and minimal typing',
     ExperienceMode.standard => 'The complete cosy, animated experience',
-    ExperienceMode.comfort => 'Large type, strong contrast, and reduced motion',
+    ExperienceMode.comfort =>
+      'Large type, strong contrast, reduced motion and lighter animations',
   };
 }
 

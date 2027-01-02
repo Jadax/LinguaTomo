@@ -7,6 +7,28 @@ class SpeechService {
   SpeechService._();
 
   final FlutterTts _tts = FlutterTts();
+  bool _configured = false;
+  Future<bool>? _configuring;
+
+  /// False when the browser or device reports no speech voices at all.
+  /// Views can use this to explain that audio is unavailable instead of
+  /// leaving a silent speaker tap unexplained.
+  final ValueNotifier<bool> voiceAvailable = ValueNotifier<bool>(true);
+
+  /// Configure the Japanese voice once and reuse it. Calling getVoices and
+  /// setLanguage before every single utterance made repeated speech slow and
+  /// clunky on slower browsers, especially privacy-focused Firefox builds.
+  /// If the browser had no voices yet, a later tap retries the setup.
+  Future<bool> _ensureConfigured({bool awaitVoices = false}) async {
+    if (_configured) return true;
+    final pending = _configuring ??= _configureJapaneseVoice(
+      awaitVoices: awaitVoices,
+    );
+    final ok = await pending;
+    _configuring = null;
+    if (ok) _configured = true;
+    return ok;
+  }
 
   /// Chrome loads its speech voices asynchronously — `getVoices()` returns an
   /// empty list until a `voiceschanged` event fires shortly after load. We
@@ -56,7 +78,11 @@ class SpeechService {
       }
     }
 
-    if (voices == null || voices.isEmpty) return true;
+    if (voices == null || voices.isEmpty) {
+      voiceAvailable.value = false;
+      return false;
+    }
+    voiceAvailable.value = true;
 
     const preferredNames = [
       'nanami',
@@ -90,8 +116,7 @@ class SpeechService {
         final selected = japanese.first;
         await _tts.setVoice({
           'name': '${selected['name']}',
-          'locale':
-              '${selected['locale'] ?? selected['language'] ?? 'ja-JP'}',
+          'locale': '${selected['locale'] ?? selected['language'] ?? 'ja-JP'}',
         });
       } catch (_) {
         // Keep the configured language; still attempt speech below.
@@ -105,7 +130,7 @@ class SpeechService {
   Future<void> warmUp() {
     // Kick off a fire-and-forget warm-up so the Japanese voice is selected by
     // the time the learner taps a speaker. Safe to ignore the future here.
-    return _configureJapaneseVoice();
+    return _ensureConfigured(awaitVoices: true);
   }
 
   /// Speech is always best-effort. A device with no TTS engine, a browser
@@ -115,14 +140,11 @@ class SpeechService {
   Future<void> speakJapanese(String text) async {
     try {
       await _tts.stop();
-      // Re-select the voice right before speaking too: on very slow machines
-      // the Chrome voice list may only finish loading after the early
-      // warm-up, and a freshly re-picked voice is the safest path to audible
-      // Japanese.
-      await _configureJapaneseVoice(awaitVoices: false);
+      await _ensureConfigured();
       if (!kIsWeb) await _tts.awaitSpeakCompletion(true);
       await _tts.speak(text);
     } catch (_) {
+      voiceAvailable.value = false;
       // No TTS engine available; the word remains fully readable on screen.
     }
   }

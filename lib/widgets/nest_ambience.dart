@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 /// The kind of gentle weather drifting through Leo's Nest.
@@ -7,15 +8,15 @@ enum NestAmbienceKind { none, petals, rain, fireflies, fireworks, leaves, snow }
 
 /// Chooses the ambience from the current month in Japan, so the Nest quietly
 /// follows the real Japanese season and festival calendar.
-NestAmbienceKind nestAmbienceFor(DateTime japanDate) => switch (japanDate
-    .month) {
-  3 || 4 || 5 => NestAmbienceKind.petals,
-  6 => NestAmbienceKind.rain,
-  7 || 8 => NestAmbienceKind.fireworks,
-  9 => NestAmbienceKind.fireflies,
-  10 || 11 => NestAmbienceKind.leaves,
-  _ => NestAmbienceKind.snow,
-};
+NestAmbienceKind nestAmbienceFor(DateTime japanDate) =>
+    switch (japanDate.month) {
+      3 || 4 || 5 => NestAmbienceKind.petals,
+      6 => NestAmbienceKind.rain,
+      7 || 8 => NestAmbienceKind.fireworks,
+      9 => NestAmbienceKind.fireflies,
+      10 || 11 => NestAmbienceKind.leaves,
+      _ => NestAmbienceKind.snow,
+    };
 
 /// A slow, minimal particle layer drawn above the Nest artwork. It never
 /// blocks taps and disappears entirely when reduced motion is requested.
@@ -73,10 +74,18 @@ class _NestAmbienceState extends State<NestAmbience>
     }
     return ExcludeSemantics(
       child: IgnorePointer(
-        child: AnimatedBuilder(
-          animation: _controller,
-          builder: (context, _) => CustomPaint(
-            painter: _AmbiencePainter(widget.kind, _controller.value),
+        child: RepaintBoundary(
+          child: AnimatedBuilder(
+            animation: _controller,
+            builder: (context, _) => CustomPaint(
+              painter: _AmbiencePainter(
+                widget.kind,
+                _controller.value,
+                // Lighter particles on the web keep CanvasKit smooth on
+                // privacy browsers and low-power laptops.
+                lightweight: kIsWeb,
+              ),
+            ),
           ),
         ),
       ),
@@ -85,9 +94,10 @@ class _NestAmbienceState extends State<NestAmbience>
 }
 
 class _AmbiencePainter extends CustomPainter {
-  _AmbiencePainter(this.kind, this.phase);
+  _AmbiencePainter(this.kind, this.phase, {this.lightweight = false});
 
   final NestAmbienceKind kind;
+  final bool lightweight;
 
   /// 0..1 progress through a slow, seamless loop.
   final double phase;
@@ -173,11 +183,11 @@ class _AmbiencePainter extends CustomPainter {
     bool oval = false,
     double alpha = .75,
   }) {
-    for (var index = 0; index < count; index++) {
+    final total = lightweight ? (count * .55).ceil() : count;
+    for (var index = 0; index < total; index++) {
       final paint = Paint()
         ..color = colors[index % colors.length].withValues(alpha: alpha);
-      final x =
-          (((index * .618) % 1.0) + _sway(index, sway)) * size.width;
+      final x = (((index * .618) % 1.0) + _sway(index, sway)) * size.width;
       final y = _fraction(speed, index, .37) * (size.height + 40) - 20;
       final tilt = phase * 2 * math.pi + index;
       if (oval) {
@@ -204,7 +214,8 @@ class _AmbiencePainter extends CustomPainter {
       ..color = const Color(0xFF9FB8C4).withValues(alpha: .5)
       ..strokeWidth = 1.4
       ..strokeCap = StrokeCap.round;
-    for (var index = 0; index < 30; index++) {
+    final total = lightweight ? 16 : 30;
+    for (var index = 0; index < total; index++) {
       final x = ((index * .377) % 1.0) * size.width;
       final y = _fraction(1.6, index, .29) * (size.height + 30) - 15;
       canvas.drawLine(Offset(x, y), Offset(x - 3, y + 12), paint);
@@ -216,8 +227,7 @@ class _AmbiencePainter extends CustomPainter {
       final pulse = (math.sin(phase * 2 * math.pi * 2 + index * 2.1) + 1) / 2;
       final paint = Paint()
         ..color = const Color(0xFFFFF3A6).withValues(alpha: .25 + pulse * .6);
-      final x =
-          (((index * .531) % 1.0) + _sway(index, .04)) * size.width;
+      final x = (((index * .531) % 1.0) + _sway(index, .04)) * size.width;
       final y =
           (.35 + ((index * .29) % .55)) * size.height +
           math.sin(phase * 2 * math.pi + index) * 8;
@@ -239,8 +249,7 @@ class _AmbiencePainter extends CustomPainter {
       final fade = (1 - progress / .6).clamp(0.0, 1.0);
       for (var spark = 0; spark < 16; spark++) {
         final angle = spark / 16 * 2 * math.pi + burst;
-        final paint = Paint()
-          ..color = color.withValues(alpha: .75 * fade);
+        final paint = Paint()..color = color.withValues(alpha: .75 * fade);
         canvas.drawCircle(
           centre + Offset(math.cos(angle), math.sin(angle)) * radius,
           2.2,
@@ -252,5 +261,7 @@ class _AmbiencePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _AmbiencePainter oldDelegate) =>
-      oldDelegate.phase != phase || oldDelegate.kind != kind;
+      oldDelegate.phase != phase ||
+      oldDelegate.kind != kind ||
+      oldDelegate.lightweight != lightweight;
 }

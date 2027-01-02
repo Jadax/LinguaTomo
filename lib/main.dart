@@ -114,7 +114,9 @@ class _LinguaTomoAppState extends ConsumerState<LinguaTomoApp> {
       ExperienceMode.standard => 1.0,
       ExperienceMode.comfort => 1.18,
     };
-    final onboardingComplete = ref.watch(learnerProfileProvider).onboardingComplete;
+    final onboardingComplete = ref
+        .watch(learnerProfileProvider)
+        .onboardingComplete;
     return MaterialApp(
       title: 'LinguaTomo',
       debugShowCheckedModeBanner: false,
@@ -287,7 +289,7 @@ class _AppShellState extends ConsumerState<AppShell> {
                   style: TextStyle(fontWeight: FontWeight.w800),
                 ),
                 Text(
-                  'Japanese, with a friend',
+                  'Learn with Leo the cat',
                   style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500),
                 ),
               ],

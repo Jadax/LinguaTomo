@@ -615,6 +615,20 @@ class _WordLessonViewState extends ConsumerState<WordLessonView> {
               ),
             ),
           ),
+          ValueListenableBuilder<bool>(
+            valueListenable: _speech.voiceAvailable,
+            builder: (context, available, _) {
+              if (available) return const SizedBox.shrink();
+              return const Padding(
+                padding: EdgeInsets.only(top: 8),
+                child: Text(
+                  'No Japanese voice found in this browser. Read the romaji below, or open the app in Chrome or Edge for audio.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 12, color: AppColors.persimmon),
+                ),
+              );
+            },
+          ),
           const SizedBox(height: 28),
           Center(
             child: Text(
